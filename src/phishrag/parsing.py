@@ -127,6 +127,7 @@ class TextCleaner:
         line = re.sub(r"[     \t]", " ", line)  # special spaces
         line = re.sub(r"[​﻿￾]", "", line)        # zero-width characters
         line = re.sub(r"\.{4,}", " ", line)                      # dot leaders of tables of contents
+        line = re.sub(r"(?:\. ){4,}\.?", " ", line)              # spaced dot leaders ". . . . ."
         return re.sub(r" {2,}", " ", line).strip()
 
     @classmethod
@@ -188,8 +189,18 @@ class HeaderFooterFilter:
             exact.update({line_key(t) for t, _ in lines if t.strip()})
             digit.update({line_key(t, True) for t, edge in lines if edge and t.strip()})
         need = self.threshold(len(pages))
-        return ({k for k, n in exact.items() if n >= need},
-                {k for k, n in digit.items() if n >= need})
+        exact_keys = {k for k, n in exact.items() if n >= need}
+        digit_keys = {k for k, n in digit.items() if n >= need}
+        # Printed guides alternate their footer: "38 – TITRE" on even pages, "TITRE – 49" on
+        # odd pages, so each one is on ~49 % of the pages only. The rule is also applied to
+        # the even pages alone and to the odd pages alone (top / bottom zone only).
+        if len(pages) >= 6:
+            for subset in (pages[0::2], pages[1::2]):
+                counts = Counter()
+                for lines in subset:
+                    counts.update({line_key(t, True) for t, edge in lines if edge and t.strip()})
+                digit_keys |= {k for k, n in counts.items() if n >= self.threshold(len(subset))}
+        return exact_keys, digit_keys
 
     @staticmethod
     def is_repeated(line: str, edge: bool, keys: tuple[set[str], set[str]]) -> bool:
@@ -271,6 +282,7 @@ class PdfParser:
       - lines are grouped into paragraphs with the vertical gap between lines.
     """
 
+    TOC = re.compile(r"(table des mati[eè]res|sommaire)", re.I)
     X_TOLERANCE_RATIO = 0.15  # measured: 2 524 glued words -> 1 (see docs/CHOIX.md)
     EDGE = 0.12
     BULLETS = tuple("•●▪■□◦‣–—-✓➢⟶→")
@@ -427,6 +439,7 @@ class PdfParser:
         keys = self.filter.repeated([[(ln.text, ln.edge) for region in regions for ln in region]
                                      for regions in pages])
         units = []
+        in_toc = False
         for number, regions in enumerate(pages, start=1):
             blocks = []
             for region in regions:
@@ -449,6 +462,16 @@ class PdfParser:
                         target[0].text = f"{num.text.strip()} {target[0].text}"
                 blocks += [self._to_block(p, body) for p in paras]
             blocks = [b for b in blocks if b.text]
+            # Table of contents: a page titled "Sommaire" / "Table des matières", and the
+            # following pages while most of their lines end with a page number. These
+            # lines only repeat the titles: they would come up in every search.
+            lines = [ln.text for region in regions for ln in region]
+            ends_with_number = sum(bool(re.search(r"\s\d{1,3}$", t.strip())) for t in lines)
+            toc_title = any(b.heading and self.TOC.fullmatch(b.text) for b in blocks)
+            in_toc = toc_title or (in_toc and lines and ends_with_number >= 0.5 * len(lines))
+            if in_toc:
+                self.stats.sections_ignorees.append(f"sommaire p. {number}")
+                blocks = []
             self.stats.titres_detectes += sum(b.heading > 0 for b in blocks)
             units.append(CleanUnit(number, True, None, blocks))
         return units
@@ -463,6 +486,8 @@ class TxtParser:
     """
 
     HEADING = re.compile(r"^(?:(\d+(?:\.\d+)*)\.|Appendix [A-Z]\.|[A-Z](?:\.\d+)+\.)\s+\S")
+    SKIP = re.compile(r"^(?:[\dA-Z]+(?:\.\d+)*\.\s+)?(table of contents|(?:normative |informative )?references|"
+                      r"authors?' addresses|author's address|index)$", re.I)
     UNNUMBERED = {"abstract", "status of this memo", "copyright notice", "table of contents",
                   "acknowledgements", "acknowledgments", "authors' addresses", "author's address",
                   "contributors", "index", "normative references", "informative references"}
@@ -495,12 +520,12 @@ class TxtParser:
         keys = self.filter.repeated([[(t, i in e) for i, t in enumerate(lines)]
                                      for lines, e in zip(page_lines, edges)]) if paginated else (set(), set())
 
-        out, in_toc = [], False
+        out, skipping = [], False
         for unit, lines, edge_idx in zip(units, page_lines, edges):
             blocks, para = [], []
 
             def flush():
-                if para and not in_toc:
+                if para and not skipping:
                     blocks.append(Block(TextCleaner.join_lines(para, dehyphenate=False)))
                 para.clear()
 
@@ -512,8 +537,12 @@ class TxtParser:
                 if level:
                     flush()
                     title = " ".join(line.split())
-                    in_toc = title.casefold() == "table of contents"
-                    if not in_toc:
+                    # Table of contents, reference lists, authors' addresses: lists of
+                    # titles or links, not content (same idea as the HTML "Voir aussi").
+                    skipping = bool(self.SKIP.match(title))
+                    if skipping:
+                        self.stats.sections_ignorees.append(title)
+                    else:
                         blocks.append(Block(TextCleaner.normalize_line(title), heading=level))
                 elif not line.strip():
                     flush()

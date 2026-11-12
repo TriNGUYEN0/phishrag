@@ -11,6 +11,8 @@ data/raw/
 # Données produites par les scripts (reconstructibles)
 # Étape 2 : un JSON par document (python scripts/parse.py)
 data/clean/
+# Étape 3 : passages et vecteurs (python scripts/chunk_embed.py), cache des vecteurs
+data/chunks/
 # Étape 4 : base vectorielle Chroma (reconstruite par POST /index)
 data/chroma/
 

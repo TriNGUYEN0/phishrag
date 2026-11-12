@@ -58,7 +58,8 @@ def _as_list(v):
 
 
 def render_questions_md(questions: list[dict]) -> str:
-    official = [q for q in questions if not q["type"].startswith("bonus")]
+    extra = [q for q in questions if q.get("serie") == "complementaire"]
+    official = [q for q in questions if not q["type"].startswith("bonus") and q not in extra]
     L = [
         "<!-- Fichier généré par scripts/export_readable.py à partir de questions.json : ne pas modifier à la main. -->",
         "# Questions de validation — PhishRAG",
@@ -67,6 +68,11 @@ def render_questions_md(questions: list[dict]) -> str:
         "Pour chaque question, l'extrait exact est copié du document. Le script `scripts/verify_questions.py`",
         "vérifie que cet extrait se trouve bien à la page ou dans la section indiquée.",
         "La question **Q11** est un bonus : sa réponse n'est **pas** dans le corpus. L'assistant doit dire qu'il ne sait pas.",
+    ]
+    if extra:
+        L.append(f"Les questions **{extra[0]['id']} à {extra[-1]['id']}** ({len(extra)} questions) sont complémentaires, "
+                 "ajoutées à l'étape 3 : avec 10 questions, une seule question change le score de 0,1.")
+    L += [
         "",
         "| N° | Type | Question | Source |",
         "|---|---|---|---|",

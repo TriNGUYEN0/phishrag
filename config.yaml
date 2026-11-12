@@ -10,6 +10,7 @@ paths:                      # relatifs à la racine du projet
   sources_csv: sources.csv              # version lisible, générée depuis sources.json
   raw: data/raw                         # hors Git (retéléchargeable)
   clean: data/clean                     # Étape 2 : un JSON par document (hors Git)
+  chunks: data/chunks                   # Étape 3 : passages + vecteurs retenus, cache (hors Git)
   chroma: data/chroma                   # Étape 4 : base Chroma (hors Git)
   audit: data/audit
   questions: data/eval/questions.json
@@ -44,23 +45,27 @@ audit:
 
 # --- Étape 3 : découpage et vectorisation (valeurs initiales, à comparer) ---
 chunking:
-  strategy: taille_fixe     # taille_fixe | paragraphes | titres  (les 3 sont comparées)
-  chunk_size: 500           # en CARACTÈRES ; tailles comparées : 300 / 500 / 800
-  chunk_overlap: 100        # chevauchement, utilisé par la stratégie taille_fixe
+  strategy: taille_fixe     # retenue (scripts/boucle_k.py, 2e comparaison) ; taille_fixe | paragraphes | titres
+  chunk_size: 300           # retenue ; en CARACTÈRES ; tailles comparées : 300 / 500 / 800
+  chunk_overlap: 60         # = 20 % de 300 (taille_fixe, et re-découpage des morceaux trop longs)
+  overlap_ratio: 0.2        # chevauchement = 20 % de la taille comparée (60 / 100 / 160)
   sizes_to_compare: [300, 500, 800]
   title_in_vector: true     # vectoriser « titre : texte » ; le titre est aussi gardé en métadonnée
 
 embeddings:
-  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2   # point de départ des fiches
-  candidates:               # comparés à l'étape 3 (hit@K sur les 10 questions)
+  model: intfloat/multilingual-e5-base   # retenu (2e comparaison : hit@5 1,00, hit@1 0,81 sur 21 questions)
+  candidates:               # comparés à l'étape 3 (hit@K sur toutes les questions), scripts/boucle_k.py
     - sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
     - intfloat/multilingual-e5-base   # préfixes OBLIGATOIRES ci-dessous
-    - BAAI/bge-m3
+  # BAAI/bge-m3 retiré après la 1re comparaison (data/eval/resultats_boucle_k_v1.json, 10 questions) :
+  # le plus lent (3 passages/s, contre 10 pour e5 et 54 pour MiniLM), hit@5 moyen le plus bas (0,81),
+  # le plus de passages RFC dans le top 5 des questions françaises (0,82 sur 5 en moyenne).
   # all-MiniLM-L6-v2 est exclu : pensé pour l'anglais, la fiche conseille de l'éviter en français.
   prefixes:                 # seulement pour la famille multilingual-e5
     intfloat/multilingual-e5-base: {query: "query: ", passage: "passage: "}
   device: cpu
-  batch_size: 16
+  batch_size: 64            # mesuré : 75 passages/s contre 64 avec 16 (CPU)
+  max_seq_length: 512       # tokens ; nos passages font au plus ~250 tokens (MiniLM est limité à 128)
 
 # --- Étape 4 : base vectorielle et API ---
 vectorstore:

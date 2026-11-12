@@ -42,7 +42,7 @@ AUDIT = get_config()["audit"]
 REJECT_TAG = " — Motif de rejet (audit) : "
 
 # Order of keys in sources.json (the schema requested for the project).
-KEY_ORDER = ["id", "fichier", "titre", "editeur", "url", "zip_member", "date_telechargement",
+KEY_ORDER = ["id", "fichier", "titre", "editeur", "editeur_court", "titre_court", "url", "zip_member", "date_telechargement",
              "licence", "format", "langue", "nb_pages", "nb_sections", "taille_octets", "sha256", "sha256_texte",
              "texte_extractible", "statut", "remarques"]
 

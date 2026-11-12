@@ -15,8 +15,11 @@ pytest>=8.0           # tests
 # --- Étape 2 : parsing ---
 trafilatura>=2.0      # seulement pour comparer avec notre lecteur HTML (scripts/compare_html.py)
 
+# --- Étape 3 : découpage et vectorisation ---
+sentence-transformers>=3.0  # embeddings locaux (installe torch ; version CPU suffisante)
+numpy>=1.26           # vecteurs, similarité cosinus
+
 # --- Étapes suivantes (décommenter au fur et à mesure) ---
-# sentence-transformers  # Étape 3 : embeddings locaux
 # chromadb               # Étape 4 : base vectorielle
 # fastapi                # Étape 4 : API REST
 # uvicorn                # Étape 4 : serveur ASGI

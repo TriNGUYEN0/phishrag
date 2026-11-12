@@ -1,8 +1,10 @@
 """Check the validation questions against the real documents.
 
-Official rule (docs/consignes): 10 questions whose answer is EXPLICITLY in the
+Official rule (docs/00_consignes): 10 questions whose answer is EXPLICITLY in the
 corpus. We add one bonus question (Q11, type "bonus_hors_corpus") whose answer
 is NOT in the corpus, to test that the assistant refuses to answer.
+Since Étape 3, complementary questions (Q12...; field "serie": "complementaire") make the
+hit@K measure more stable; they follow the same rules (quote at the declared page/section).
 
 Usage:
     python scripts/verify_questions.py           # quotes in data/raw (Étape 1)
@@ -16,7 +18,8 @@ For every question:
     - for the bonus out-of-corpus question, none of `termes_absents` may appear
       anywhere in the valid corpus (otherwise the question is not really
       out of corpus).
-The distribution of question types (7 / 2 / 1 + 1 bonus) is also checked.
+The distribution of the official question types (7 / 2 / 1 + 1 bonus) is also checked;
+a complementary question must have one of the three in-corpus types.
 
 Matching is done after normalisation (whitespace removed, typographic quotes
 unified) because PDF extraction breaks lines and sometimes drops spaces.
@@ -37,6 +40,7 @@ from phishrag.corpus import find_unit, normalize_for_match, parse_location, read
 
 EXPECTED_TYPES = {"factuelle": 7, "multi-documents": 2, "definition": 1, "bonus_hors_corpus": 1}
 OUT_OF_CORPUS = "bonus_hors_corpus"
+COMPLEMENTARY = "complementaire"  # value of the field "serie" of the questions added at Étape 3
 MAX_WORDS = 40
 
 
@@ -57,9 +61,17 @@ def verify() -> tuple[list[str], list[str]]:
     valid = [e for e in sources.values() if e["statut"] == "valide"]
     errors, report = [], []
 
-    types = Counter(q["type"] for q in questions)
-    if len(questions) != 11 or dict(types) != EXPECTED_TYPES:
+    official = [q for q in questions if q.get("serie") != COMPLEMENTARY]
+    types = Counter(q["type"] for q in official)
+    if len(official) != 11 or dict(types) != EXPECTED_TYPES:
         errors.append(f"répartition des types incorrecte : {dict(types)} (attendu {EXPECTED_TYPES})")
+    in_corpus = set(EXPECTED_TYPES) - {OUT_OF_CORPUS}
+    for q in questions:
+        if q.get("serie") == COMPLEMENTARY and q["type"] not in in_corpus:
+            errors.append(f"{q['id']}: une question complémentaire doit être de type {sorted(in_corpus)}")
+    ids = [q["id"] for q in questions]
+    if len(set(ids)) != len(ids):
+        errors.append("identifiants de questions en double")
 
     for q in questions:
         if q["type"] == OUT_OF_CORPUS:

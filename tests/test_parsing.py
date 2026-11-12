@@ -167,12 +167,15 @@ def test_no_extraction_noise_left(e):
 
 @needs_clean
 def test_validation_quotes_still_found_in_clean_data():
-    """The 10 questions keep their answer at the same page / section after cleaning."""
+    """Every question keeps its answer at the same page / section after cleaning."""
     from verify_questions import verify_clean
 
     errors, report = verify_clean()
     assert not errors, "\n".join(errors)
-    assert len(report) == 12  # 8 single-source quotes + 2 x 2 multi-document quotes
+    questions = json.loads((ROOT / "data" / "eval" / "questions.json").read_text(encoding="utf-8"))
+    n_quotes = sum(len(q["extrait_exact"]) if isinstance(q["extrait_exact"], list) else 1
+                   for q in questions if q["extrait_exact"])
+    assert n_quotes >= 12 and len(report) == n_quotes  # Étape 1: 12 quotes; Étape 3: + the complementary questions
 
 
 @needs_clean
@@ -212,3 +215,31 @@ def test_wikipedia_reference_sections_are_dropped():
 def test_parsing_summary_is_complete():
     rows = json.loads((ROOT / "data" / "audit" / "parsing.json").read_text(encoding="utf-8"))
     assert {r["id"] for r in rows} == {e["id"] for e in VALID}
+
+
+# --------------------------------------------------------------------------- #
+# Fixes made during Étape 3 (after reading random passages)
+# --------------------------------------------------------------------------- #
+def test_alternating_footer_of_printed_guides():
+    """'38 – TITRE' on even pages and 'TITRE – 49' on odd pages: each is on ~half of the pages."""
+    pages = []
+    for i in range(1, 11):
+        footer = f"{i} – GUIDE ANSSI" if i % 2 == 0 else f"GUIDE ANSSI – {i}"
+        pages.append([(f"contenu {i}", False), (footer, True)])
+    pages[3][1] = ("autre chose", True)  # even pages: 4 / 5 have the footer, odd pages: 5 / 5
+    keys = HeaderFooterFilter().repeated(pages)
+    assert HeaderFooterFilter.is_repeated("12 – GUIDE ANSSI", True, keys)
+    assert HeaderFooterFilter.is_repeated("GUIDE ANSSI – 13", True, keys)
+
+
+def test_spaced_dot_leaders():
+    assert TextCleaner.normalize_line("5.5 Disponibilité . . . . . . . . 49") == "5.5 Disponibilité 49"
+
+
+@pytest.mark.parametrize("title, skipped", [
+    ("Table of Contents", True), ("15. References", True), ("15.2. Informative References", True),
+    ("Authors' Addresses", True), ("Author's Address", True), ("4.6.4. DNS Lookup Limits", False),
+    ("Appendix A. Technology Considerations", False),
+])
+def test_rfc_sections_without_content_are_skipped(title, skipped):
+    assert bool(TxtParser.SKIP.match(title)) == skipped

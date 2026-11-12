@@ -1,4 +1,4 @@
-"""Content of the "code structure" documents: docs/code_etapeN_vi.pdf (in Vietnamese).
+"""Content of the "code structure" documents: docs/etapeN/4_code_etapeN_vi.pdf (in Vietnamese).
 
 Rule of CLAUDE.md (section "Règles de rédaction"): simple Vietnamese, names of
 files / classes / functions kept as they are, 3-6 pages, 7 parts in this order:
@@ -6,7 +6,7 @@ files / classes / functions kept as they are, 3-6 pages, 7 parts in this order:
     2. flow diagram                               6. important choices ("chọn X vì Y")
     3. tree of the files created or modified      7. likely questions of the teacher (FR + VI)
     4. each class (or main functions): role, main methods, called by / calls
-The flow diagram is drawn with matplotlib (boxes and arrows) and saved in docs/figures/.
+The flow diagram is drawn with matplotlib (boxes and arrows) and saved in docs/etapeN/figures/.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
-from build_report import DOCS, FIG, INK, INK2, table  # noqa: E402
+from build_report import INK, INK2, fig_dir, fig_ref, table  # noqa: E402
 from phishrag.config import path  # noqa: E402
 
 # Box colours: data files (grey), scripts you run (blue), modules / classes (green).
@@ -30,7 +30,8 @@ KIND_STYLE = {"data": ("#f1f0ec", "#8f8d87"), "script": ("#e3eefb", "#2a78d6"), 
 # --------------------------------------------------------------------------- #
 # Flow diagram
 # --------------------------------------------------------------------------- #
-def flow_diagram(layers: list[list[tuple[str, str, str]]], name: str, labels: list[str] | None = None) -> Path:
+def flow_diagram(layers: list[list[tuple[str, str, str]]], name: str, labels: list[str] | None = None,
+                 etape: int = 1) -> Path:
     """Draw layers of boxes linked by arrows, from top to bottom.
 
     layers = [[(title, subtitle, kind), ...], ...]; kind in KIND_STYLE.
@@ -71,8 +72,8 @@ def flow_diagram(layers: list[list[tuple[str, str, str]]], name: str, labels: li
             ax.text(99.5, (n - i - 1) * 10, labels[i], ha="right", va="center", fontsize=7.4,
                     style="italic", color="#1c5cab")
     fig.tight_layout(pad=0.2)
-    FIG.mkdir(parents=True, exist_ok=True)
-    out = FIG / f"{name}.png"
+    fig_dir(etape).mkdir(parents=True, exist_ok=True)
+    out = fig_dir(etape) / f"{name}.png"
     fig.savefig(out, facecolor="white")
     plt.close(fig)
     return out
@@ -85,7 +86,7 @@ def pre(text: str) -> str:
 
 
 def img(p: Path) -> str:
-    return f"![sơ đồ]({p.relative_to(DOCS).as_posix()})\n"
+    return f"![sơ đồ]({fig_ref(p)})\n"
 
 
 LEGEND = ("*Màu: xám = dữ liệu (file), xanh dương = script chạy bằng lệnh, xanh lá = module / class "
@@ -119,8 +120,8 @@ def code_etape1() -> str:
         [("corpus.py", "read_units, sniff_format, normalize_for_match, detect_language", "module")],
         [("data/audit/*.json + sources.json", "statut valide / rejete", "data"),
          ("export_readable.py", "sources.csv, questions.md", "script"),
-         ("build_report.py", "docs/*.pdf", "script")],
-    ], "code_etape1_flux", labels=["URL", "file gốc", "file + questions.json", "Unit (trang / mục)",
+         ("build_report.py", "docs/etape1/*.pdf", "script")],
+    ], "code_etape1_flux", etape=1, labels=["URL", "file gốc", "file + questions.json", "Unit (trang / mục)",
                                    "kết quả"])
 
     L = [
@@ -133,7 +134,7 @@ def code_etape1() -> str:
         "ngôn ngữ, đúng chủ đề, không trùng. Sau đó tôi viết 10 câu hỏi kiểm thử (+1 câu bonus) và một script "
         f"kiểm tra rằng mỗi câu trích dẫn có thật ở đúng trang. Kết quả: {n_valid} tài liệu hợp lệ.\n",
         "**Đầu vào → đầu ra:** `sources.json` (danh sách URL) → `data/raw/{pdf,html,docx,txt}/` + "
-        "`data/audit/*.json` + `sources.csv` + `data/eval/questions.md` + `docs/*.pdf`.\n",
+        "`data/audit/*.json` + `sources.csv` + `data/eval/questions.md` + `docs/etape1/*.pdf`.\n",
 
         "## 2. Sơ đồ luồng dữ liệu",
         img(fig), LEGEND,
@@ -149,7 +150,7 @@ def code_etape1() -> str:
             ["scripts/audit_corpus.py", "kiểm tra từng tài liệu, ghi statut valide / rejete"],
             ["scripts/verify_questions.py", "kiểm tra trích dẫn của các câu hỏi nằm đúng trang"],
             ["scripts/export_readable.py", "sinh sources.csv và data/eval/questions.md từ file JSON"],
-            ["scripts/build_report.py", "sinh các file PDF trong docs/ (rapport, bản VI, aide-mémoire, code)"],
+            ["scripts/build_report.py", "sinh các file PDF trong docs/etapeN/ (rapport, bản VI, aide-mémoire, code)"],
             ["data/audit/*.json", "kết quả audit: corpus_audit.json, stats.json, candidats_ecartes.json"],
             ["data/eval/questions.json / .md", "10 câu hỏi kiểm thử + 1 câu bonus (và bản đọc được)"],
             ["tests/test_corpus.py", "kiểm thử pytest cho corpus và câu hỏi"],
@@ -283,7 +284,7 @@ def code_etape2() -> str:
         [("data/clean/*.json", "1 file / tài liệu, Markdown nhẹ", "data"),
          ("data/audit/parsing.json", "ParseStats: đã sửa gì", "data"),
          ("verify_questions.py --clean", "12 trích dẫn đúng trang", "script")],
-    ], "code_etape2_flux", labels=["danh sách", "entry (1 tài liệu)", "file", "Unit → Block",
+    ], "code_etape2_flux", etape=2, labels=["danh sách", "entry (1 tài liệu)", "file", "Unit → Block",
                                    "CleanUnit → JSON"])
 
     L = [
@@ -412,6 +413,164 @@ def code_etape2() -> str:
             ("Comment savez-vous que le nettoyage n'a rien cassé ?",
              "Les citations de mes 10 questions sont toujours à la même page. 118 tests vérifient aussi le nettoyage.",
              "Làm sao biết làm sạch không làm hỏng gì? — Trích dẫn của 10 câu hỏi vẫn ở đúng trang; 118 test kiểm tra thêm."),
+        ]),
+    ]
+    return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 3
+# --------------------------------------------------------------------------- #
+def code_etape3() -> str:
+    res = json.loads((path("questions").parent / "resultats_boucle_k.json").read_text(encoding="utf-8"))
+    best = res["meilleure"]
+    n_conf, n_q = len(res["configurations"]), res["nb_questions"]
+    fig = flow_diagram([
+        [("data/clean/*.json", "văn bản sạch của bước 2 (Markdown nhẹ)", "data"),
+         ("sources.json", "editeur_court + titre_court (nhãn tài liệu)", "data")],
+        [("chunking.py", "cut_fixed · cut_paragraphs · cut_titles → Chunk", "module")],
+        [("embeddings.py: Embedder", "tiền tố e5, vector chuẩn hóa, cache trên đĩa", "module")],
+        [("scripts/boucle_k.py", f"{n_conf} cấu hình × {n_q} câu hỏi", "script"),
+         ("scripts/chunk_embed.py", "chỉ cấu hình được chọn", "script")],
+        [("evaluation.py", "evaluate (hit@K) · rank_configurations (quy tắc chọn)", "module"),
+         ("data/chunks/", "chunks.jsonl + embeddings.npy + meta.json", "data")],
+        [("data/eval/resultats_boucle_k.json", "bảng kết quả (trong Git)", "data"),
+         ("Bước 4 (Chroma)", "đọc lại bằng load_index()", "module")],
+    ], "code_etape3_flux", etape=3, labels=["trang / mục + nhãn", "Chunk ([tài liệu] titre : texte)", "vector",
+                                            "top 5 cho mỗi câu hỏi", "kết quả"])
+    L = [
+        "# Cấu trúc code — Bước 3 (Étape 3): Chunking và vector hóa",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Bước 3 cắt văn bản sạch thành **đoạn nhỏ** (chunk, *passage*) rồi biến mỗi đoạn thành một **vector** "
+        "(dãy số biểu diễn ý nghĩa). Văn bản đưa vào model có dạng « [nhà xuất bản – tên ngắn của tài liệu] "
+        "tiêu đề : văn bản ». Có 3 cách cắt (*taille fixe, paragraphes, titres*) × 3 kích thước × 2 model "
+        f"= {n_conf} cấu hình. Với mỗi cấu hình, chương trình tìm 5 đoạn gần nhất cho {n_q} câu hỏi và đo "
+        "**hit@K**: đoạn đúng (đúng file, đúng trang/mục) có nằm trong K kết quả đầu không. Cấu hình tốt nhất "
+        "được lưu cho bước 4.\n",
+        "**Đầu vào → đầu ra:** `data/clean/*.json` + `sources.json` → `data/eval/resultats_boucle_k.json` "
+        "(so sánh) + `data/chunks/` (đoạn + vector của cấu hình được chọn).\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+
+        "## 3. Cây thư mục (file tạo hoặc sửa trong bước 3)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["src/phishrag/chunking.py (từ khung → code)",
+             "3 cách cắt, class Chunk (có nhãn document), document_labels, chunk_corpus"],
+            ["src/phishrag/embeddings.py (từ khung → code)",
+             "class Embedder (model + tiền tố + cache), search, save_index / load_index"],
+            ["src/phishrag/evaluation.py (mới)",
+             "đọc câu hỏi, hit@K, MRR, nhóm Pháp / Anh, đoạn RFC trong top 5, quy tắc chọn"],
+            ["scripts/boucle_k.py (mới)", "chạy toàn bộ so sánh, đo % đoạn bị cắt cụt, ghi bảng kết quả"],
+            ["scripts/chunk_embed.py (mới)", "tạo và lưu cấu hình được chọn, in 5 đoạn ngẫu nhiên"],
+            ["sources.json (sửa), scripts/audit_corpus.py (sửa)",
+             "thêm editeur_court, titre_court; audit giữ lại 2 trường này"],
+            ["data/eval/questions.json (sửa), questions.md (sinh lại)", "thêm Q12–Q22 (câu hỏi bổ sung)"],
+            ["scripts/verify_questions.py, export_readable.py (sửa)", "chấp nhận câu hỏi bổ sung (serie)"],
+            ["scripts/report_etape3.py (mới), report_code.py, build_report.py (sửa)",
+             "4 PDF của bước 3 vào docs/etape3/, sắp xếp docs/, MUC_LUC.md"],
+            ["src/phishrag/parsing.py (sửa)", "sửa bước 2: chân trang xen kẽ, mục lục, tham khảo RFC"],
+            ["tests/test_chunking.py (mới), tests/test_parsing.py (sửa)",
+             "kiểm thử cách cắt, nhãn, quy tắc chọn, index"],
+            ["config.yaml, .gitignore, requirements.txt, README.md (sửa)",
+             "cấu hình được chọn, bỏ bge-m3, data/chunks/ ngoài Git"],
+            ["data/eval/resultats_boucle_k.json (mới) + _v1.json (lần 1)",
+             f"kết quả {n_conf} cấu hình; lần 1: 27 cấu hình, 10 câu hỏi"],
+            ["data/chunks/ (mới, ngoài Git)", "chunks.jsonl, embeddings.npy, meta.json, cache/ (vector đã tính)"],
+        ], [44, 56], small=True),
+
+        "## 4. Từng class và hàm chính",
+        "### Chunk (class dữ liệu, chunking.py)",
+        "**Vai trò:** một đoạn văn kèm mọi thông tin để trích dẫn: `id` (« tên-file-số »), `source`, `format`, "
+        "`page` hoặc `section`, `titre`, `texte`, `langue`, và `document` (nhãn « nhà xuất bản – tên ngắn »).",
+        methods_table([
+            ("Chunk.to_embed", "—", "str",
+             "văn bản đưa vào model: « [document] titre : texte », không lặp lại tiêu đề"),
+            ("Chunk.location", "—", "str", "« page 51 » hoặc « section 2 »"),
+        ]),
+        "### Các hàm cắt (chunking.py)",
+        methods_table([
+            ("cut_fixed(text, size, overlap)", "1 trang/mục", "list (vị trí, đoạn)",
+             "cửa sổ N ký tự, chồng lấn, không cắt giữa chữ"),
+            ("cut_paragraphs(text, size, overlap)", "1 trang/mục", "list",
+             "gom đoạn văn đến N ký tự; đoạn quá dài cắt lại; tiêu đề không đứng cuối"),
+            ("cut_titles(text, size, overlap)", "1 trang/mục", "list (vị trí, tiêu đề, thân)",
+             "mỗi mục một đoạn, tiêu đề tách riêng"),
+            ("document_labels()", "—", "dict id → nhãn", "đọc editeur_court, titre_court trong sources.json"),
+            ("chunk_corpus(docs, strategy, size)", "28 JSON", "list[Chunk]", "cả corpus, mỗi đoạn có nhãn tài liệu"),
+        ]),
+        "**Được gọi bởi:** boucle_k.py, chunk_embed.py. **Gọi đến:** `re`, config.py, sources.json.\n",
+        "### Embedder (class, embeddings.py)",
+        "**Vai trò:** một model embedding với tiền tố đúng (e5: « query: » / « passage: ») và cache: một đoạn đã "
+        "tính vector thì không tính lại (khóa = SHA-1 của văn bản).",
+        methods_table([
+            ("model (thuộc tính)", "—", "SentenceTransformer", "tải model lần đầu; tối đa 512 token (MiniLM: 128)"),
+            ("embed_passages(texts)", "list[str]", "ma trận numpy", "vector chuẩn hóa của các đoạn, dùng cache"),
+            ("embed_queries(questions)", "list[str]", "ma trận numpy", "vector của câu hỏi (tiền tố « query: » cho e5)"),
+            ("search(q, vectors, k) (hàm)", "vector", "chỉ số top k", "độ tương đồng cosin = tích vô hướng"),
+            ("save_index / load_index (hàm)", "thư mục", "đoạn, vector, meta", "lưu cho bước 4; báo lỗi nếu model khác"),
+        ]),
+        "**Được gọi bởi:** boucle_k.py, chunk_embed.py, (bước 4: API). **Gọi đến:** sentence-transformers, numpy.\n",
+        "### evaluation.py (hàm)",
+        methods_table([
+            ("load_questions()", "—", "list[Question]", f"{n_q} câu hỏi (bỏ Q11), nhóm « fr » hoặc « en »"),
+            ("is_good(chunk, expected)", "1 đoạn", "bool", "đúng file và đúng trang/mục không"),
+            ("evaluate(questions, ranked)", "top 5 mỗi câu", "dict", "hit@1/3/5, MRR, theo nhóm, số đoạn RFC trong top 5"),
+            ("rank_configurations(results, tolerance)", "các kết quả", "list đã xếp hạng",
+             "quy tắc chọn; tolerance=1: chênh hit@5 ≤ 1 câu hỏi = bằng nhau"),
+        ]),
+        "### scripts/boucle_k.py và scripts/chunk_embed.py",
+        methods_table([
+            ("boucle_k.main()", "--models (tùy chọn)", "JSON kết quả",
+             f"{n_conf} cấu hình; ghi cấu hình thắng theo quy tắc mới và quy tắc cũ"),
+            ("truncated_share(embedder, texts)", "các đoạn", "tỉ lệ", "% đoạn dài hơn giới hạn token của model"),
+            ("chunk_embed.main()", "config.yaml", "data/chunks/", "tạo cấu hình được chọn, kiểm tra hit@K, in 5 đoạn ngẫu nhiên"),
+        ]),
+
+        "## 5. Cách chạy",
+        pre(
+            "pip install -r requirements.txt               # thêm sentence-transformers (torch CPU)\n"
+            "python scripts/verify_questions.py            # kiểm tra trích dẫn của mọi câu hỏi\n"
+            "python scripts/boucle_k.py                    # so sánh 18 cấu hình (lần đầu: tải model + tính vector)\n"
+            "python scripts/boucle_k.py --models MiniLM-L12   # chỉ một model\n"
+            "python scripts/chunk_embed.py                 # cấu hình được chọn -> data/chunks/ + 5 đoạn ngẫu nhiên\n"
+            "python -m pytest -q                           # kiểm thử\n"
+            "python scripts/build_report.py --etape 3      # 4 file PDF của bước 3 + MUC_LUC.md\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        f"- Chọn **{best['strategie']} / {best['taille']} ký tự / {best['modele'].split('/')[-1]}** vì đứng đầu "
+        "theo quy tắc chọn (hit@5, rồi hit@1, MRR, ít RFC, model nhẹ) với quy tắc mới: chênh hit@5 ≤ 1 câu hỏi "
+        "được coi là bằng nhau.",
+        "- Chọn **thêm nhãn tài liệu** vào văn bản vector hóa vì một đoạn thường không nhắc lại tên tài liệu "
+        "(ví dụ: câu hỏi về « ANSSI » nhưng đoạn đúng không có chữ ANSSI).",
+        "- Chọn **bỏ bge-m3** vì ở lần 1 nó chậm nhất, hit@5 thấp nhất và bị RFC chiếm chỗ nhiều nhất.",
+        "- Chọn **thêm 11 câu hỏi** vì với 10 câu hỏi, một câu đã thay đổi điểm 0,1.",
+        "- Chọn **không bao giờ vượt ranh giới trang/mục** vì nếu không, trích dẫn sẽ sai trang.",
+        "- Chọn **cache vector trên đĩa** vì PyTorch không dùng GPU tích hợp Intel Arc: mọi thứ tính bằng CPU.",
+        "- **Không** dùng all-MiniLM-L6-v2 vì fiche nói model này chỉ dành cho tiếng Anh.\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Qu'est-ce que hit@5 ?",
+             "C'est la part des questions où un bon passage est dans les 5 premiers résultats. "
+             "Un bon passage vient du bon fichier et de la bonne page.",
+             "hit@5 là gì? — Tỉ lệ câu hỏi có đoạn đúng trong 5 kết quả đầu; đoạn đúng là đúng file và đúng trang."),
+            ("Pourquoi ajouter le nom du document devant chaque passage ?",
+             "Un passage ne répète pas toujours qui parle ni de quel document il vient. Le libellé donne ce contexte "
+             "au modèle. Les métadonnées pour citer ne changent pas.",
+             "Vì sao thêm tên tài liệu trước mỗi đoạn? — Đoạn văn thường không nhắc lại ai nói, thuộc tài liệu nào; "
+             "nhãn cho model thêm ngữ cảnh. Metadata để trích dẫn không đổi."),
+            ("Vous avez changé la règle de choix ?",
+             "J'ai gardé la règle et j'ai ajouté une règle écrite : un écart d'une seule question compte comme une "
+             "égalité. Je donne aussi le résultat de l'ancienne règle.",
+             "Bạn đã đổi quy tắc chọn? — Tôi giữ quy tắc cũ và thêm một quy tắc ghi rõ: chênh một câu hỏi coi như "
+             "bằng nhau. Tôi cũng ghi kết quả theo quy tắc cũ."),
+            ("Que se passe-t-il si on change de modèle ?",
+             "Il faut recalculer tous les vecteurs. Le nom du modèle est enregistré ; une recherche avec un autre "
+             "modèle donne une erreur.",
+             "Đổi model thì sao? — Phải tính lại toàn bộ vector. Tên model được lưu; tìm bằng model khác sẽ báo lỗi."),
         ]),
     ]
     return "\n".join(L)

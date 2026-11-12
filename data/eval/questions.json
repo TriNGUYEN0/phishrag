@@ -122,5 +122,149 @@
     "type": "bonus_hors_corpus",
     "difficulte": "moyenne",
     "remarque": "Question bonus, en plus des 10 questions officielles (dont la réponse doit se trouver dans le corpus). Elle teste le refus de répondre."
+  },
+  {
+    "id": "Q12",
+    "question": "Une entreprise est victime d'une escroquerie aux faux ordres de virement et le virement est déjà parti. Que doit-elle faire auprès de sa banque ?",
+    "reponse_attendue": "Contacter au plus vite sa banque pour demander le retour des fonds ; la banque peut exiger le dépôt de plainte pour récupérer les sommes.",
+    "fichier_source": "data/raw/pdf/cybermalveillance_fiche-reflexe-fovi_2023.pdf",
+    "page_ou_section": "page 1",
+    "extrait_exact": "votre banque pour demander le retour des fonds",
+    "type": "factuelle",
+    "difficulte": "facile",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q13",
+    "question": "D'après le guide d'hygiène informatique de l'ANSSI, pourquoi faut-il interdire la redirection des messages professionnels vers une messagerie personnelle ?",
+    "reponse_attendue": "Parce que cette redirection constitue une fuite irrémédiable d'informations de l'entité (mesure 24, « Protéger sa messagerie professionnelle »).",
+    "fichier_source": "data/raw/pdf/anssi_guide-hygiene-informatique_2017.pdf",
+    "page_ou_section": "page 34",
+    "extrait_exact": "la redirection de messages professionnels vers une messagerie personnelle est à proscrire car cela constitue une fuite irrémédiable",
+    "type": "factuelle",
+    "difficulte": "moyenne",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q14",
+    "question": "Selon l'ANSSI, comment le groupe Scattered Spider a-t-il utilisé l'hameçonnage pour attaquer des environnements cloud ?",
+    "reponse_attendue": "Il a créé des noms de domaine qui usurpent l'identité de fournisseurs de services PaaS et SaaS (comme ServiceNow) pour récolter des identifiants de connexion ; il a aussi appelé le support technique en se faisant passer pour un employé à haut privilège.",
+    "fichier_source": "data/raw/pdf/certfr_etat-menace-cloud_2025.pdf",
+    "page_ou_section": "page 13",
+    "extrait_exact": "ils auraient également créé des noms de domaine usurpant l’identité de fournisseurs de services PaaS et SaaS, tel que SERVICENOW, pour récolter des identifiants de connexion",
+    "type": "factuelle",
+    "difficulte": "moyenne",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q15",
+    "question": "Un particulier victime d'hameçonnage veut porter plainte. Quelle association peut l'aider gratuitement, et à quel numéro ?",
+    "reponse_attendue": "Une association de France Victimes, au 116 006 (appel et service gratuits, 7 jours sur 7 de 9 h à 19 h).",
+    "fichier_source": "data/raw/html/cybermalveillance_que-faire-phishing_2026.html",
+    "page_ou_section": "section 6 — Victime d’hameçonnage, que faire ?",
+    "extrait_exact": "vous pouvez être accompagné gratuitement dans cette démarche par une association de France Victimes au 116 006 (appel et service gratuits)",
+    "type": "factuelle",
+    "difficulte": "facile",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q16",
+    "question": "Selon la CNIL, que faut-il faire d'un message douteux reçu sur sa messagerie professionnelle ?",
+    "reponse_attendue": "Ne pas ouvrir les pièces jointes ni répondre ; le transférer au service informatique et au responsable de la sécurité des systèmes d'information (RSSI) pour vérification, et attendre leur réponse avant de le supprimer.",
+    "fichier_source": "data/raw/html/cnil_phishing-detecter-message-malveillant_2015.html",
+    "page_ou_section": "section 3 — Comment réagir ?",
+    "extrait_exact": "transférez-le au service informatique et au responsable de la sécurité des systèmes d'information de votre entreprise pour vérification",
+    "type": "factuelle",
+    "difficulte": "facile",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q17",
+    "question": "Qui a créé le mot « hameçonnage », et en quelle année ?",
+    "reponse_attendue": "L'Office québécois de la langue française, en avril 2004 (néologisme québécois). En France, « hameçonnage » remplace « filoutage » au Journal officiel du 14 septembre 2021.",
+    "fichier_source": "data/raw/html/wikipedia_hameconnage_2026.html",
+    "page_ou_section": "section 2 — Terminologie",
+    "extrait_exact": "« Hameçonnage » est un néologisme québécois créé en avril 2004 par l'Office québécois de la langue française",
+    "type": "factuelle",
+    "difficulte": "facile",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q18",
+    "question": "Dans la RFC 7489 (DMARC, 2015), à quoi sert la balise « pct » et quelle est sa valeur par défaut ?",
+    "reponse_attendue": "Elle donne le pourcentage des messages du domaine auxquels la politique DMARC s'applique (entier de 0 à 100) ; la valeur par défaut est 100.",
+    "fichier_source": "data/raw/txt/ietf_rfc7489-dmarc_2015.txt",
+    "page_ou_section": "page 18",
+    "extrait_exact": "pct: (plain-text integer between 0 and 100, inclusive; OPTIONAL; default is 100). Percentage of messages from the Domain Owner's mail stream to which the DMARC policy is to be applied.",
+    "type": "factuelle",
+    "difficulte": "moyenne",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q19",
+    "question": "Dans le modèle de charte informatique du GHR, quand un courriel est-il considéré comme personnel, et sinon comment est-il considéré ?",
+    "reponse_attendue": "Il est personnel s'il porte la mention expresse ou manifeste de son caractère personnel (il est alors protégé par le secret des correspondances) ; sinon, il est présumé professionnel.",
+    "fichier_source": "data/raw/docx/ghr_modele-charte-informatique_2024.docx",
+    "page_ou_section": "section 19 — Conditions d’utilisation",
+    "extrait_exact": "Tout message qui comportera la mention expresse ou manifeste de son caractère personnel bénéficiera du droit au respect de la vie privée et du secret des correspondances. A défaut, le message est présumé professionnel.",
+    "type": "factuelle",
+    "difficulte": "moyenne",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q20",
+    "question": "Selon MITRE ATT&CK, qu'est-ce que le « spearphishing » ?",
+    "reponse_attendue": "C'est un hameçonnage ciblé : l'attaquant vise une personne, une entreprise ou un secteur précis, à la différence des campagnes de masse non ciblées.",
+    "fichier_source": "data/raw/html/mitre_attack-t1566-phishing_2026.html",
+    "page_ou_section": "section 1 — (introduction)",
+    "extrait_exact": "Phishing can be targeted, known as spearphishing. In spearphishing, a specific individual, company, or industry will be targeted by the adversary.",
+    "type": "definition",
+    "difficulte": "facile",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q21",
+    "question": "Comment un serveur qui reçoit un courriel signé avec DKIM trouve-t-il la clé publique, et sous quel nom DNS cette clé est-elle publiée ?",
+    "reponse_attendue": "Il lit dans l'en-tête le domaine signataire (d=, SDID) et le sélecteur (s=), puis récupère la clé publique dans le DNS de ce domaine (Wikipédia). La clé est dans un sous-domaine « _domainkey » : pour d=example.com et s=foo.bar, la requête porte sur foo.bar._domainkey.example.com (RFC 6376).",
+    "fichier_source": [
+      "data/raw/html/wikipedia_dkim_2026.html",
+      "data/raw/txt/ietf_rfc6376-dkim_2011.txt"
+    ],
+    "page_ou_section": ["section 3 — Principe", "page 29"],
+    "extrait_exact": [
+      "afin de récupérer la clé publique publiée dans le serveur DNS du SDID",
+      "All DKIM keys are stored in a subdomain named \"_domainkey\"."
+    ],
+    "type": "multi-documents",
+    "difficulte": "difficile",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
+  },
+  {
+    "id": "Q22",
+    "question": "Pourquoi une liste de diffusion peut-elle casser une signature DKIM, et quel protocole permet de garder le résultat de l'authentification à travers les intermédiaires ?",
+    "reponse_attendue": "La liste de diffusion ajoute des annotations au message, ce qui casse la signature DKIM (Wikipédia). Le protocole ARC (Authenticated Received Chain, RFC 8617) permet à chaque intermédiaire d'ajouter son évaluation d'authentification, qui survit au transit par les intermédiaires.",
+    "fichier_source": [
+      "data/raw/html/wikipedia_dkim_2026.html",
+      "data/raw/txt/ietf_rfc8617-arc_2019.txt"
+    ],
+    "page_ou_section": ["section 5 — Faiblesses", "page 5"],
+    "extrait_exact": [
+      "Le système DKIM ne gère pas l'ajout d'annotations par un serveur de liste de diffusion, l'ajout d'une signature tierce cassant le code de la signature DKIM.",
+      "ARC extends this mechanism to survive transit through intermediary Administrative Management Domains (ADMDs)."
+    ],
+    "type": "multi-documents",
+    "difficulte": "difficile",
+    "serie": "complementaire",
+    "remarque": "Question complémentaire ajoutée à l'étape 3 (12/11) : avec 10 questions, une seule question change hit@K de 0,1 ; ces questions couvrent aussi des documents qui n'avaient aucune question."
   }
 ]

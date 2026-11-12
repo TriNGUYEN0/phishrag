@@ -3,18 +3,19 @@
 Usage:
     python scripts/build_report.py                        # all documents of all steps
     python scripts/build_report.py --etape 2              # only Étape 2
-    python scripts/build_report.py --etape 1 --doc code   # only docs/code_etape1_vi.pdf
+    python scripts/build_report.py --etape 1 --doc code   # only docs/etape1/4_code_etape1_vi.pdf
 
-Outputs for step N (writing rules: see CLAUDE.md, section "Règles de rédaction"):
-    docs/rapport_etapeN.pdf        report for the teacher, simple French (B1), 4-5 pages
-    docs/rapport_etapeN_vi.pdf     same content in Vietnamese (for the author)
-    docs/aide_memoire_etapeN.pdf   oral script FR/VI, likely questions, FR-VI glossary
-    docs/code_etapeN_vi.pdf        structure of the code, in Vietnamese (3-6 pages)
-    + the Markdown source of each file (docs/*.md) and the figures (docs/figures/)
+Outputs for step N, all in docs/etapeN/ (layout: see CLAUDE.md, "Organisation de docs/"):
+    1_rapport_etapeN_fr.pdf        report for the teacher, simple French (B1), 4-5 pages
+    2_rapport_etapeN_vi.pdf        same content in Vietnamese (for the author)
+    3_aide_memoire_etapeN.pdf      oral script FR/VI, likely questions, FR-VI glossary
+    4_code_etapeN_vi.pdf           structure of the code, in Vietnamese (3-6 pages)
+    + the Markdown source of each file (same name, .md) and the figures (docs/etapeN/figures/)
 
 Where the content is written:
     this file            shared PDF tools (table, to_pdf, check_pdf) + Étape 1 report content
     report_etape2.py     Étape 2 report, Vietnamese version, aide-mémoire
+    report_etape3.py     Étape 3 report, Vietnamese version, aide-mémoire, hit@K chart
     report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
@@ -49,7 +50,27 @@ sys.path.insert(0, str(ROOT / "src"))
 from phishrag.config import path  # noqa: E402
 
 DOCS = path("docs")
-FIG = DOCS / "figures"
+# File name of each kind of document, inside docs/etapeN/ (numbered: reading order).
+DOC_FILES = {"rapport": "1_rapport_etape{n}_fr", "vi": "2_rapport_etape{n}_vi",
+             "aide": "3_aide_memoire_etape{n}", "code": "4_code_etape{n}_vi"}
+
+
+def etape_dir(n: int) -> Path:
+    return DOCS / f"etape{n}"
+
+
+def fig_dir(n: int) -> Path:
+    return etape_dir(n) / "figures"
+
+
+def doc_name(n: int, kind: str) -> str:
+    """'etape2/1_rapport_etape2_fr' (path relative to docs/, without extension)."""
+    return f"etape{n}/" + DOC_FILES[kind].format(n=n)
+
+
+def fig_ref(p: Path) -> str:
+    """Markdown link to a figure: the .md file lives in docs/etapeN/, figures in docs/etapeN/figures/."""
+    return f"figures/{p.name}"
 BLUE, INK, INK2, GRID = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df"
 FORMAT_LABEL = {"pdf": "PDF", "html": "HTML", "docx": "DOCX", "txt": "TXT"}
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -221,8 +242,8 @@ def figure_sources(stats: dict) -> Path:
     ax.xaxis.grid(True, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     fig.tight_layout()
-    FIG.mkdir(parents=True, exist_ok=True)
-    out = FIG / "repartition_sources.png"
+    fig_dir(1).mkdir(parents=True, exist_ok=True)
+    out = fig_dir(1) / "repartition_sources.png"
     fig.savefig(out, facecolor="white")
     plt.close(fig)
     return out
@@ -271,7 +292,7 @@ def report_fr(F: dict, fig: Path) -> str:
               [[FORMAT_LABEL[f], bf[f]["fr"], bf[f]["en"], bf[f]["total"]] for f in ("pdf", "html", "txt", "docx")]
               + [["**Total**", f"**{F['n_fr']}**", f"**{F['n_en']}**", f"**{F['n_valid']}**"]],
               [34, 22, 22, 22]),
-        f"![Documents par source]({fig.relative_to(DOCS).as_posix()})\n",
+        f"![Documents par source]({fig_ref(fig)})\n",
         "Les documents en anglais sont des **RFC** et une page du **MITRE**. Une RFC est une norme officielle "
         f"d'Internet. Les 5 RFC contiennent {F['rfc_share']} % des mots du corpus. C'est un risque : elles peuvent "
         "prendre trop de place dans les résultats.\n",
@@ -418,7 +439,7 @@ def report_vi(F: dict, fig: Path) -> str:
               [[FORMAT_LABEL[f], bf[f]["fr"], bf[f]["en"], bf[f]["total"]] for f in ("pdf", "html", "txt", "docx")]
               + [["**Tổng**", f"**{F['n_fr']}**", f"**{F['n_en']}**", f"**{F['n_valid']}**"]],
               [34, 22, 22, 22]),
-        f"![Số tài liệu theo nguồn]({fig.relative_to(DOCS).as_posix()})\n",
+        f"![Số tài liệu theo nguồn]({fig_ref(fig)})\n",
         "*Biểu đồ: số tài liệu hợp lệ theo nguồn (giữ nhãn tiếng Pháp như trong rapport).*\n",
         "Tài liệu tiếng Anh là các **RFC** và một trang **MITRE**. RFC là chuẩn chính thức của Internet. "
         f"5 RFC chiếm {F['rfc_share']} % số từ của corpus. Đây là rủi ro: chúng có thể chiếm quá nhiều chỗ trong kết quả tìm kiếm.\n",
@@ -588,7 +609,7 @@ def to_pdf(md_text: str, pdf_path: Path, footer: str) -> None:
     page = (f"<html><head><meta charset='utf-8'><style>{font_css()}{CSS}</style></head><body>"
             f"<div id='footer'>{footer} — <pdf:pagenumber/> / <pdf:pagecount/></div>{body}</body></html>")
     with open(pdf_path, "wb") as f:
-        status = pisa.CreatePDF(page, dest=f, encoding="utf-8", path=str(DOCS / "page.html"))
+        status = pisa.CreatePDF(page, dest=f, encoding="utf-8", path=str(pdf_path.parent / "page.html"))
     if status.err:
         raise RuntimeError(f"xhtml2pdf : {status.err} erreur(s) pour {pdf_path.name}")
 
@@ -621,19 +642,68 @@ def etape1_docs(kinds: set[str]) -> list[tuple]:
         F = collect_facts()
         fig = figure_sources(F["stats"])
         if "rapport" in kinds:
-            docs.append(("rapport_etape1", report_fr(F, fig), "PhishRAG — Rapport de l'Étape 1",
+            docs.append((doc_name(1, "rapport"), report_fr(F, fig), "PhishRAG — Rapport de l'Étape 1",
                          FR_CHARS + ["hameçonnage"], 5))
         if "vi" in kinds:
-            docs.append(("rapport_etape1_vi", report_vi(F, fig), "PhishRAG — Báo cáo Bước 1 (bản tiếng Việt)",
+            docs.append((doc_name(1, "vi"), report_vi(F, fig), "PhishRAG — Báo cáo Bước 1 (bản tiếng Việt)",
                          VI_CHARS + ["lừa đảo", "é", "ẩ"], 6))
         if "aide" in kinds:
-            docs.append(("aide_memoire_etape1", aide_memoire(F), "PhishRAG — Aide-mémoire oral, Étape 1",
+            docs.append((doc_name(1, "aide"), aide_memoire(F), "PhishRAG — Aide-mémoire oral, Étape 1",
                          ["Étape", "hameçonnage", "ç", "lừa đảo", "ệ", "đ"], 2))
     if "code" in kinds:
         from report_code import code_etape1
-        docs.append(("code_etape1_vi", code_etape1(), "PhishRAG — Cấu trúc code, Bước 1 (Étape 1)",
+        docs.append((doc_name(1, "code"), code_etape1(), "PhishRAG — Cấu trúc code, Bước 1 (Étape 1)",
                      VI_CHARS + ["é"], 6))
     return docs
+
+
+# --------------------------------------------------------------------------- #
+# docs/MUC_LUC.md: table of contents of docs/, in Vietnamese, rebuilt from the files present
+# --------------------------------------------------------------------------- #
+ETAPE_VI = {
+    1: "Bước 1 — Khung dự án, corpus: chọn chủ đề, tải và kiểm tra 28 tài liệu, viết 10 câu hỏi kiểm thử.",
+    2: "Bước 2 — Parsing và làm sạch: mỗi tài liệu thành một file JSON sạch, giữ số trang / mục để trích dẫn.",
+    3: "Bước 3 — Cắt đoạn (chunking) và vector hóa: so sánh 3 cách cắt × 3 kích thước × 2 model bằng hit@K "
+       "trên 21 câu hỏi (lần 1: 3 model, 10 câu hỏi).",
+}
+FILE_VI = {
+    "1_": "báo cáo cho giảng viên (tiếng Pháp B1)",
+    "2_": "cùng nội dung, bản tiếng Việt cho tác giả",
+    "3_": "aide-mémoire: câu nói khi thuyết trình (Pháp + Việt), câu hỏi có thể gặp, bảng thuật ngữ",
+    "4_": "cấu trúc code (tiếng Việt): luồng dữ liệu, file, class, cách chạy, lựa chọn",
+}
+FIGURE_VI = {
+    "repartition_sources.png": "biểu đồ: số tài liệu hợp lệ theo nguồn",
+    "code_etape1_flux.png": "sơ đồ luồng dữ liệu của code bước 1",
+    "code_etape2_flux.png": "sơ đồ luồng dữ liệu của code bước 2",
+    "code_etape3_flux.png": "sơ đồ luồng dữ liệu của code bước 3",
+    "hit_k_configurations.png": "biểu đồ: hit@1 / hit@3 / hit@5 của 18 cấu hình, lần so sánh 2 (cách cắt × kích thước × model)",
+}
+
+
+def write_muc_luc() -> Path:
+    L = ["# Mục lục thư mục docs/ (PhishRAG)",
+         "*File này được sinh tự động bởi `scripts/build_report.py` từ các file có thật trong `docs/`.*\n",
+         "## Chung",
+         "- `00_consignes/` — các PDF của giảng viên (fiche các bước, fiche ví dụ, fiche giải thích).",
+         "- `CHOIX.md` — nhật ký các lựa chọn kỹ thuật (tiếng Pháp), mỗi bước một mục « ## Étape N ».",
+         "- `archive/` — các phiên bản cũ.", "- `MUC_LUC.md` — file mục lục này.", ""]
+    for n in sorted(ETAPE_VI):
+        folder = etape_dir(n)
+        if not folder.exists():
+            continue
+        L += [f"## Étape {n} — `etape{n}/`", ETAPE_VI[n], ""]
+        for f in sorted(folder.glob("*.pdf")):
+            L.append(f"- `{f.name}` — {FILE_VI.get(f.name[:2], '')}")
+        mds = sorted(folder.glob("*.md"))
+        if mds:
+            L.append(f"- `*.md` ({len(mds)} file) — mã nguồn Markdown của từng PDF, cùng tên")
+        for f in sorted(fig_dir(n).glob("*.png")) if fig_dir(n).exists() else []:
+            L.append(f"- `figures/{f.name}` — {FIGURE_VI.get(f.name, 'hình của bước này')}")
+        L.append("")
+    out = DOCS / "MUC_LUC.md"
+    out.write_text("\n".join(L), encoding="utf-8")
+    return out
 
 
 def main() -> int:
@@ -641,14 +711,14 @@ def main() -> int:
 
     python scripts/build_report.py                       # every document of every step
     python scripts/build_report.py --etape 2             # the 4 documents of Étape 2
-    python scripts/build_report.py --etape 1 --doc code  # only docs/code_etape1_vi.pdf
+    python scripts/build_report.py --etape 1 --doc code  # only docs/etape1/4_code_etape1_vi.pdf
     Documents per step: rapport (FR), vi (Vietnamese version), aide (oral aide-mémoire),
-    code (code structure, in Vietnamese: docs/code_etapeN_vi.pdf).
+    code (code structure, in Vietnamese). Files go to docs/etapeN/ (see DOC_FILES).
     """
     import argparse
 
     parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2], help="étapes (défaut : toutes)")
+    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3], help="étapes (défaut : toutes)")
     parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
     args = parser.parse_args()
     kinds = set(args.doc)
@@ -661,12 +731,17 @@ def main() -> int:
         elif etape == 2:
             from report_etape2 import etape2_docs
             docs += etape2_docs(kinds)
+        elif etape == 3:
+            from report_etape3 import etape3_docs
+            docs += etape3_docs(kinds)
         else:
             print(f"Étape {etape} : pas encore de documents")
     for name, md_text, footer, chars, max_pages in docs:
+        (DOCS / name).parent.mkdir(parents=True, exist_ok=True)
         (DOCS / f"{name}.md").write_text(md_text, encoding="utf-8")
         to_pdf(md_text, DOCS / f"{name}.pdf", footer)
         print(check_pdf(DOCS / f"{name}.pdf", chars, max_pages))
+    print(f"Mục lục : {write_muc_luc().relative_to(DOCS.parent)}")
     return 0
 
 

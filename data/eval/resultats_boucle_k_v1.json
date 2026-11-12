@@ -1,0 +1,5927 @@
+{
+ "date": "2026-11-12",
+ "regle_de_choix": "1) hit@5 global le plus haut ; 2) puis hit@1 ; 3) puis MRR ; 4) puis le moins de passages RFC dans le top 5 des questions françaises ; 5) puis le modèle le plus léger.",
+ "meilleure": {
+  "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "strategie": "paragraphes",
+  "taille": 800,
+  "chevauchement": 160
+ },
+ "temps": {
+  "MiniLM-L12": {
+   "chargement_s": 21.0,
+   "encodage_s": 441.0,
+   "passages_encodes": 24001,
+   "passages_par_s": 54.4,
+   "date": "2026-11-12",
+   "depuis_cache": true,
+   "passages_nouveaux_cette_fois": 36
+  },
+  "e5-base": {
+   "chargement_s": 23.3,
+   "encodage_s": 2305.2,
+   "passages_encodes": 24001,
+   "passages_par_s": 10.4,
+   "date": "2026-11-12",
+   "depuis_cache": true,
+   "passages_nouveaux_cette_fois": 36
+  },
+  "bge-m3": {
+   "chargement_s": 70.6,
+   "encodage_s": 7625.1,
+   "passages_encodes": 24001,
+   "passages_par_s": 3.1,
+   "date": "2026-11-12",
+   "depuis_cache": true,
+   "passages_nouveaux_cette_fois": 36
+  }
+ },
+ "configurations": [
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "taille_fixe",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 4615,
+   "longueur_moyenne": 280,
+   "part_rfc": 0.539,
+   "secondes_encodage": 0.6,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.675,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.75,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.812,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.62
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 0.0,
+     "hit@5": 0.5,
+     "mrr": 0.125,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 3",
+       "certfr_etat-menace-cloud_2025.pdf page 12",
+       "certfr_etat-menace-cloud_2025.pdf page 18"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_etat-menace-cloud_2025.pdf page 24",
+       "certfr_etat-menace-cloud_2025.pdf page 23",
+       "certfr_etat-menace-cloud_2025.pdf page 28",
+       "anssi_guide-hygiene-informatique_2017.pdf page 25",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 40"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc7489-dmarc_2015.txt page 19",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 8",
+       "ietf_rfc7489-dmarc_2015.txt page 26",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 49",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc8617-arc_2019.txt page 4",
+       "ietf_rfc9989-dmarc_2026.txt section 8"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 16",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 17"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "taille_fixe",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 2819,
+   "longueur_moyenne": 456,
+   "part_rfc": 0.539,
+   "secondes_encodage": 0.4,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "mrr": 0.617,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.75,
+     "hit@5": 0.75,
+     "mrr": 0.604,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.38
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.667,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "wikipedia_ingenierie-sociale_2026.html section 4"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "certfr_etat-menace-cloud_2025.pdf page 33",
+       "anssi_guide-interconnexion-internet_2020.pdf page 6",
+       "certfr_etat-menace-cloud_2025.pdf page 25",
+       "anssi_guide-hygiene-informatique_2017.pdf page 5"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 18"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "taille_fixe",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 1836,
+   "longueur_moyenne": 692,
+   "part_rfc": 0.532,
+   "secondes_encodage": 0.2,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.7,
+     "hit@5": 0.9,
+     "mrr": 0.683,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.625,
+     "hit@5": 0.875,
+     "mrr": 0.688,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.62
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.667,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "certfr_etat-menace-cloud_2025.pdf page 18",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59",
+       "anssi_guide-hygiene-informatique_2017.pdf page 48",
+       "anssi_guide-hygiene-informatique_2017.pdf page 3",
+       "certfr_etat-menace-cloud_2025.pdf page 30"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 18",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc9989-dmarc_2026.txt section 5"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 14",
+       "ietf_rfc7489-dmarc_2015.txt page 26"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc7489-dmarc_2015.txt page 6",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "ghr_modele-charte-informatique_2024.docx section 3",
+       "anssi_guide-hygiene-informatique_2017.pdf page 7"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 17",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "certfr_etat-menace-cloud_2025.pdf page 34"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "paragraphes",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 5040,
+   "longueur_moyenne": 229,
+   "part_rfc": 0.543,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.8,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.85,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.875,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.875,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.62
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.75,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "anssi_guide-interconnexion-internet_2020.pdf page 6",
+       "ietf_rfc7489-dmarc_2015.txt page 16",
+       "certfr_etat-menace-cloud_2025.pdf page 28",
+       "certfr_etat-menace-cloud_2025.pdf page 25"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7489-dmarc_2015.txt page 39"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 13"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "2/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 49",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "certfr_etat-menace-cloud_2025.pdf page 34"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "paragraphes",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 3087,
+   "longueur_moyenne": 360,
+   "part_rfc": 0.543,
+   "secondes_encodage": 0.0,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.7,
+     "hit@5": 0.9,
+     "mrr": 0.645,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.75,
+     "hit@5": 0.875,
+     "mrr": 0.713,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.38
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.375,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 3",
+       "certfr_etat-menace-cloud_2025.pdf page 18"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_etat-menace-cloud_2025.pdf page 33",
+       "anssi_guide-hygiene-informatique_2017.pdf page 25",
+       "certfr_etat-menace-cloud_2025.pdf page 23",
+       "anssi_guide-hygiene-informatique_2017.pdf page 3",
+       "certfr_etat-menace-cloud_2025.pdf page 25"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 40",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7489-dmarc_2015.txt page 45"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 14",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 13"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "anssi_guide-hygiene-informatique_2017.pdf page 45"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "2/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "anssi_guide-interconnexion-internet_2020.pdf page 49",
+       "ietf_rfc7489-dmarc_2015.txt page 58"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 5,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.2,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "paragraphes",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 1905,
+   "longueur_moyenne": 569,
+   "part_rfc": 0.532,
+   "secondes_encodage": 0.0,
+   "resultats": {
+    "global": {
+     "hit@1": 0.4,
+     "hit@3": 0.8,
+     "hit@5": 1.0,
+     "mrr": 0.628,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.875,
+     "hit@5": 1.0,
+     "mrr": 0.719,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.5
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.267,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59",
+       "anssi_guide-interconnexion-internet_2020.pdf page 3",
+       "anssi_guide-interconnexion-internet_2020.pdf page 51",
+       "anssi_guide-hygiene-informatique_2017.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 5,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.2,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 18",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 17"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc7489-dmarc_2015.txt page 45"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 13",
+       "ietf_rfc7489-dmarc_2015.txt page 64",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "2/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 49",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "ietf_rfc9989-dmarc_2026.txt section 3"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "anssi_guide-hygiene-informatique_2017.pdf page 7",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_fiche-gare-a-l-hameconnage_2026.pdf page 3",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "cnil_fiche-gare-a-l-hameconnage_2026.pdf page 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "titres",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 4676,
+   "longueur_moyenne": 258,
+   "part_rfc": 0.54,
+   "secondes_encodage": 0.0,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.8,
+     "hit@5": 0.9,
+     "mrr": 0.725,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.75,
+     "hit@3": 0.75,
+     "hit@5": 0.875,
+     "mrr": 0.781,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.5
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "certfr_etat-menace-cloud_2025.pdf page 12"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 25",
+       "anssi_guide-interconnexion-internet_2020.pdf page 6"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 14",
+       "ietf_rfc7208-spf_2014.txt page 18"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 13"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "anssi_guide-interconnexion-internet_2020.pdf page 49",
+       "ietf_rfc9989-dmarc_2026.txt section 8"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "titres",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 3052,
+   "longueur_moyenne": 389,
+   "part_rfc": 0.535,
+   "secondes_encodage": 0.0,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.8,
+     "hit@5": 0.9,
+     "mrr": 0.675,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.688,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.25
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.625,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "certfr_etat-menace-cloud_2025.pdf page 18",
+       "certfr_etat-menace-cloud_2025.pdf page 11"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "certfr_etat-menace-cloud_2025.pdf page 30",
+       "anssi_guide-hygiene-informatique_2017.pdf page 5",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 18"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "2/2",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "anssi_guide-interconnexion-internet_2020.pdf page 49",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 16",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "modele_court": "MiniLM-L12",
+   "dimension": 384,
+   "strategie": "titres",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 2150,
+   "longueur_moyenne": 535,
+   "part_rfc": 0.526,
+   "secondes_encodage": 0.0,
+   "resultats": {
+    "global": {
+     "hit@1": 0.7,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.725,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.75,
+     "hit@3": 0.75,
+     "hit@5": 0.75,
+     "mrr": 0.75,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.5
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.625,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "certfr_etat-menace-cloud_2025.pdf page 30",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59",
+       "certfr_etat-menace-cloud_2025.pdf page 32"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 18",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc9989-dmarc_2026.txt section 12"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7208-spf_2014.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "ietf_rfc6376-dkim_2011.txt page 7",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "anssi_guide-hygiene-informatique_2017.pdf page 21",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "2/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 49",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "ietf_rfc7489-dmarc_2015.txt page 58",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "ghr_modele-charte-informatique_2024.docx section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "ghr_modele-charte-informatique_2024.docx section 8"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 5",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "taille_fixe",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 4615,
+   "longueur_moyenne": 280,
+   "part_rfc": 0.539,
+   "secondes_encodage": 1.5,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.75,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.75,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.12
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.75,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "anssi_guide-interconnexion-internet_2020.pdf page 6",
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 1",
+       "wikipedia_dmarc_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 7",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 10",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "taille_fixe",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 2819,
+   "longueur_moyenne": 456,
+   "part_rfc": 0.539,
+   "secondes_encodage": 1.8,
+   "resultats": {
+    "global": {
+     "hit@1": 0.7,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.783,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.75,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.792,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.25
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.75,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 25",
+       "ietf_rfc7489-dmarc_2015.txt page 58"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 1",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 7"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "taille_fixe",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 1836,
+   "longueur_moyenne": 692,
+   "part_rfc": 0.532,
+   "secondes_encodage": 1.2,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.683,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.75,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.0
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.417,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 69",
+       "wikipedia_dmarc_2026.html section 2",
+       "certfr_etat-menace-cloud_2025.pdf page 24",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 1",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "2/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "anssi_guide-interconnexion-internet_2020.pdf page 49"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "paragraphes",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 5040,
+   "longueur_moyenne": 229,
+   "part_rfc": 0.543,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "mrr": 0.633,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.729,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.25
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 0.5,
+     "hit@5": 0.5,
+     "mrr": 0.25,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "wikipedia_hameconnage_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 1",
+       "wikipedia_dmarc_2026.html section 2",
+       "certfr_etat-menace-cloud_2025.pdf page 28",
+       "anssi_guide-interconnexion-internet_2020.pdf page 47"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 18"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 1",
+       "wikipedia_dmarc_2026.html section 1",
+       "ietf_rfc7489-dmarc_2015.txt page 45",
+       "ietf_rfc9989-dmarc_2026.txt section 10"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "wikipedia_dmarc_2026.html section 3",
+       "anssi_guide-hygiene-informatique_2017.pdf page 32"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 10",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc7489-dmarc_2015.txt page 41"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "paragraphes",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 3087,
+   "longueur_moyenne": 360,
+   "part_rfc": 0.543,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.8,
+     "hit@5": 0.9,
+     "mrr": 0.658,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.729,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.12
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.375,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "wikipedia_hameconnage_2026.html section 3",
+       "wikipedia_hameconnage_2026.html section 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "anssi_guide-hygiene-informatique_2017.pdf page 52",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 18",
+       "wikipedia_sender-policy-framework_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 1",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "wikipedia_dmarc_2026.html section 3",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 47",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "paragraphes",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 1905,
+   "longueur_moyenne": 569,
+   "part_rfc": 0.532,
+   "secondes_encodage": 0.0,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.667,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.729,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.25
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.417,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 69",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 57"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 1",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "wikipedia_dmarc_2026.html section 3",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc9989-dmarc_2026.txt section 12",
+       "ietf_rfc9989-dmarc_2026.txt section 8"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "titres",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 4676,
+   "longueur_moyenne": 258,
+   "part_rfc": 0.54,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.75,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.75,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.0
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.75,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "wikipedia_hameconnage_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 47"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "wikipedia_dmarc_2026.html section 1",
+       "wikipedia_dmarc_2026.html section 1",
+       "ietf_rfc9989-dmarc_2026.txt section 10"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 7"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 10",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 47"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "titres",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 3052,
+   "longueur_moyenne": 389,
+   "part_rfc": 0.535,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.733,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.75,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.812,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.0
+    },
+    "en": {
+     "hit@1": 0.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.417,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "anssi_guide-interconnexion-internet_2020.pdf page 21",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 25"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 1",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "intfloat/multilingual-e5-base",
+   "modele_court": "e5-base",
+   "dimension": 768,
+   "strategie": "titres",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 2150,
+   "longueur_moyenne": 535,
+   "part_rfc": 0.526,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "mrr": 0.75,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.688,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.25
+    },
+    "en": {
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 1",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_hameconnage_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 69",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "anssi_guide-interconnexion-internet_2020.pdf page 21",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "wikipedia_dmarc_2026.html section 1",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "wikipedia_dmarc_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 3",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "ghr_modele-charte-informatique_2024.docx section 10"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "ietf_rfc7489-dmarc_2015.txt page 58",
+       "ietf_rfc9989-dmarc_2026.txt section 8"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 8"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "taille_fixe",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 4615,
+   "longueur_moyenne": 280,
+   "part_rfc": 0.539,
+   "secondes_encodage": 4.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.6,
+     "hit@5": 0.8,
+     "mrr": 0.59,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.625,
+     "hit@5": 0.875,
+     "mrr": 0.613,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.88
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 0.5,
+     "mrr": 0.5,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "ietf_rfc7489-dmarc_2015.txt page 58",
+       "ietf_rfc8617-arc_2019.txt page 22",
+       "ietf_rfc7489-dmarc_2015.txt page 5",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 5,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.2,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 5,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.2,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "ietf_rfc8617-arc_2019.txt page 4",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "wikipedia_dmarc_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "taille_fixe",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 2819,
+   "longueur_moyenne": 456,
+   "part_rfc": 0.539,
+   "secondes_encodage": 5.5,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.8,
+     "hit@5": 0.9,
+     "mrr": 0.675,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.688,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.75
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.625,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_hameconnage_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 5",
+       "ietf_rfc7489-dmarc_2015.txt page 58",
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "ietf_rfc9989-dmarc_2026.txt section 6",
+       "anssi_guide-hygiene-informatique_2017.pdf page 69"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 10"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "eduscol_sequence-cybersecurite-4e_2025.docx section 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certfr_etat-menace-cloud_2025.pdf page 38"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 48",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc8617-arc_2019.txt page 4",
+       "ietf_rfc7489-dmarc_2015.txt page 39"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 4"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "taille_fixe",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 1836,
+   "longueur_moyenne": 692,
+   "part_rfc": 0.532,
+   "secondes_encodage": 2.5,
+   "resultats": {
+    "global": {
+     "hit@1": 0.7,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.725,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.75,
+     "hit@3": 0.75,
+     "hit@5": 0.875,
+     "mrr": 0.781,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.62
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 0.5,
+     "mrr": 0.5,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 5",
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "anssi_guide-hygiene-informatique_2017.pdf page 69",
+       "ietf_rfc7489-dmarc_2015.txt page 53",
+       "ietf_rfc9989-dmarc_2026.txt section 15"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "eduscol_sequence-cybersecurite-4e_2025.docx section 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 48"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 2",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "paragraphes",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 5040,
+   "longueur_moyenne": 229,
+   "part_rfc": 0.543,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.608,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.625,
+     "hit@5": 0.75,
+     "mrr": 0.573,
+     "n": 8,
+     "rfc_dans_top5_moyen": 1.0
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "mrr": 0.75,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 25",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7489-dmarc_2015.txt page 52",
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "ietf_rfc7489-dmarc_2015.txt page 5"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 10"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "eduscol_sequence-cybersecurite-4e_2025.docx section 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc8617-arc_2019.txt page 4",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc9989-dmarc_2026.txt section 8"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "paragraphes",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 3087,
+   "longueur_moyenne": 360,
+   "part_rfc": 0.543,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.587,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.75,
+     "hit@5": 0.75,
+     "mrr": 0.583,
+     "n": 8,
+     "rfc_dans_top5_moyen": 1.0
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.6,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 4",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 5",
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc7489-dmarc_2015.txt page 52",
+       "anssi_guide-hygiene-informatique_2017.pdf page 69"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 5,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.2,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "eduscol_sequence-cybersecurite-4e_2025.docx section 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 5"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/2",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc8617-arc_2019.txt page 4",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 5",
+       "ietf_rfc9989-dmarc_2026.txt section 8"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 4"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "paragraphes",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 1905,
+   "longueur_moyenne": 569,
+   "part_rfc": 0.532,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.6,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.675,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.625,
+     "hit@3": 0.75,
+     "hit@5": 0.75,
+     "mrr": 0.688,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.88
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.625,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 7",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_hameconnage_2026.html section 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 5",
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "anssi_guide-hygiene-informatique_2017.pdf page 69",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 18"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 45",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 1,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "eduscol_sequence-cybersecurite-4e_2025.docx section 1",
+       "ietf_rfc8617-arc_2019.txt page 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "cnil_fiche-gare-a-l-hameconnage_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/2",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 47",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7489-dmarc_2015.txt page 6"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 2"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "titres",
+   "taille": 300,
+   "chevauchement": 60,
+   "nb_passages": 4676,
+   "longueur_moyenne": 258,
+   "part_rfc": 0.54,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.587,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.75,
+     "hit@5": 0.75,
+     "mrr": 0.583,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.75
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 1.0,
+     "mrr": 0.6,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "certfr_etat-menace-cloud_2025.pdf page 21",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "ietf_rfc7489-dmarc_2015.txt page 52"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": 5,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.2,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 14"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/2",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc8617-arc_2019.txt page 4",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "titres",
+   "taille": 500,
+   "chevauchement": 100,
+   "nb_passages": 3052,
+   "longueur_moyenne": 389,
+   "part_rfc": 0.535,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.5,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "mrr": 0.625,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.5,
+     "hit@3": 0.75,
+     "hit@5": 0.875,
+     "mrr": 0.656,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.88
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 0.5,
+     "mrr": 0.5,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 5",
+       "ietf_rfc9989-dmarc_2026.txt section 14",
+       "certfr_etat-menace-cloud_2025.pdf page 21",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc7489-dmarc_2015.txt page 52"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 11"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 16",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 4,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 1,
+      "rr": 0.25,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "ietf_rfc7489-dmarc_2015.txt page 58",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc9989-dmarc_2026.txt section 8"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 3"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 2,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.5,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "modele": "BAAI/bge-m3",
+   "modele_court": "bge-m3",
+   "dimension": 1024,
+   "strategie": "titres",
+   "taille": 800,
+   "chevauchement": 160,
+   "nb_passages": 2150,
+   "longueur_moyenne": 535,
+   "part_rfc": 0.526,
+   "secondes_encodage": 0.1,
+   "resultats": {
+    "global": {
+     "hit@1": 0.7,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "mrr": 0.733,
+     "n": 10
+    },
+    "fr": {
+     "hit@1": 0.75,
+     "hit@3": 0.875,
+     "hit@5": 0.875,
+     "mrr": 0.792,
+     "n": 8,
+     "rfc_dans_top5_moyen": 0.62
+    },
+    "en": {
+     "hit@1": 0.5,
+     "hit@3": 0.5,
+     "hit@5": 0.5,
+     "mrr": 0.5,
+     "n": 2
+    },
+    "questions": [
+     {
+      "id": "Q01",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 3",
+       "cybermalveillance_communique-tendances-menace_2026.pdf page 3"
+      ]
+     },
+     {
+      "id": "Q02",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+       "wikipedia_hameconnage_2026.html section 1",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4"
+      ]
+     },
+     {
+      "id": "Q03",
+      "groupe": "fr",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 2,
+      "top5": [
+       "ietf_rfc7489-dmarc_2015.txt page 5",
+       "anssi_guide-hygiene-informatique_2017.pdf page 69",
+       "certfr_etat-menace-cloud_2025.pdf page 40",
+       "certfr_etat-menace-cloud_2025.pdf page 28",
+       "ietf_rfc7489-dmarc_2015.txt page 58"
+      ]
+     },
+     {
+      "id": "Q04",
+      "groupe": "en",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 4,
+      "top5": [
+       "ietf_rfc7208-spf_2014.txt page 17",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "ietf_rfc7208-spf_2014.txt page 43",
+       "wikipedia_sender-policy-framework_2026.html section 2",
+       "ietf_rfc7208-spf_2014.txt page 43"
+      ]
+     },
+     {
+      "id": "Q05",
+      "groupe": "en",
+      "rang": null,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "rr": 0.0,
+      "couverture@5": "0/1",
+      "rfc_dans_top5": 5,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 10",
+       "ietf_rfc9989-dmarc_2026.txt section 16"
+      ]
+     },
+     {
+      "id": "Q06",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "certfr_alerte-messageries-instantanees_2026.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q07",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1"
+      ]
+     },
+     {
+      "id": "Q08",
+      "groupe": "fr",
+      "rang": 3,
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/2",
+      "rfc_dans_top5": 3,
+      "top5": [
+       "ietf_rfc9989-dmarc_2026.txt section 8",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "wikipedia_dmarc_2026.html section 2",
+       "ietf_rfc7489-dmarc_2015.txt page 39",
+       "ietf_rfc8617-arc_2019.txt page 4"
+      ]
+     },
+     {
+      "id": "Q09",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "wikipedia_ingenierie-sociale_2026.html section 1",
+       "wikipedia_ingenierie-sociale_2026.html section 4",
+       "wikipedia_ingenierie-sociale_2026.html section 3",
+       "wikipedia_ingenierie-sociale_2026.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 8"
+      ]
+     },
+     {
+      "id": "Q10",
+      "groupe": "fr",
+      "rang": 1,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 1.0,
+      "couverture@5": "1/1",
+      "rfc_dans_top5": 0,
+      "top5": [
+       "dgccrf_hameconnage-comment-faire_2026.html section 2",
+       "cybermalveillance_que-faire-phishing_2026.html section 6",
+       "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+       "cnil_phishing-detecter-message-malveillant_2015.html section 5",
+       "cybermalveillance_que-faire-phishing_2026.html section 6"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

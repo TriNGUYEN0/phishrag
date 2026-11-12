@@ -1,9 +1,9 @@
 """Content of the Étape 2 documents (parsing and cleaning).
 
-    docs/rapport_etape2.pdf        report for the teacher, simple French (B1), at most 4 pages
-    docs/rapport_etape2_vi.pdf     same content in Vietnamese
-    docs/aide_memoire_etape2.pdf   oral script FR/VI, likely questions, FR-VI glossary
-    docs/code_etape2_vi.pdf        code structure (content in report_code.py)
+    docs/etape2/1_rapport_etape2_fr.pdf     report for the teacher, simple French (B1), at most 4 pages
+    docs/etape2/2_rapport_etape2_vi.pdf     same content in Vietnamese
+    docs/etape2/3_aide_memoire_etape2.pdf   oral script FR/VI, likely questions, FR-VI glossary
+    docs/etape2/4_code_etape2_vi.pdf        code structure (content in report_code.py)
 
 All numbers come from data/audit/parsing.json, data/audit/comparaison_html.json,
 data/clean/ and the question check; the sentences are written by hand.
@@ -19,7 +19,7 @@ import textwrap
 from datetime import date
 from pathlib import Path
 
-from build_report import FORMAT_LABEL, FR_CHARS, MOIS, VI_CHARS, num, table  # noqa: E402
+from build_report import FORMAT_LABEL, FR_CHARS, MOIS, VI_CHARS, doc_name, num, table  # noqa: E402
 from phishrag.config import PROJECT_ROOT, path  # noqa: E402
 from phishrag.corpus import read_units  # noqa: E402
 from phishrag.parsing import clean_path  # noqa: E402
@@ -413,16 +413,16 @@ def etape2_docs(kinds: set[str]) -> list[tuple]:
             raise RuntimeError("extraits introuvables dans data/clean : " + "; ".join(F["q_errors"]))
         F["avant_apres"] = before_after()
         if "rapport" in kinds:
-            docs.append(("rapport_etape2", report_fr(F), "PhishRAG — Rapport de l'Étape 2",
+            docs.append((doc_name(2, "rapport"), report_fr(F), "PhishRAG — Rapport de l'Étape 2",
                          FR_CHARS + ["hameçonnage", "AVANT", "APRÈS"], 4))
         if "vi" in kinds:
-            docs.append(("rapport_etape2_vi", report_vi(F), "PhishRAG — Báo cáo Bước 2 (bản tiếng Việt)",
+            docs.append((doc_name(2, "vi"), report_vi(F), "PhishRAG — Báo cáo Bước 2 (bản tiếng Việt)",
                          VI_CHARS + ["làm sạch", "é"], 5))
         if "aide" in kinds:
-            docs.append(("aide_memoire_etape2", aide_memoire(F), "PhishRAG — Aide-mémoire oral, Étape 2",
+            docs.append((doc_name(2, "aide"), aide_memoire(F), "PhishRAG — Aide-mémoire oral, Étape 2",
                          ["Étape", "ç", "làm sạch", "ệ", "đ"], 2))
     if "code" in kinds:
         from report_code import code_etape2
-        docs.append(("code_etape2_vi", code_etape2(), "PhishRAG — Cấu trúc code, Bước 2 (Étape 2)",
+        docs.append((doc_name(2, "code"), code_etape2(), "PhishRAG — Cấu trúc code, Bước 2 (Étape 2)",
                      VI_CHARS + ["é"], 6))
     return docs

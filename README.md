@@ -18,7 +18,7 @@ Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes répartie
 |---|---|---|---|
 | 1 | Cadrage, corpus, ingestion | S1 | ✅ terminée — 28 documents valides, audit, 10 questions (+ 1 bonus), rapport |
 | 2 | Parsing et prétraitement | S2 | ✅ terminée — un JSON propre par document (`data/clean/`), 2 colonnes, en-têtes |
-| 3 | Chunking et vectorisation | S2 | ⏳ à faire (`chunking.py`, `embeddings.py`) |
+| 3 | Chunking et vectorisation | S2 | ✅ terminée — 18 configurations comparées (hit@K, 21 questions), passages + vecteurs dans `data/chunks/` |
 | 4 | Base vectorielle + API REST (FastAPI) | S3 | ⏳ à faire (`vectorstore.py`, `api.py`) |
 | 5 | Moteur de recherche et RAG | S3 | ⏳ à faire (`rag.py`) |
 | 6 | Front-end (chat + sources) | S4 | ⏳ à faire (`app/streamlit_app.py`) |
@@ -41,6 +41,7 @@ sont dans [`data/audit/`](data/audit/).
 
 Les **10 questions de validation** (et une question bonus) sont dans
 [`data/eval/questions.md`](data/eval/questions.md). Leur réponse se trouve dans le corpus, à une page précise.
+À l'étape 3, **11 questions complémentaires** (Q12–Q22) ont été ajoutées pour rendre la mesure plus stable.
 
 ## Parsing et nettoyage (Étape 2)
 
@@ -58,6 +59,25 @@ Le résumé de ce qui a changé est dans [`data/audit/parsing.json`](data/audit/
 python scripts/parse.py                       # data/raw/ -> data/clean/ (~90 s) + vérification des 10 questions
 python scripts/verify_questions.py --clean    # les extraits sont-ils toujours à la bonne page / section ?
 python scripts/compare_html.py                # comparaison BeautifulSoup + règles / trafilatura
+```
+
+## Découpage et vectorisation (Étape 3)
+
+Les textes propres sont découpés en **passages** (*chunks*) qui ne dépassent jamais une page ou une section
+(sinon la citation serait fausse). Trois stratégies de la fiche « découpage » sont comparées : **taille fixe**
+avec chevauchement, **paragraphes**, **titres** ; trois tailles (300, 500, 800 caractères) ; deux modèles
+d'embedding multilingues locaux (paraphrase-multilingual-MiniLM-L12-v2, multilingual-e5-base avec les préfixes
+`query: ` / `passage: `). bge-m3 a été comparé une première fois puis retiré (le plus lent, le moins bon).
+Chaque passage est vectorisé sous la forme « [éditeur – titre court du document] titre : texte ».
+
+La mesure est le **hit@K** (K = 1, 3, 5) sur les 21 questions : la part des questions dont un bon passage (bon
+fichier, bonne page ou section) est dans les K premiers résultats. Les résultats sont dans
+[`data/eval/resultats_boucle_k.json`](data/eval/resultats_boucle_k.json) (première comparaison :
+`resultats_boucle_k_v1.json`) ; la configuration retenue est écrite dans `config.yaml`.
+
+```bash
+python scripts/boucle_k.py        # compare les 18 configurations (1re fois : téléchargement des modèles et calcul, ~1 h sur CPU)
+python scripts/chunk_embed.py     # construit la configuration retenue -> data/chunks/ (hors Git) + 5 passages au hasard
 ```
 
 ## Installation
@@ -128,11 +148,12 @@ config.yaml          paramètres du projet           sources.json / .csv  catalo
 data/raw/            documents bruts (hors Git)      data/audit/          résultats de l'audit
 data/eval/           questions de validation         scripts/             téléchargement, audit, exports
 data/clean/          textes nettoyés (étape 2)       data/chroma/         base vectorielle (étape 4)
+data/chunks/         passages + vecteurs (étape 3)
 src/phishrag/        code du RAG (étapes 2 à 5)      app/                 interface (étapes 6-7)
 tests/               tests pytest
 ```
 
-`data/raw/`, `data/clean/` et `data/chroma/` ne sont pas dans Git : les scripts les reconstruisent.
+`data/raw/`, `data/clean/`, `data/chunks/` et `data/chroma/` ne sont pas dans Git : les scripts les reconstruisent.
 La justification des choix techniques sera ajoutée à ce README à l'étape 8.
 
 ## Licences
