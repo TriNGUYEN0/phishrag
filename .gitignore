@@ -1,0 +1,21 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Corpus brut : trop lourd pour Git. Il se retélécharge avec
+#   python scripts/download_corpus.py   (à partir de sources.json / sources.csv)
+data/raw/
+
+# Données produites par les scripts (reconstructibles)
+# Étape 2 : un JSON par document (python scripts/parse.py)
+data/clean/
+# Étape 4 : base vectorielle Chroma (reconstruite par POST /index)
+data/chroma/
+
+# Documents de travail (rapports, aide-mémoire, journal des choix, consignes) : hors dépôt
+docs/
+
+# Journaux
+*.log

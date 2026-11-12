@@ -1,0 +1,44 @@
+[
+  {
+    "source": "cyber.gouv.fr (ANSSI)",
+    "url": "https://cyber.gouv.fr/sites/default/files/2017/01/guide_hygiene_informatique_anssi.pdf",
+    "motif": "Le serveur renvoie une page de défi anti-robot Incapsula (212 octets de HTML) au lieu du PDF. Nous ne contournons pas cette protection.",
+    "solution": "Mêmes documents ANSSI récupérés sur messervices.cyber.gouv.fr (portail officiel de l'ANSSI)."
+  },
+  {
+    "source": "cyber.gouv.fr (ANSSI)",
+    "url": "https://cyber.gouv.fr/sites/default/files/document/phishing_hameconnage_infographie_anssi.pdf",
+    "motif": "Même protection Incapsula ; le fichier n'existe pas sur messervices.cyber.gouv.fr (404).",
+    "solution": "Abandonné."
+  },
+  {
+    "source": "education.gouv.fr / eduscol.education.gouv.fr",
+    "url": "https://www.education.gouv.fr/operation-cactus-lancement-national-de-la-campagne-de-sensibilisation-l-hameconnage-dans-les-espaces-462735",
+    "motif": "HTTP 403 pour un client automatisé (kit « Opération Cactus »).",
+    "solution": "Ressources Éduscol STI (sti.eduscol.education.fr) utilisées à la place."
+  },
+  {
+    "source": "data.gouv.fr (API /api/1/datasets/?format=docx)",
+    "url": "https://www.data.gouv.fr/api/1/datasets/?format=docx",
+    "motif": "138 jeux de données contiennent un .docx, aucun ne traite de l'hameçonnage ou de la messagerie (recherche par mots-clés : hameçonnage, phishing, cybersécurité, messagerie, charte informatique… : 0 résultat).",
+    "solution": "DOCX cherchés sur les sites éducatifs et institutionnels."
+  },
+  {
+    "source": "coover.fr (site commercial)",
+    "url": "https://www.coover.fr/wp-content/uploads/2020/01/Mod%C3%A8le-de-charte-informatique.docx",
+    "motif": "HTTP 403 pour notre User-Agent explicite (un premier essai avec curl avait renvoyé 263 octets de XML, pas un DOCX). Licence inconnue de toute façon.",
+    "solution": "Abandonné."
+  },
+  {
+    "source": "cybermalveillance.gouv.fr",
+    "url": "https://www.cybermalveillance.gouv.fr/medias/2020/01/Fiche_memo_hameconnage.pdf",
+    "motif": "Doublon de contenu avec la fiche réflexe 2026 (pdf01), plus ancienne.",
+    "solution": "Non retenu pour éviter la redondance."
+  },
+  {
+    "source": "CERT-FR",
+    "url": "https://cert.cyber.gouv.fr/uploads/CERTFR-2024-CTI-001.pdf",
+    "motif": "Panorama de la cybermenace 2023 : très général (48 pages), 13 occurrences seulement des mots-clés du thème.",
+    "solution": "Non retenu."
+  }
+]

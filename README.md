@@ -1,0 +1,123 @@
+# PhishRAG
+
+**Assistant de sensibilisation et de réponse à l'hameçonnage et à la sécurité de la messagerie**, fondé sur
+un système RAG (*Retrieval-Augmented Generation*) **entièrement local et open source**.
+
+**Thème, en une phrase :** « l'hameçonnage en France : comment le reconnaître, s'en protéger (bons réflexes,
+SPF, DKIM, DMARC) et réagir après une attaque ».
+
+L'utilisateur pose une question (« J'ai cliqué sur un lien, que faire ? », « Quelle politique DMARC
+choisir ? ») ; le système cherche les passages pertinents dans un corpus de documents officiels (ANSSI,
+CERT-FR, Cybermalveillance.gouv.fr, CNIL, RFC…) et répond **en citant le fichier et la page ou la section**.
+
+Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes réparties sur 5 séances.
+
+## État d'avancement
+
+| Étape | Contenu | Séance | État |
+|---|---|---|---|
+| 1 | Cadrage, corpus, ingestion | S1 | ✅ terminée — 28 documents valides, audit, 10 questions (+ 1 bonus), rapport |
+| 2 | Parsing et prétraitement | S2 | ⏳ à faire (`src/phishrag/parsing.py`) |
+| 3 | Chunking et vectorisation | S2 | ⏳ à faire (`chunking.py`, `embeddings.py`) |
+| 4 | Base vectorielle + API REST (FastAPI) | S3 | ⏳ à faire (`vectorstore.py`, `api.py`) |
+| 5 | Moteur de recherche et RAG | S3 | ⏳ à faire (`rag.py`) |
+| 6 | Front-end (chat + sources) | S4 | ⏳ à faire (`app/streamlit_app.py`) |
+| 7 | Dataviz et analyse exploratoire | S4 | ⏳ à faire |
+| 8 | Finalisation, tests, évaluation, démo | S5 | ⏳ à faire |
+
+## Le corpus (Étape 1)
+
+| Format | Valides | Exemples |
+|---|---|---|
+| PDF | 10 | fiches réflexes Cybermalveillance, guides ANSSI, fiches CERT-FR, CERT Santé, CNIL |
+| HTML | 9 | Wikipédia (révisions figées), MITRE ATT&CK T1566, CNIL, DGCCRF, Cybermalveillance |
+| TXT | 5 | RFC 7208 (SPF), 6376 (DKIM), 7489 et 9989 (DMARC), 8617 (ARC) |
+| DOCX | 4 | séquences pédagogiques Éduscol STI, modèle de charte informatique (GHR) |
+
+22 documents en français, 6 en anglais (normes de référence). La liste des sources (titre, éditeur, URL,
+date d'accès, licence, statut) est dans [`sources.csv`](sources.csv) ; [`sources.json`](sources.json) contient
+la même liste avec plus de détails (empreinte SHA-256, nombre de pages) et sert aux scripts. Les mesures d'audit
+sont dans [`data/audit/`](data/audit/).
+
+Les **10 questions de validation** (et une question bonus) sont dans
+[`data/eval/questions.md`](data/eval/questions.md). Leur réponse se trouve dans le corpus, à une page précise.
+
+## Installation
+
+Prérequis : Python 3.11 ou plus récent, git. Testé sous Windows 11.
+
+```bash
+git clone <url-du-depot> phishrag
+cd phishrag
+python -m venv .venv            # sous Windows : py -3.11 -m venv .venv
+# Activation
+source .venv/Scripts/activate   # Git Bash sous Windows
+# .venv\Scripts\Activate.ps1    # PowerShell
+# source .venv/bin/activate     # Linux / macOS
+pip install -r requirements.txt
+```
+
+## Reproduire le corpus
+
+Les documents bruts (`data/raw/`, environ 22 Mo) **ne sont pas dans Git**. Après un clone, il faut les
+télécharger une fois. Le script lit `sources.json` et vérifie l'empreinte SHA-256 de chaque fichier :
+
+```bash
+python scripts/download_corpus.py                       # télécharge data/raw/ (étape obligatoire après un clone)
+python scripts/download_corpus.py --dest /tmp/copie     # reconstruit une copie complète ailleurs et compare les SHA-256
+python scripts/audit_corpus.py                          # audit : format, scan, langue, pertinence, intégrité, doublons
+python scripts/verify_questions.py                      # vérifie que chaque extrait des questions est à la bonne page
+python scripts/export_readable.py                       # régénère sources.csv et data/eval/questions.md
+python -m pytest -q                                     # tests du corpus
+```
+
+Le téléchargement est poli : User-Agent explicite, une seconde entre deux requêtes, `robots.txt` respecté.
+Les pages HTML « vivantes » (Cybermalveillance, CNIL, DGCCRF) peuvent avoir changé depuis : le script le
+signale par un avertissement, sans échec. Les pages Wikipédia sont figées sur une révision.
+
+> Sous Windows, si la console affiche mal les accents : `set PYTHONIOENCODING=utf-8` (cmd) ou
+> `$env:PYTHONIOENCODING="utf-8"` (PowerShell).
+
+## Configuration du LLM local
+
+Par défaut, le projet utilise **Ollama** avec le modèle **Mistral**. Ollama est open source et il est proposé
+par les consignes du cours. Installation : <https://ollama.com>, puis :
+
+```bash
+ollama pull mistral      # télécharge le modèle (une seule fois)
+ollama serve             # démarre le serveur local sur http://localhost:11434
+```
+
+Le choix du serveur se fait dans [`config.yaml`](config.yaml) :
+
+```yaml
+llm:
+  active: ollama        # ou : lmstudio
+```
+
+| Serveur | Adresse | Licence |
+|---|---|---|
+| Ollama (par défaut) | `http://localhost:11434/v1` | open source (MIT) |
+| LM Studio (alternative) | `http://localhost:1234/v1` | gratuit mais **non open source** |
+
+On peut aussi changer de serveur sans modifier le fichier : `PHISHRAG_LLM=lmstudio`.
+
+## Organisation du dépôt
+
+```
+config.yaml          paramètres du projet           sources.json / .csv  catalogue des sources
+data/raw/            documents bruts (hors Git)      data/audit/          résultats de l'audit
+data/eval/           questions de validation         scripts/             téléchargement, audit, exports
+data/clean/          textes nettoyés (étape 2)       data/chroma/         base vectorielle (étape 4)
+src/phishrag/        code du RAG (étapes 2 à 5)      app/                 interface (étapes 6-7)
+tests/               tests pytest
+```
+
+`data/raw/`, `data/clean/` et `data/chroma/` ne sont pas dans Git : les scripts les reconstruisent.
+La justification des choix techniques sera ajoutée à ce README à l'étape 8.
+
+## Licences
+
+Le code est un travail universitaire. Les documents du corpus restent sous la licence de leur éditeur
+(Licence Ouverte Etalab, CC BY-SA, CC BY-ND, CC BY-NC-SA, licence MITRE, IETF Trust…), indiquée pour
+chacun dans `sources.json` ; un document est marqué « à vérifier » (modèle de charte du GHR).

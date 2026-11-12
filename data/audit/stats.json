@@ -1,0 +1,50 @@
+{
+  "date_audit": "2026-11-12T08:24:17+00:00",
+  "nb_documents_candidats": 31,
+  "nb_documents_valides": 28,
+  "nb_documents_rejetes": 3,
+  "par_format": {
+    "pdf": 10,
+    "html": 9,
+    "txt": 5,
+    "docx": 4
+  },
+  "par_source": {
+    "wikipedia": 5,
+    "ietf": 5,
+    "cybermalveillance": 4,
+    "certfr": 3,
+    "eduscol": 3,
+    "anssi": 2,
+    "cnil": 2,
+    "certsante": 1,
+    "mitre": 1,
+    "dgccrf": 1,
+    "ghr": 1
+  },
+  "par_langue": {
+    "fr": 22,
+    "en": 6
+  },
+  "total_pages": 468,
+  "total_sections": 126,
+  "total_mots": 170709,
+  "mots_par_format": {
+    "docx": 9785,
+    "html": 14768,
+    "pdf": 42810,
+    "txt": 103346
+  },
+  "taille_totale_octets": 22137005,
+  "rejetes": {
+    "txt05": [
+      "pertinence insuffisante : 7 occurrences de mots-clés, 0.87 pour 1 000 mots (seuils : 5 et 1.0)"
+    ],
+    "docx02": [
+      "pertinence insuffisante : 0 occurrences de mots-clés, 0.0 pour 1 000 mots (seuils : 5 et 1.0)"
+    ],
+    "docx03": [
+      "pertinence insuffisante : 0 occurrences de mots-clés, 0.0 pour 1 000 mots (seuils : 5 et 1.0)"
+    ]
+  }
+}

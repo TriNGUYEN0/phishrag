@@ -1,0 +1,5 @@
+# Raw corpus files must stay byte-identical (their sha256 is recorded in sources.json):
+# never convert line endings, whatever core.autocrlf says.
+data/raw/** -text
+*.pdf binary
+*.docx binary

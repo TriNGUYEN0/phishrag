@@ -1,0 +1,22 @@
+# --- Étape 1 : corpus, audit, rapport ---
+requests>=2.31        # téléchargement HTTP du corpus
+pyyaml>=6.0           # lecture de config.yaml
+pdfplumber>=0.11      # comptage de caractères par page (détection des scans)
+pypdf>=4.0            # nombre de pages, ouverture robuste des PDF
+python-docx>=1.1      # ouverture et lecture des .docx
+beautifulsoup4>=4.12  # lecture des pages HTML
+lxml>=5.0             # parseur HTML rapide pour BeautifulSoup
+langdetect>=1.0.9     # détection de la langue
+matplotlib>=3.8       # graphiques du rapport
+markdown>=3.5         # Markdown -> HTML pour le rapport
+xhtml2pdf>=0.2.15     # HTML -> PDF (pur Python, fonctionne sous Windows sans GTK)
+pytest>=8.0           # tests
+
+# --- Étapes suivantes (décommenter au fur et à mesure) ---
+# sentence-transformers  # Étape 3 : embeddings locaux
+# chromadb               # Étape 4 : base vectorielle
+# fastapi                # Étape 4 : API REST
+# uvicorn                # Étape 4 : serveur ASGI
+# openai                 # Étape 5 : client compatible LM Studio / Ollama
+# streamlit              # Étape 6-7 : front-end
+# ragas                  # Étape 8 (optionnel) : évaluation
