@@ -1,0 +1,417 @@
+"""Content of the "code structure" documents: docs/code_etapeN_vi.pdf (in Vietnamese).
+
+Rule of CLAUDE.md (section "Règles de rédaction"): simple Vietnamese, names of
+files / classes / functions kept as they are, 3-6 pages, 7 parts in this order:
+    1. what the step does (input -> output)      5. how to run it
+    2. flow diagram                               6. important choices ("chọn X vì Y")
+    3. tree of the files created or modified      7. likely questions of the teacher (FR + VI)
+    4. each class (or main functions): role, main methods, called by / calls
+The flow diagram is drawn with matplotlib (boxes and arrows) and saved in docs/figures/.
+"""
+from __future__ import annotations
+
+import json
+import textwrap
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import FancyBboxPatch  # noqa: E402
+
+from build_report import DOCS, FIG, INK, INK2, table  # noqa: E402
+from phishrag.config import path  # noqa: E402
+
+# Box colours: data files (grey), scripts you run (blue), modules / classes (green).
+KIND_STYLE = {"data": ("#f1f0ec", "#8f8d87"), "script": ("#e3eefb", "#2a78d6"), "module": ("#e5f3e8", "#2e8b57")}
+
+
+# --------------------------------------------------------------------------- #
+# Flow diagram
+# --------------------------------------------------------------------------- #
+def flow_diagram(layers: list[list[tuple[str, str, str]]], name: str, labels: list[str] | None = None) -> Path:
+    """Draw layers of boxes linked by arrows, from top to bottom.
+
+    layers = [[(title, subtitle, kind), ...], ...]; kind in KIND_STYLE.
+    Arrows: box i -> box i when two layers have the same number of boxes, otherwise every box
+    of one layer -> every box of the next one (fan-in / fan-out).
+    labels[i] = short text written next to the arrows between layer i and layer i+1.
+    """
+    plt.rcParams["font.family"] = "DejaVu Sans"
+    n = len(layers)
+    fig, ax = plt.subplots(figsize=(8, 0.25 + 0.92 * n), dpi=200)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, n * 10)
+    ax.axis("off")
+    centers = []
+    for i, layer in enumerate(layers):
+        y = (n - i - 0.5) * 10
+        k = len(layer)
+        box_w = min(40.0, 96.0 / k - 2.5)
+        row = []
+        for j, (title, sub, kind) in enumerate(layer):
+            x = 100.0 / k * (j + 0.5)
+            fill, edge = KIND_STYLE[kind]
+            ax.add_patch(FancyBboxPatch((x - box_w / 2, y - 3.4), box_w, 6.8, boxstyle="round,pad=0.25,rounding_size=0.9",
+                                        fc=fill, ec=edge, lw=0.9))
+            ax.text(x, y + 1.7, title, ha="center", va="center", fontsize=9, weight="bold", color=INK)
+            if sub:
+                wrapped = "\n".join(textwrap.wrap(sub, width=max(12, int(box_w * 0.95))))
+                ax.text(x, y - 1.5, wrapped, ha="center", va="center", fontsize=7.6, color=INK2, linespacing=1.15)
+            row.append((x, y))
+        centers.append(row)
+    for i in range(n - 1):
+        a_row, b_row = centers[i], centers[i + 1]
+        pairs = list(zip(a_row, b_row)) if len(a_row) == len(b_row) else [(a, b) for a in a_row for b in b_row]
+        for (ax_, ay), (bx, by) in pairs:
+            ax.annotate("", xy=(bx, by + 3.75), xytext=(ax_, ay - 3.75),
+                        arrowprops=dict(arrowstyle="-|>", color="#6d6b66", lw=0.8, shrinkA=0, shrinkB=0))
+        if labels and i < len(labels) and labels[i]:
+            ax.text(99.5, (n - i - 1) * 10, labels[i], ha="right", va="center", fontsize=7.4,
+                    style="italic", color="#1c5cab")
+    fig.tight_layout(pad=0.2)
+    FIG.mkdir(parents=True, exist_ok=True)
+    out = FIG / f"{name}.png"
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    return out
+
+
+def pre(text: str) -> str:
+    """Commands block (python-markdown has no fenced code without extension)."""
+    import html
+    return "<pre>" + html.escape(text.rstrip("\n")) + "</pre>\n"
+
+
+def img(p: Path) -> str:
+    return f"![sơ đồ]({p.relative_to(DOCS).as_posix()})\n"
+
+
+LEGEND = ("*Màu: xám = dữ liệu (file), xanh dương = script chạy bằng lệnh, xanh lá = module / class "
+          "trong `src/phishrag/`. Chữ nghiêng màu xanh: dữ liệu đi qua mũi tên.*\n")
+
+
+def methods_table(rows: list[tuple[str, str, str, str]]) -> str:
+    """Rows: (method, receives, returns, does)."""
+    return table(["Method / hàm", "Nhận", "Trả về", "Làm gì"], [list(r) for r in rows], [27, 20, 17, 36], small=True)
+
+
+def qa_block(items: list[tuple[str, str, str]]) -> list[str]:
+    out = []
+    for i, (q, a, vi) in enumerate(items, 1):
+        out.append(f"**{i}. {q}**  \nRéponse : {a}  \n<span class='vi'>{vi}</span>\n")
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Étape 1
+# --------------------------------------------------------------------------- #
+def code_etape1() -> str:
+    sources = json.loads(path("sources").read_text(encoding="utf-8"))
+    n_valid = sum(e["statut"] == "valide" for e in sources)
+    fig = flow_diagram([
+        [("sources.json", "danh sách nguồn: URL, giấy phép, sha256", "data")],
+        [("download_corpus.py", "HttpRangeFile, http_get, allowed_by_robots", "script")],
+        [("data/raw/", "pdf / html / docx / txt (ngoài Git)", "data")],
+        [("audit_corpus.py", "audit_entry: 7 kiểm tra", "script"),
+         ("verify_questions.py", "verify(): trích dẫn đúng trang", "script")],
+        [("corpus.py", "read_units, sniff_format, normalize_for_match, detect_language", "module")],
+        [("data/audit/*.json + sources.json", "statut valide / rejete", "data"),
+         ("export_readable.py", "sources.csv, questions.md", "script"),
+         ("build_report.py", "docs/*.pdf", "script")],
+    ], "code_etape1_flux", labels=["URL", "file gốc", "file + questions.json", "Unit (trang / mục)",
+                                   "kết quả"])
+
+    L = [
+        "# Cấu trúc code — Bước 1 (Étape 1)",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Bước 1 xây dựng **corpus** (tập tài liệu) cho trợ lý. Script tải từng tài liệu từ danh sách nguồn, "
+        "rồi kiểm tra (audit) xem tài liệu có hợp lệ không: định dạng thật, có chữ thật (không phải ảnh quét), "
+        "ngôn ngữ, đúng chủ đề, không trùng. Sau đó tôi viết 10 câu hỏi kiểm thử (+1 câu bonus) và một script "
+        f"kiểm tra rằng mỗi câu trích dẫn có thật ở đúng trang. Kết quả: {n_valid} tài liệu hợp lệ.\n",
+        "**Đầu vào → đầu ra:** `sources.json` (danh sách URL) → `data/raw/{pdf,html,docx,txt}/` + "
+        "`data/audit/*.json` + `sources.csv` + `data/eval/questions.md` + `docs/*.pdf`.\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+
+        "## 3. Cây thư mục (file tạo trong bước 1)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["config.yaml", "mọi tham số: đường dẫn, ngưỡng audit, từ khóa, cấu hình LLM"],
+            ["sources.json", "danh sách nguồn = nguồn sự thật duy nhất (các script đọc file này)"],
+            ["sources.csv", "bản đọc được của sources.json (sinh tự động, không sửa tay)"],
+            ["src/phishrag/config.py", "đọc config.yaml một lần, trả về đường dẫn và cấu hình LLM"],
+            ["src/phishrag/corpus.py", "bộ đọc chung cho 4 định dạng; định nghĩa « trang / mục » để trích dẫn"],
+            ["scripts/download_corpus.py", "tải lại toàn bộ corpus từ sources.json, kiểm tra sha256"],
+            ["scripts/audit_corpus.py", "kiểm tra từng tài liệu, ghi statut valide / rejete"],
+            ["scripts/verify_questions.py", "kiểm tra trích dẫn của các câu hỏi nằm đúng trang"],
+            ["scripts/export_readable.py", "sinh sources.csv và data/eval/questions.md từ file JSON"],
+            ["scripts/build_report.py", "sinh các file PDF trong docs/ (rapport, bản VI, aide-mémoire, code)"],
+            ["data/audit/*.json", "kết quả audit: corpus_audit.json, stats.json, candidats_ecartes.json"],
+            ["data/eval/questions.json / .md", "10 câu hỏi kiểm thử + 1 câu bonus (và bản đọc được)"],
+            ["tests/test_corpus.py", "kiểm thử pytest cho corpus và câu hỏi"],
+            [".gitignore, .gitattributes, requirements.txt, README.md", "Git, thư viện cần cài, hướng dẫn"],
+        ], [36, 64], small=True),
+        "Các module của bước 3 đến 8 (`chunking.py`, `embeddings.py`, `vectorstore.py`, `rag.py`, `api.py`, "
+        "`app/streamlit_app.py`) mới chỉ là khung (stub) có docstring và TODO.\n",
+
+        "## 4. Từng module, class và hàm chính",
+        "### src/phishrag/config.py (chỉ có hàm)",
+        "**Vai trò:** đọc `config.yaml` một lần và cho mọi script dùng chung. Nhờ vậy không có đường dẫn "
+        "« viết cứng » trong code.",
+        methods_table([
+            ("get_config()", "—", "dict", "đọc config.yaml (có cache: chỉ đọc 1 lần)"),
+            ("path(key)", "tên khóa, ví dụ \"raw\"", "Path", "đường dẫn tuyệt đối của mục `paths`"),
+            ("llm_settings()", "—", "dict", "cấu hình LLM đang dùng (Ollama hoặc LM Studio, biến PHISHRAG_LLM)"),
+        ]),
+        "**Được gọi bởi:** tất cả script. **Gọi đến:** thư viện `yaml`.\n",
+
+        "### src/phishrag/corpus.py — class `Unit` + các hàm đọc",
+        "**Vai trò:** `Unit` là một « vị trí trích dẫn »: một trang (PDF, RFC) hoặc một mục (HTML, DOCX, RFC 9989). "
+        "Thuộc tính: `index` (số trang/mục), `label` (« page 3 », « section 2 — Principe »), `text`. Module này "
+        "định nghĩa cách đánh số MỘT lần, để câu hỏi và RAG sau này dùng cùng một số trang.",
+        methods_table([
+            ("read_units(path, fmt)", "file + định dạng", "list[Unit]", "chọn bộ đọc read_pdf / read_txt / read_html / read_docx"),
+            ("sniff_format(path)", "file", "\"pdf\", \"docx\"…", "đoán định dạng thật từ các byte đầu (octets magiques)"),
+            ("normalize_for_match(text)", "chuỗi", "chuỗi", "bỏ khoảng trắng, thống nhất dấu nháy để so sánh trích dẫn"),
+            ("detect_language(text)", "chuỗi", "\"fr\" / \"en\"", "langdetect với seed cố định (kết quả lặp lại được)"),
+            ("keyword_hits(text, patterns)", "chuỗi + regex", "dict", "đếm từ khóa của chủ đề"),
+        ]),
+        "**Được gọi bởi:** audit_corpus.py, verify_questions.py, download_corpus.py (dấu vân tay văn bản), "
+        "tests, và `parsing.py` ở bước 2. **Gọi đến:** pdfplumber, BeautifulSoup, python-docx, langdetect.\n",
+
+        "### scripts/download_corpus.py — class `HttpRangeFile`",
+        "**Vai trò:** một « file ảo » trên Internet. Mỗi lần `zipfile` đọc một đoạn, class gửi một yêu cầu HTTP "
+        "Range. Nhờ vậy chỉ tải đúng file DOCX cần lấy (~1 MB) trong một file zip 672 MB của Éduscol.",
+        methods_table([
+            ("HttpRangeFile.seek / read", "vị trí / số byte", "bytes", "đọc một đoạn file qua HTTP Range"),
+            ("allowed_by_robots(url)", "URL", "bool", "kiểm tra robots.txt trước mỗi yêu cầu"),
+            ("http_get(url)", "URL", "Response", "tải có User-Agent rõ ràng, nghỉ 1 s, thử lại khi lỗi"),
+            ("fetch_zip_member(url, member)", "URL zip + tên file", "bytes", "lấy một file trong zip từ xa"),
+            ("download_entry(entry, dest)", "1 dòng sources.json", "bytes", "tải 1 tài liệu và so sánh sha256"),
+        ]),
+        "**Được gọi bởi:** người dùng (lệnh). **Gọi đến:** requests, zipfile, corpus.py.\n",
+
+        "### scripts/audit_corpus.py (chỉ có hàm)",
+        methods_table([
+            ("audit_entry(entry, seen)", "1 tài liệu", "dict", "7 kiểm tra: mở được, định dạng thật, PDF quét, ngôn ngữ, chủ đề, sha256, trùng"),
+            ("build_stats(sources, results)", "danh sách", "dict", "đếm theo định dạng, nguồn, ngôn ngữ → stats.json"),
+            ("update_sources(sources, results)", "danh sách", "list", "ghi statut, nb_pages… vào sources.json"),
+        ]),
+        "**Được gọi bởi:** người dùng. **Gọi đến:** corpus.py, config.py, export_readable.py.\n",
+
+        "### scripts/verify_questions.py, export_readable.py, build_report.py (chỉ có hàm)",
+        methods_table([
+            ("verify()", "—", "(lỗi, báo cáo)", "mỗi trích dẫn phải nằm đúng file và đúng trang/mục"),
+            ("render_sources_csv(sources)", "list", "str", "nội dung sources.csv"),
+            ("render_questions_md(questions)", "list", "str", "nội dung questions.md"),
+            ("collect_facts()", "—", "dict", "các con số cho rapport (đọc từ dữ liệu, không viết tay)"),
+            ("to_pdf(md, pdf, footer) / check_pdf", "Markdown", "file PDF", "Markdown → HTML → PDF (xhtml2pdf), mở lại để kiểm tra dấu"),
+        ]),
+        "### tests/test_corpus.py",
+        "Kiểm thử pytest: ≥ 20 tài liệu hợp lệ, đủ 4 định dạng, đủ trường trong sources.json, sha256 đúng, có giấy "
+        "phép, định dạng thật đúng, không trùng, trích dẫn của câu hỏi đúng trang, bản CSV/MD được cập nhật, "
+        "và một « kiểm tra âm » (câu sai « 71 % » không được tìm thấy).\n",
+
+        "## 5. Cách chạy",
+        pre(
+        "pip install -r requirements.txt\n"
+        "python scripts/download_corpus.py      # tải data/raw/ (bắt buộc sau khi clone)\n"
+        "python scripts/audit_corpus.py         # audit -> data/audit/, cập nhật sources.json\n"
+        "python scripts/verify_questions.py     # kiểm tra trích dẫn của câu hỏi\n"
+        "python scripts/export_readable.py      # sinh sources.csv và questions.md\n"
+        "python -m pytest -q                    # kiểm thử\n"
+        "python scripts/build_report.py --etape 1   # các file PDF của bước 1\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        "- Chọn **sources.json làm nguồn duy nhất** vì mọi script đọc cùng một danh sách; CSV chỉ là bản sao.",
+        "- Chọn **messervices.cyber.gouv.fr** vì cyber.gouv.fr chặn robot; tôi không vượt qua lớp chặn.",
+        "- Chọn **Wikipédia với `?oldid=`** (một phiên bản cố định) vì trang Wikipédia thay đổi mỗi tuần.",
+        "- Chọn **HTTP Range** để lấy file DOCX gốc vì không được chuyển PDF sang DOCX, và zip quá nặng.",
+        "- Chọn **octets magiques** để biết định dạng thật vì đuôi file không chứng minh gì.",
+        "- Chọn **200 ký tự / trang** để phát hiện PDF quét vì đơn giản và dễ giải thích.",
+        "- Chọn **từ khóa + mật độ** để kiểm tra chủ đề vì minh bạch, lặp lại được.",
+        "- Chọn **langdetect với seed cố định** vì nhẹ và kết quả không đổi giữa hai lần chạy.",
+        "- Chọn **xhtml2pdf + font DejaVu Sans** vì cài bằng pip và hiển thị đúng dấu tiếng Việt.",
+        "- Chọn **Ollama** (mistral) vì mã nguồn mở và được đề bài đề xuất; **data/raw ngoài Git** theo fiche.\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Pourquoi un fichier sources.json et un fichier sources.csv ?",
+             "Le JSON est la source unique, les scripts le lisent. Le CSV est une copie lisible, demandée par "
+             "la fiche exemple. Un test vérifie qu'il est à jour.",
+             "Vì sao có cả sources.json và sources.csv? — JSON là nguồn duy nhất, script đọc nó. CSV là bản đọc "
+             "được mà fiche yêu cầu; có test kiểm tra nó luôn được cập nhật."),
+            ("Comment savez-vous qu'un PDF n'est pas scanné ?",
+             "Je compte les caractères extraits par page. En dessous de 200, le PDF est une image.",
+             "Làm sao biết PDF không phải ảnh quét? — Tôi đếm số ký tự lấy được mỗi trang; dưới 200 là ảnh."),
+            ("Pourquoi data/raw n'est pas dans Git ?",
+             "Les fichiers sont lourds. Le script download_corpus.py les retélécharge et vérifie leur empreinte.",
+             "Vì sao data/raw không ở trong Git? — File nặng; script download_corpus.py tải lại và kiểm tra dấu vân tay."),
+            ("À quoi sert corpus.py ?",
+             "Il définit une seule fois ce qu'est une page ou une section. Les questions et le futur RAG "
+             "utilisent donc les mêmes numéros.",
+             "corpus.py dùng để làm gì? — Định nghĩa một lần thế nào là trang / mục, để câu hỏi và RAG dùng cùng số trang."),
+        ]),
+    ]
+    return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 2
+# --------------------------------------------------------------------------- #
+def code_etape2() -> str:
+    rows = json.loads((path("audit") / "parsing.json").read_text(encoding="utf-8"))
+    n_units = sum(r["nb_unites"] for r in rows)
+    pdf = [r for r in rows if r["format"] == "pdf"]
+    glued_before = f"{sum(r['mots_colles_bruts'] for r in pdf):,}".replace(",", " ")
+    glued_after = sum(r["mots_colles_propres"] for r in pdf)
+    fig = flow_diagram([
+        [("sources.json + data/raw/", f"{len(rows)} tài liệu hợp lệ", "data")],
+        [("scripts/parse.py", "main(): chạy toàn bộ, in kết quả", "script")],
+        [("parse_corpus() → parse_document()", "parsing.py: chọn bộ đọc theo định dạng", "module")],
+        [("PdfParser", "cột, đầu/chân trang, đoạn, tiêu đề", "module"),
+         ("TxtParser", "RFC: đầu/chân trang, mục lục", "module"),
+         ("HtmlParser", "nội dung chính, bỏ menu", "module"),
+         ("DocxParser", "bỏ đoạn trùng", "module")],
+        [("corpus.py", "giữ nguyên số trang / mục", "module"),
+         ("TextCleaner", "regex: khoảng trắng, gạch nối", "module"),
+         ("HeaderFooterFilter", "dòng lặp ≥ 50 % số trang", "module")],
+        [("data/clean/*.json", "1 file / tài liệu, Markdown nhẹ", "data"),
+         ("data/audit/parsing.json", "ParseStats: đã sửa gì", "data"),
+         ("verify_questions.py --clean", "12 trích dẫn đúng trang", "script")],
+    ], "code_etape2_flux", labels=["danh sách", "entry (1 tài liệu)", "file", "Unit → Block",
+                                   "CleanUnit → JSON"])
+
+    L = [
+        "# Cấu trúc code — Bước 2 (Étape 2): Parsing và làm sạch",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        f"Bước 2 đọc {len(rows)} tài liệu hợp lệ (PDF, HTML, DOCX, TXT) và tạo ra **văn bản sạch**. Nó bỏ phần "
+        "thừa: đầu trang / chân trang, số trang, menu web, danh sách tham khảo, đoạn văn bị lặp. Nó sửa lỗi trích "
+        "xuất: chữ bị dính (« Agencenationale »), dấu gạch nối cuối dòng, PDF hai cột bị trộn dòng. Mỗi tài liệu "
+        f"thành **một file JSON** có văn bản theo từng trang hoặc từng mục ({n_units} trang/mục), để sau này trích "
+        "dẫn đúng nguồn.\n",
+        "**Đầu vào → đầu ra:** `data/raw/*.{pdf,html,docx,txt}` → `data/clean/*.json` "
+        "(+ `data/audit/parsing.json`: tóm tắt những gì đã sửa).\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+        "Quy trình 4 bước của fiche exemple: **đọc** (Parser) → **lọc** (HeaderFooterFilter, bỏ menu) → "
+        "**chuẩn hóa** (TextCleaner) → **xuất** (JSON).\n",
+
+        "## 3. Cây thư mục (file tạo hoặc sửa trong bước 2)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["src/phishrag/parsing.py (sửa: từ khung → code)", "toàn bộ logic: 4 Parser, TextCleaner, HeaderFooterFilter, xuất JSON"],
+            ["scripts/parse.py (mới)", "lệnh chạy bước 2: data/raw → data/clean, rồi kiểm tra câu hỏi"],
+            ["scripts/compare_html.py (mới)", "so sánh BeautifulSoup + quy tắc với trafilatura trên 9 trang HTML"],
+            ["scripts/verify_questions.py (sửa)", "thêm verify_clean() và tùy chọn --clean"],
+            ["tests/test_parsing.py (mới)", "118 kiểm thử: quy tắc làm sạch + kết quả trong data/clean"],
+            ["data/audit/parsing.json (mới)", "mỗi tài liệu: ký tự trước/sau, dòng bị xóa, trang 2 cột…"],
+            ["data/audit/comparaison_html.json (mới)", "kết quả so sánh hai cách đọc HTML"],
+            ["data/clean/*.json (mới, ngoài Git)", "28 file JSON, sinh lại bằng parse.py"],
+            ["scripts/build_report.py (sửa) + report_etape2.py, report_code.py (mới)", "sinh 4 PDF của bước 2 và code_etape1_vi.pdf"],
+            ["requirements.txt, README.md (sửa)", "thêm trafilatura (chỉ để so sánh); hướng dẫn bước 2"],
+        ], [42, 58], small=True),
+
+        "## 4. Từng class và hàm chính (tất cả trong `src/phishrag/parsing.py`)",
+        "### Block và CleanUnit (class dữ liệu)",
+        "**Vai trò:** `Block` = một đoạn văn hoặc một tiêu đề (`heading` = 0, 2 hoặc 3). `CleanUnit` = một trang "
+        "hoặc một mục đã làm sạch: `number` (số trang/mục của bước 1, không bao giờ đánh lại), `titre`, danh sách "
+        "`blocks`.",
+        methods_table([
+            ("Block.to_markdown()", "—", "str", "« ## Tiêu đề » hoặc đoạn văn thường"),
+            ("CleanUnit.text", "—", "str", "các Block nối bằng một dòng trống (\\n\\n)"),
+            ("CleanUnit.to_json()", "—", "dict", "{page, titre, texte} hoặc {page: null, section, titre, texte}"),
+        ]),
+        "**Được tạo bởi:** 4 Parser. **Được dùng bởi:** parse_document().\n",
+
+        "### TextCleaner (chuẩn hóa bằng regex)",
+        "**Vai trò:** hàm `clean()` của fiche exemple: sửa ký tự và nối các dòng của một đoạn văn.",
+        methods_table([
+            ("normalize_line(line)", "1 dòng", "str", "(cid:NN) → khoảng trắng, ligature ﬁ → fi, dấu chấm dẫn, khoảng trắng đặc biệt"),
+            ("join_lines(lines, dehyphenate)", "các dòng", "str", "nối dòng; « sen-/sibles » → « sensibles » (không làm với RFC)"),
+            ("is_page_number(line)", "1 dòng", "bool", "« 8 », « 3/46 », « Page 3 / 12 » là số trang"),
+        ]),
+        "**Được gọi bởi:** 4 Parser. **Gọi đến:** `re`, `unicodedata`.\n",
+
+        "### HeaderFooterFilter (lọc đầu trang / chân trang)",
+        "**Vai trò:** quy tắc của fiche: dòng có mặt trên ≥ 50 % số trang (và ≥ 2 trang) là đầu/chân trang. "
+        "Dòng chỉ khác nhau ở chữ số (« 3/46 », « [Page 17] ») chỉ bị xóa nếu nằm ở vùng trên hoặc dưới của trang.",
+        methods_table([
+            ("repeated(pages)", "dòng của mỗi trang", "(khóa, khóa số)", "tìm các dòng lặp lại"),
+            ("is_repeated(line, edge, keys)", "1 dòng", "bool", "dòng này có phải đầu/chân trang không"),
+        ]),
+        "**Được gọi bởi:** PdfParser, TxtParser.\n",
+
+        "### find_column_split() (hàm) và PdfParser (class)",
+        "**Vai trò:** `find_column_split` tìm « khe » (gouttière) giữa hai cột: một dải dọc ở giữa trang mà gần "
+        "như không dòng nào cắt qua. `PdfParser` đọc PDF bằng pdfplumber: bỏ chữ xoay, tìm 2 cột, nhóm dòng thành "
+        "đoạn (khoảng cách dọc), nhận ra tiêu đề (chữ to hơn hoặc in đậm ngắn).",
+        methods_table([
+            ("find_column_split(boxes, width)", "vị trí các từ", "x hoặc None", "có 2 cột không, khe ở đâu"),
+            ("_read_page(page, number)", "1 trang", "list vùng", "trang 1 cột: đọc thường; 2 cột: _column_flows()"),
+            ("_column_flows(words, width)", "các từ", "các luồng chữ", "chia vùng; đọc cột trái rồi cột phải"),
+            ("_paragraphs / _to_block", "các dòng", "Block", "nhóm dòng thành đoạn, nhận tiêu đề"),
+            ("parse(file)", "file PDF", "list[CleanUnit]", "toàn bộ việc đọc + lọc + làm sạch"),
+        ]),
+        "**Được gọi bởi:** parse_document(). **Gọi đến:** pdfplumber, HeaderFooterFilter, TextCleaner, corpus.read_pdf.\n",
+
+        "### TxtParser, HtmlParser, DocxParser",
+        methods_table([
+            ("TxtParser.parse(file)", "RFC .txt", "list[CleanUnit]", "bỏ đầu/chân trang RFC và mục lục; giữ đoạn; tiêu đề « 4.6.4. »"),
+            ("TxtParser._heading_level(line)", "1 dòng", "0, 2 hoặc 3", "dòng ở cột 0 có số mục là tiêu đề"),
+            ("HtmlParser.parse(file)", "trang HTML", "list[CleanUnit]", "mục giữa các <h2>; bỏ « modifier », [12], menu, Voir aussi"),
+            ("DocxParser.parse(file)", "file Word", "list[CleanUnit]", "mục giữa các tiêu đề; bỏ đoạn văn trùng (hộp văn bản)"),
+        ]),
+        "**Được gọi bởi:** parse_document(). **Gọi đến:** corpus.py (cùng cách đánh số), BeautifulSoup, python-docx.\n",
+
+        "### Các hàm xuất và hàm tiện ích",
+        methods_table([
+            ("parse_document(entry)", "1 dòng sources.json", "(JSON, ParseStats)", "chọn Parser theo định dạng, tạo JSON"),
+            ("parse_corpus(only)", "danh sách id (tùy chọn)", "list[dict]", "xử lý mọi tài liệu, ghi data/clean/*.json"),
+            ("clean_path / load_clean / locations", "tài liệu", "Path / dict / list", "đường dẫn, đọc JSON, lấy pages hoặc sections"),
+            ("verify_clean() (verify_questions.py)", "—", "(lỗi, báo cáo)", "12 trích dẫn phải ở đúng trang/mục trong data/clean"),
+        ]),
+        "`ParseStats` ghi lại mọi thay đổi (số dòng bị xóa, trang 2 cột, đoạn trùng…) → `data/audit/parsing.json`.\n",
+
+        "## 5. Cách chạy",
+        pre(
+        "python scripts/parse.py                      # data/raw -> data/clean (~90 giây) + kiểm tra câu hỏi\n"
+        "python scripts/parse.py --only pdf01 pdf08   # chỉ chạy vài tài liệu\n"
+        "python scripts/verify_questions.py --clean   # kiểm tra lại trích dẫn trong data/clean\n"
+        "python scripts/compare_html.py               # so sánh BeautifulSoup / trafilatura\n"
+        "python -m pytest -q                          # kiểm thử (277 test)\n"
+        "python scripts/build_report.py --etape 2     # 4 file PDF của bước 2\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        "- Chọn **giữ số trang/mục của bước 1** vì 10 câu hỏi trích dẫn « page N » / « section N ».",
+        "- Chọn **Markdown nhẹ** (« ## tiêu đề », đoạn cách bằng dòng trống) vì bước 3 cắt theo đoạn và theo tiêu đề.",
+        f"- Chọn **x_tolerance_ratio = 0.15** vì nó sửa chữ dính ({glued_before} → {glued_after}) mà không cắt thêm từ nào.",
+        "- Chọn **tìm khe giữa cột theo từng vùng** vì cắt trang làm hai nửa cố định sẽ cắt khung giới thiệu.",
+        "- Chọn **quy tắc 50 %** của fiche cho đầu/chân trang, và chỉ so sánh « bỏ chữ số » ở vùng trên/dưới trang.",
+        "- Chọn **không bỏ gạch nối với RFC** vì công cụ RFC không cắt chữ (« non-zero » là từ thật).",
+        "- Chọn **BeautifulSoup + quy tắc** thay vì trafilatura vì giữ được số mục và 3/3 trích dẫn (trafilatura 2/3).",
+        "- Chọn **bỏ đoạn trùng > 20 ký tự** trong DOCX vì Word lưu hộp văn bản 2-3 lần.\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Comment trouvez-vous les en-têtes et pieds de page ?",
+             "Une ligne présente sur au moins la moitié des pages est un en-tête ou un pied de page. Je la supprime.",
+             "Làm sao tìm đầu/chân trang? — Dòng nào có mặt trên ít nhất một nửa số trang thì là đầu/chân trang; tôi xóa nó."),
+            ("Comment lisez-vous un PDF à deux colonnes ?",
+             "Le programme cherche l'espace vide entre les colonnes. Il lit la colonne de gauche, puis la colonne de droite.",
+             "Đọc PDF hai cột thế nào? — Chương trình tìm khoảng trắng giữa hai cột, đọc cột trái rồi cột phải."),
+            ("Pourquoi pas trafilatura pour le HTML ?",
+             "J'ai comparé les deux. trafilatura perd une citation de mes questions et ne garde pas les sections.",
+             "Vì sao không dùng trafilatura cho HTML? — Tôi đã so sánh: trafilatura làm mất một trích dẫn và không giữ các mục."),
+            ("Comment savez-vous que le nettoyage n'a rien cassé ?",
+             "Les citations de mes 10 questions sont toujours à la même page. 118 tests vérifient aussi le nettoyage.",
+             "Làm sao biết làm sạch không làm hỏng gì? — Trích dẫn của 10 câu hỏi vẫn ở đúng trang; 118 test kiểm tra thêm."),
+        ]),
+    ]
+    return "\n".join(L)

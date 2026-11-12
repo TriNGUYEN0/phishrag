@@ -1,13 +1,21 @@
-"""Build the three Étape 1 documents from the project data.
+"""Build the documents of each step (in docs/, outside Git) from the project data.
 
 Usage:
-    python scripts/build_report.py
+    python scripts/build_report.py                        # all documents of all steps
+    python scripts/build_report.py --etape 2              # only Étape 2
+    python scripts/build_report.py --etape 1 --doc code   # only docs/code_etape1_vi.pdf
 
-Outputs (writing rules: see CLAUDE.md, section "Règles de rédaction"):
-    docs/rapport_etape1.pdf        report for the teacher, simple French (B1), 4-5 pages
-    docs/rapport_etape1_vi.pdf     same content in Vietnamese (for the author)
-    docs/aide_memoire_etape1.pdf   oral script FR/VI, likely questions, FR-VI glossary
-    + the Markdown source of each file (docs/*.md) and the chart (docs/figures/)
+Outputs for step N (writing rules: see CLAUDE.md, section "Règles de rédaction"):
+    docs/rapport_etapeN.pdf        report for the teacher, simple French (B1), 4-5 pages
+    docs/rapport_etapeN_vi.pdf     same content in Vietnamese (for the author)
+    docs/aide_memoire_etapeN.pdf   oral script FR/VI, likely questions, FR-VI glossary
+    docs/code_etapeN_vi.pdf        structure of the code, in Vietnamese (3-6 pages)
+    + the Markdown source of each file (docs/*.md) and the figures (docs/figures/)
+
+Where the content is written:
+    this file            shared PDF tools (table, to_pdf, check_pdf) + Étape 1 report content
+    report_etape2.py     Étape 2 report, Vietnamese version, aide-mémoire
+    report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
     data (sources.json, data/audit/, data/eval/questions.json)
@@ -563,6 +571,9 @@ table { border: 0.4pt solid #c9c8c2; margin: 3pt 0 7pt 0; }
 th { background-color: #eef4fc; font-weight: bold; padding: 3pt; text-align: left; font-size: 8.8pt; }
 td { padding: 3pt; vertical-align: top; font-size: 8.8pt; border-top: 0.3pt solid #e4e3df; }
 table.small th, table.small td { font-size: 7.6pt; padding: 2pt 3pt; }
+table.mono td { font-family: 'DejaVuMono'; font-size: 6.9pt; line-height: 1.25; padding: 3pt; }
+pre { font-family: 'DejaVu'; font-size: 7.8pt; background-color: #f6f5f2; border: 0.3pt solid #e4e3df;
+      padding: 4pt; margin: 2pt 0 7pt 0; }
 img { width: 16.5cm; }
 .vi { color: #1c5cab; font-style: italic; }
 #footer { font-size: 7.5pt; color: #52514e; text-align: center; }
@@ -598,17 +609,60 @@ def check_pdf(pdf_path: Path, must_contain: list[str], max_pages: int) -> str:
     return f"{pdf_path.name} : {n} page(s), caractères vérifiés : {' '.join(must_contain)}{warn}"
 
 
+FR_CHARS = ["Étape", "é", "è", "à", "ç", "«", "»"]
+VI_CHARS = ["Bước", "ệ", "ữ", "ạ", "ơ", "ư", "đ", "Đ"]
+DOC_KINDS = ("rapport", "vi", "aide", "code")
+
+
+def etape1_docs(kinds: set[str]) -> list[tuple]:
+    """(name, markdown, footer, characters to check, max pages) for the Étape 1 documents."""
+    docs = []
+    if kinds & {"rapport", "vi", "aide"}:
+        F = collect_facts()
+        fig = figure_sources(F["stats"])
+        if "rapport" in kinds:
+            docs.append(("rapport_etape1", report_fr(F, fig), "PhishRAG — Rapport de l'Étape 1",
+                         FR_CHARS + ["hameçonnage"], 5))
+        if "vi" in kinds:
+            docs.append(("rapport_etape1_vi", report_vi(F, fig), "PhishRAG — Báo cáo Bước 1 (bản tiếng Việt)",
+                         VI_CHARS + ["lừa đảo", "é", "ẩ"], 6))
+        if "aide" in kinds:
+            docs.append(("aide_memoire_etape1", aide_memoire(F), "PhishRAG — Aide-mémoire oral, Étape 1",
+                         ["Étape", "hameçonnage", "ç", "lừa đảo", "ệ", "đ"], 2))
+    if "code" in kinds:
+        from report_code import code_etape1
+        docs.append(("code_etape1_vi", code_etape1(), "PhishRAG — Cấu trúc code, Bước 1 (Étape 1)",
+                     VI_CHARS + ["é"], 6))
+    return docs
+
+
 def main() -> int:
-    F = collect_facts()
-    fig = figure_sources(F["stats"])
-    FR_CHARS = ["Étape", "hameçonnage", "é", "è", "à", "ç", "«", "»"]
-    VI_CHARS = ["Bước", "lừa đảo", "ệ", "ữ", "ạ", "ơ", "ư", "đ", "Đ", "ẩ"]
-    docs = [
-        ("rapport_etape1", report_fr(F, fig), "PhishRAG — Rapport de l'Étape 1", FR_CHARS, 5),
-        ("rapport_etape1_vi", report_vi(F, fig), "PhishRAG — Báo cáo Bước 1 (bản tiếng Việt)", VI_CHARS + ["é"], 6),
-        ("aide_memoire_etape1", aide_memoire(F), "PhishRAG — Aide-mémoire oral, Étape 1",
-         ["Étape", "hameçonnage", "ç", "lừa đảo", "ệ", "đ"], 2),
-    ]
+    """Build the PDF documents of docs/ (all steps by default).
+
+    python scripts/build_report.py                       # every document of every step
+    python scripts/build_report.py --etape 2             # the 4 documents of Étape 2
+    python scripts/build_report.py --etape 1 --doc code  # only docs/code_etape1_vi.pdf
+    Documents per step: rapport (FR), vi (Vietnamese version), aide (oral aide-mémoire),
+    code (code structure, in Vietnamese: docs/code_etapeN_vi.pdf).
+    """
+    import argparse
+
+    parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2], help="étapes (défaut : toutes)")
+    parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
+    args = parser.parse_args()
+    kinds = set(args.doc)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))  # report_*.py modules live next to this file
+
+    docs = []
+    for etape in args.etape:
+        if etape == 1:
+            docs += etape1_docs(kinds)
+        elif etape == 2:
+            from report_etape2 import etape2_docs
+            docs += etape2_docs(kinds)
+        else:
+            print(f"Étape {etape} : pas encore de documents")
     for name, md_text, footer, chars, max_pages in docs:
         (DOCS / f"{name}.md").write_text(md_text, encoding="utf-8")
         to_pdf(md_text, DOCS / f"{name}.pdf", footer)

@@ -12,6 +12,9 @@ markdown>=3.5         # Markdown -> HTML pour le rapport
 xhtml2pdf>=0.2.15     # HTML -> PDF (pur Python, fonctionne sous Windows sans GTK)
 pytest>=8.0           # tests
 
+# --- Étape 2 : parsing ---
+trafilatura>=2.0      # seulement pour comparer avec notre lecteur HTML (scripts/compare_html.py)
+
 # --- Étapes suivantes (décommenter au fur et à mesure) ---
 # sentence-transformers  # Étape 3 : embeddings locaux
 # chromadb               # Étape 4 : base vectorielle

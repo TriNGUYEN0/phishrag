@@ -1,0 +1,132 @@
+{
+  "documents": [
+    {
+      "id": "html01",
+      "fichier": "wikipedia_hameconnage_2026.html",
+      "caracteres_bs4": 14734,
+      "caracteres_trafilatura": 20108,
+      "sections_citables_bs4": 6,
+      "titres_trafilatura": 22,
+      "extraits_questions": 0,
+      "extraits_trouves_bs4": 0,
+      "extraits_trouves_trafilatura": 0,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 24
+    },
+    {
+      "id": "html02",
+      "fichier": "wikipedia_sender-policy-framework_2026.html",
+      "caracteres_bs4": 4529,
+      "caracteres_trafilatura": 5509,
+      "sections_citables_bs4": 2,
+      "titres_trafilatura": 9,
+      "extraits_questions": 0,
+      "extraits_trouves_bs4": 0,
+      "extraits_trouves_trafilatura": 0,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 12
+    },
+    {
+      "id": "html03",
+      "fichier": "wikipedia_dkim_2026.html",
+      "caracteres_bs4": 6824,
+      "caracteres_trafilatura": 9524,
+      "sections_citables_bs4": 5,
+      "titres_trafilatura": 8,
+      "extraits_questions": 0,
+      "extraits_trouves_bs4": 0,
+      "extraits_trouves_trafilatura": 0,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 9
+    },
+    {
+      "id": "html04",
+      "fichier": "wikipedia_dmarc_2026.html",
+      "caracteres_bs4": 6596,
+      "caracteres_trafilatura": 8259,
+      "sections_citables_bs4": 5,
+      "titres_trafilatura": 13,
+      "extraits_questions": 1,
+      "extraits_trouves_bs4": 1,
+      "extraits_trouves_trafilatura": 1,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 12
+    },
+    {
+      "id": "html05",
+      "fichier": "wikipedia_ingenierie-sociale_2026.html",
+      "caracteres_bs4": 10434,
+      "caracteres_trafilatura": 13062,
+      "sections_citables_bs4": 5,
+      "titres_trafilatura": 15,
+      "extraits_questions": 1,
+      "extraits_trouves_bs4": 1,
+      "extraits_trouves_trafilatura": 0,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 17
+    },
+    {
+      "id": "html06",
+      "fichier": "mitre_attack-t1566-phishing_2026.html",
+      "caracteres_bs4": 6247,
+      "caracteres_trafilatura": 6233,
+      "sections_citables_bs4": 4,
+      "titres_trafilatura": 0,
+      "extraits_questions": 0,
+      "extraits_trouves_bs4": 0,
+      "extraits_trouves_trafilatura": 0,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 0
+    },
+    {
+      "id": "html07",
+      "fichier": "cybermalveillance_que-faire-phishing_2026.html",
+      "caracteres_bs4": 9809,
+      "caracteres_trafilatura": 9583,
+      "sections_citables_bs4": 4,
+      "titres_trafilatura": 13,
+      "extraits_questions": 0,
+      "extraits_trouves_bs4": 0,
+      "extraits_trouves_trafilatura": 0,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 0
+    },
+    {
+      "id": "html08",
+      "fichier": "cnil_phishing-detecter-message-malveillant_2015.html",
+      "caracteres_bs4": 5076,
+      "caracteres_trafilatura": 4153,
+      "sections_citables_bs4": 5,
+      "titres_trafilatura": 5,
+      "extraits_questions": 0,
+      "extraits_trouves_bs4": 0,
+      "extraits_trouves_trafilatura": 0,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 0
+    },
+    {
+      "id": "html09",
+      "fichier": "dgccrf_hameconnage-comment-faire_2026.html",
+      "caracteres_bs4": 4677,
+      "caracteres_trafilatura": 4404,
+      "sections_citables_bs4": 2,
+      "titres_trafilatura": 2,
+      "extraits_questions": 1,
+      "extraits_trouves_bs4": 1,
+      "extraits_trouves_trafilatura": 1,
+      "bruit_bs4": 0,
+      "bruit_trafilatura": 0
+    }
+  ],
+  "total": {
+    "caracteres_bs4": 68926,
+    "caracteres_trafilatura": 80835,
+    "sections_citables_bs4": 38,
+    "titres_trafilatura": 87,
+    "extraits_questions": 3,
+    "extraits_trouves_bs4": 3,
+    "extraits_trouves_trafilatura": 2,
+    "bruit_bs4": 0,
+    "bruit_trafilatura": 74
+  }
+}

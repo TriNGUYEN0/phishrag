@@ -5,7 +5,8 @@ corpus. We add one bonus question (Q11, type "bonus_hors_corpus") whose answer
 is NOT in the corpus, to test that the assistant refuses to answer.
 
 Usage:
-    python scripts/verify_questions.py
+    python scripts/verify_questions.py           # quotes in data/raw (Étape 1)
+    python scripts/verify_questions.py --clean   # quotes in data/clean (Étape 2, after parse.py)
 
 For every question:
     - each `extrait_exact` must appear in the declared file AND in the declared
@@ -23,6 +24,7 @@ unified) because PDF extraction breaks lines and sometimes drops spaces.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 from functools import lru_cache
@@ -93,8 +95,48 @@ def verify() -> tuple[list[str], list[str]]:
     return errors, report
 
 
+def verify_clean() -> tuple[list[str], list[str]]:
+    """Étape 2: the same quotes must be found in data/clean/*.json, at the same page/section.
+
+    Title marks of the cleaned Markdown ("## ") are ignored by the comparison:
+    they are layout, not words of the document.
+    """
+    from phishrag.parsing import clean_path, locations
+
+    questions = json.loads(path("questions").read_text(encoding="utf-8"))
+    errors, report = [], []
+    for q in questions:
+        if q["type"] == OUT_OF_CORPUS:
+            continue
+        for fichier, location, quote in zip(as_list(q["fichier_source"]), as_list(q["page_ou_section"]),
+                                            as_list(q["extrait_exact"])):
+            file = clean_path(fichier)
+            if not file.exists():
+                errors.append(f"{q['id']}: {file.name} absent (lancer scripts/parse.py)")
+                continue
+            doc = json.loads(file.read_text(encoding="utf-8"))
+            kind, number = parse_location(location)
+            key = "page" if "pages" in doc else "section"
+            needle = normalize_for_match(quote)
+
+            def norm(text: str) -> str:
+                return normalize_for_match(re.sub(r"(?m)^#{2,3} ", "", text))
+
+            unit = next((u for u in locations(doc) if u[key] == number), None)
+            if unit is not None and needle in norm(unit["texte"]):
+                report.append(f"{q['id']}: OK — {doc['source']}, {key} {number}")
+                continue
+            elsewhere = [u[key] for u in locations(doc) if needle in norm(u["texte"])]
+            errors.append(f"{q['id']}: extrait introuvable dans data/clean/{file.name} ({location})"
+                          + (f" ; trouvé {key} {elsewhere}" if elsewhere else ""))
+    return errors, report
+
+
 def main() -> int:
-    errors, report = verify()
+    if "--clean" in sys.argv:  # Étape 2: check data/clean instead of data/raw
+        errors, report = verify_clean()
+    else:
+        errors, report = verify()
     for line in report:
         print(line)
     for line in errors:

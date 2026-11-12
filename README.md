@@ -17,7 +17,7 @@ Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes répartie
 | Étape | Contenu | Séance | État |
 |---|---|---|---|
 | 1 | Cadrage, corpus, ingestion | S1 | ✅ terminée — 28 documents valides, audit, 10 questions (+ 1 bonus), rapport |
-| 2 | Parsing et prétraitement | S2 | ⏳ à faire (`src/phishrag/parsing.py`) |
+| 2 | Parsing et prétraitement | S2 | ✅ terminée — un JSON propre par document (`data/clean/`), 2 colonnes, en-têtes |
 | 3 | Chunking et vectorisation | S2 | ⏳ à faire (`chunking.py`, `embeddings.py`) |
 | 4 | Base vectorielle + API REST (FastAPI) | S3 | ⏳ à faire (`vectorstore.py`, `api.py`) |
 | 5 | Moteur de recherche et RAG | S3 | ⏳ à faire (`rag.py`) |
@@ -41,6 +41,24 @@ sont dans [`data/audit/`](data/audit/).
 
 Les **10 questions de validation** (et une question bonus) sont dans
 [`data/eval/questions.md`](data/eval/questions.md). Leur réponse se trouve dans le corpus, à une page précise.
+
+## Parsing et nettoyage (Étape 2)
+
+`scripts/parse.py` lit les 28 documents valides (PDF, HTML, DOCX, TXT) et écrit **un fichier JSON par
+document** dans `data/clean/` : `source` (nom du fichier), `format`, `date_traitement`, `nb_caracteres`,
+`texte`, et la liste des `pages` (PDF, RFC) ou des `sections` (HTML, DOCX, RFC 9989) pour citer la source.
+Le texte propre est en Markdown léger : `## titre` et paragraphes séparés par une ligne vide.
+
+Nettoyage : en-têtes et pieds de page (ligne présente sur au moins la moitié des pages), numéros de page,
+césures, `(cid:NN)`, espaces manquants des PDF ANSSI/CERT-FR, **lecture colonne par colonne** des fiches
+à deux colonnes, menus et listes de références des pages web, zones de texte Word en double.
+Le résumé de ce qui a changé est dans [`data/audit/parsing.json`](data/audit/parsing.json).
+
+```bash
+python scripts/parse.py                       # data/raw/ -> data/clean/ (~90 s) + vérification des 10 questions
+python scripts/verify_questions.py --clean    # les extraits sont-ils toujours à la bonne page / section ?
+python scripts/compare_html.py                # comparaison BeautifulSoup + règles / trafilatura
+```
 
 ## Installation
 
@@ -68,7 +86,8 @@ python scripts/download_corpus.py --dest /tmp/copie     # reconstruit une copie 
 python scripts/audit_corpus.py                          # audit : format, scan, langue, pertinence, intégrité, doublons
 python scripts/verify_questions.py                      # vérifie que chaque extrait des questions est à la bonne page
 python scripts/export_readable.py                       # régénère sources.csv et data/eval/questions.md
-python -m pytest -q                                     # tests du corpus
+python scripts/parse.py                                 # étape 2 : textes nettoyés dans data/clean/
+python -m pytest -q                                     # tests du corpus et du parsing
 ```
 
 Le téléchargement est poli : User-Agent explicite, une seconde entre deux requêtes, `robots.txt` respecté.
