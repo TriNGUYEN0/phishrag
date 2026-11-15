@@ -574,3 +574,155 @@ def code_etape3() -> str:
         ]),
     ]
     return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 4
+# --------------------------------------------------------------------------- #
+def code_etape4() -> str:
+    comp = json.loads((path("audit") / "comparaison_bases.json").read_text(encoding="utf-8"))
+    api = json.loads((path("audit") / "api_recherche.json").read_text(encoding="utf-8"))
+    n_pass, g = comp["nb_passages"], api["resultats"]["global"]
+    fig = flow_diagram([
+        [("data/chunks/", "chunks.jsonl + embeddings.npy + meta.json (bước 3)", "data"),
+         ("Câu hỏi (JSON)", "question + k (mặc định 5)", "data")],
+        [("api.py: POST /index", "Services.indexer = index_from_chunks", "script"),
+         ("api.py: POST /search", "Services.embedder (Embedder, « query: »)", "script")],
+        [("vectorstore.py: VectorStore", "build · stats · check_model · search", "module")],
+        [("data/chroma/ (Chroma)", f"{n_pass} đoạn: id, vector, văn bản, metadata", "data"),
+         ("list[Hit] → JSON", "rang, score, texte, source, page/section, titre", "data")],
+    ], "code_etape4_flux", etape=4, labels=["load_index() / vector câu hỏi", "vector + Chunk",
+                                            "collection.add / collection.query"])
+    hit5 = f"{g['hit@5']:.2f}".replace(".", ",")
+    L = [
+        "# Cấu trúc code — Bước 4 (Étape 4): cơ sở dữ liệu vector và API REST",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Bước 4 đưa các đoạn (chunk) và vector của bước 3 vào **Chroma**, một cơ sở dữ liệu vector chạy bên trong "
+        "Python và lưu trên đĩa (`data/chroma/`). Sau đó, một **API REST** viết bằng **FastAPI** cho phép: index "
+        "(`POST /index`), xem thống kê (`GET /stats`) và tìm K đoạn gần nhất với một câu hỏi (`POST /search`). "
+        "Tên model embedding được ghi trong cơ sở dữ liệu; tìm kiếm bằng model khác sẽ báo lỗi. Đầu bước, tôi "
+        "cũng sửa một lỗi parsing của bước 2 (guide d'hygiène ANSSI).\n",
+        "**Đầu vào → đầu ra:** `data/chunks/` → `data/chroma/` ; câu hỏi (HTTP, JSON) → K đoạn kèm file + trang "
+        "(JSON).\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+
+        "## 3. Cây thư mục (file tạo hoặc sửa trong bước 4)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["src/phishrag/vectorstore.py (từ khung → code)",
+             "class VectorStore (Chroma), Hit, passage_metadata, index_from_chunks, 2 class lỗi"],
+            ["src/phishrag/api.py (từ khung → code)",
+             "create_app: 3 route, model pydantic, Services (cơ sở dữ liệu + model câu hỏi)"],
+            ["scripts/serve.py (mới)", "chạy API bằng Uvicorn (host, port đọc từ config.yaml)"],
+            ["scripts/compare_vectorstores.py (mới)", "đo numpy / FAISS / Chroma → data/audit/comparaison_bases.json"],
+            ["scripts/check_api.py (mới)", "gửi 21 câu hỏi đến API đang chạy → data/audit/api_recherche.json"],
+            ["src/phishrag/parsing.py (sửa)",
+             "sửa bước 2: bỏ nhãn STANDARD/RENFORCÉ và số La Mã; tách số biện pháp lớn khỏi dòng tiêu đề"],
+            ["tests/test_vectorstore.py, tests/test_api.py (mới)", "kiểm thử Chroma và 3 route (model giả)"],
+            ["tests/test_parsing.py (sửa)", "6 test cho phần sửa guide d'hygiène"],
+            ["config.yaml, requirements.txt (sửa)", "vectorstore.distance, batch_size, max_k, prechargement_modele; "
+             "chromadb, fastapi, uvicorn, httpx, faiss-cpu"],
+            ["data/audit/parsing.json, data/eval/resultats_boucle_k.json (sinh lại)",
+             "sau khi sửa parsing (lựa chọn không đổi)"],
+            ["data/chroma/ (mới, ngoài Git)", "cơ sở dữ liệu Chroma, tạo lại bằng POST /index"],
+            ["scripts/report_etape4.py (mới), report_code.py, build_report.py (sửa)", "4 PDF của bước 4"],
+        ], [44, 56], small=True),
+
+        "## 4. Từng class và hàm chính",
+        "### VectorStore (class, vectorstore.py)",
+        "**Vai trò:** bọc một collection của Chroma. Chỉ nhận và trả **vector** (không bao giờ đưa văn bản cho "
+        "Chroma, vì Chroma sẽ tự dùng model all-MiniLM-L6-v2 của nó). Ghi tên model vào metadata của collection.",
+        methods_table([
+            ("client (thuộc tính)", "—", "PersistentClient", "mở Chroma trong data/chroma/, tắt telemetry"),
+            ("build(chunks, vectors, info)", "đoạn, ma trận, meta", "số đoạn",
+             "xóa collection cũ, tạo lại (cosine, tên model), thêm theo lô 1 000"),
+            ("stats()", "—", "dict", "số đoạn, số tài liệu theo định dạng, model, cách cắt, ngày"),
+            ("check_model(model, dim)", "tên model, số chiều", "—", "khác model/chiều → ModelMismatchError"),
+            ("search(vector, k, model)", "vector câu hỏi", "list[Hit]", "k đoạn gần nhất; score = 1 − distance"),
+        ]),
+        "**Được gọi bởi:** api.py, compare_vectorstores.py, tests. **Gọi đến:** chromadb, numpy, config.py.\n",
+        "### Hit, passage_metadata, index_from_chunks (vectorstore.py)",
+        methods_table([
+            ("Hit (dataclass)", "—", "—", "một kết quả: rang, id, score, texte, source, format, page, section, titre"),
+            ("Hit.localisation", "—", "str", "« page 34 » hoặc « section 3 » (để hiển thị dưới câu trả lời)"),
+            ("passage_metadata(chunk)", "Chunk", "dict", "metadata không có None (Chroma không nhận None)"),
+            ("index_from_chunks(store, dir, model)", "thư mục", "dict báo cáo",
+             "load_index (kiểm tra model) rồi store.build; dùng cho POST /index"),
+        ]),
+        "### api.py: create_app, Services và 3 route",
+        "**Vai trò:** tạo ứng dụng FastAPI. `Services` giữ cơ sở dữ liệu và model câu hỏi (tải một lần khi khởi "
+        "động). Test truyền `Services` giả (model giả, cơ sở dữ liệu tạm) nên chạy nhanh.",
+        methods_table([
+            ("create_app(services, preload)", "Services", "FastAPI", "khai báo route; tải model khi khởi động"),
+            ("POST /index → index()", "—", "IndexResponse", "nb_passages_indexes; lỗi 409 nếu thiếu data/chunks"),
+            ("GET /stats → stats()", "—", "StatsResponse", "indexee: false nếu cơ sở dữ liệu rỗng"),
+            ("POST /search → search(req)", "SearchRequest", "SearchResponse",
+             "vector câu hỏi → store.search; 409 nếu rỗng / sai model; 422 nếu dữ liệu sai"),
+        ]),
+        "**Model pydantic:** `SearchRequest` (question 3–1000 ký tự, k từ 1 đến 20), `Passage`, `SearchResponse`, "
+        "`IndexResponse`, `StatsResponse`. Chúng kiểm tra dữ liệu và tạo trang `/docs`.\n",
+        "### Phần sửa parsing (PdfParser, parsing.py)",
+        methods_table([
+            ("_split_big_number(chars)", "ký tự của 1 dòng", "(số, phần còn lại)",
+             "tách chữ số lớn gấp ≥ 2 lần phần còn lại (số biện pháp, cỡ 50)"),
+            ("_drop_decorations(blocks)", "các khối", "các khối",
+             "bỏ nhãn STANDARD/RENFORCÉ và số La Mã; làm sạch tiêu đề phụ lục"),
+        ]),
+        "Số lớn ở đầu trang không còn bị xóa như số trang (số trang có cỡ chữ bình thường).\n",
+
+        "## 5. Cách chạy",
+        pre(
+            "pip install -r requirements.txt               # thêm chromadb, fastapi, uvicorn, httpx, faiss-cpu\n"
+            "python scripts/parse.py                       # (chỉ khi parsing thay đổi) data/raw -> data/clean\n"
+            "python scripts/chunk_embed.py                 # (chỉ khi cần) data/clean -> data/chunks\n"
+            "python scripts/serve.py                       # khởi động API: http://127.0.0.1:8000 (trang /docs)\n"
+            "curl -X POST http://127.0.0.1:8000/index      # index -> data/chroma/\n"
+            "curl http://127.0.0.1:8000/stats\n"
+            "python scripts/check_api.py                   # 21 câu hỏi qua API -> data/audit/api_recherche.json\n"
+            "python scripts/compare_vectorstores.py        # so sánh numpy / FAISS / Chroma\n"
+            "python -m pytest -q                           # kiểm thử\n"
+            "python scripts/build_report.py --etape 4      # 4 file PDF của bước 4\n"),
+        "Trên PowerShell, có thể gọi bằng: `Invoke-RestMethod -Method Post http://127.0.0.1:8000/index`.\n",
+
+        "## 6. Các lựa chọn quan trọng",
+        "- Chọn **Chroma** vì nó lưu vector + văn bản + metadata ở một chỗ, chạy không cần server; chậm hơn numpy "
+        "khoảng 2 ms mỗi lần tìm (đã đo), không đáng kể.",
+        "- Chọn **chỉ đưa vector cho Chroma** (`embedding_function=None`) vì nếu đưa văn bản, Chroma tự tải "
+        "all-MiniLM-L6-v2 (model tiếng Anh mà fiche khuyên tránh).",
+        "- Chọn **ghi tên model vào collection và kiểm tra mỗi lần tìm** vì đó là cái bẫy « deux modèles "
+        "différents » của fiche.",
+        "- Chọn **POST /index xóa và tạo lại toàn bộ** vì fiche khuyên index lại sau mỗi thay đổi.",
+        "- Chọn **POST /index đọc data/chunks/, không tính lại vector** vì giống pipeline của fiche ví dụ; index chỉ "
+        "mất khoảng 3 giây.",
+        "- Chọn **FastAPI** vì pydantic kiểm tra yêu cầu (lỗi 422 rõ ràng) và tự tạo trang `/docs`.",
+        "- Chọn **tải model khi khởi động** vì lần tìm đầu mất 9,9 giây nếu tải lúc đó.",
+        f"- Chọn **kiểm tra qua API với 21 câu hỏi** vì đó là đường đi thật của front-end (kết quả: hit@5 "
+        f"{hit5}, giống bước 3).\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Pourquoi Chroma et pas FAISS ?",
+             "FAISS garde seulement les vecteurs. Chroma garde aussi le texte et la page, sans serveur. J'ai mesuré "
+             "la différence de vitesse : environ 2 ms par recherche.",
+             "Vì sao Chroma mà không FAISS? — FAISS chỉ lưu vector. Chroma lưu cả văn bản và trang, không cần server. "
+             "Chênh lệch tốc độ đo được: khoảng 2 ms mỗi lần tìm."),
+            ("Comment évitez-vous d'utiliser deux modèles différents ?",
+             "Le nom du modèle est écrit dans la base. À chaque recherche, l'API le compare au modèle de la question. "
+             "S'ils sont différents, elle répond par une erreur 409.",
+             "Làm sao tránh dùng hai model khác nhau? — Tên model ghi trong cơ sở dữ liệu; mỗi lần tìm, API so sánh "
+             "với model của câu hỏi; khác nhau thì trả lỗi 409."),
+            ("Que renvoie POST /index ?",
+             "Le nombre de passages indexés, comme le demandent les consignes, avec le nombre de documents, le modèle "
+             "et la durée.",
+             "POST /index trả về gì? — Số đoạn đã index (theo yêu cầu đề bài), số tài liệu, model và thời gian."),
+            ("Pourquoi des tests avec un faux modèle ?",
+             "Pour tester les routes en quelques secondes, sans charger le vrai modèle. Le vrai modèle est vérifié "
+             "par check_api.py avec les 21 questions.",
+             "Vì sao test bằng model giả? — Để kiểm tra các route trong vài giây, không cần tải model thật. Model thật "
+             "được kiểm tra bằng check_api.py với 21 câu hỏi."),
+        ]),
+    ]
+    return "\n".join(L)

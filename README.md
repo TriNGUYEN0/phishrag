@@ -19,7 +19,7 @@ Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes répartie
 | 1 | Cadrage, corpus, ingestion | S1 | ✅ terminée — 28 documents valides, audit, 10 questions (+ 1 bonus), rapport |
 | 2 | Parsing et prétraitement | S2 | ✅ terminée — un JSON propre par document (`data/clean/`), 2 colonnes, en-têtes |
 | 3 | Chunking et vectorisation | S2 | ✅ terminée — 18 configurations comparées (hit@K, 21 questions), passages + vecteurs dans `data/chunks/` |
-| 4 | Base vectorielle + API REST (FastAPI) | S3 | ⏳ à faire (`vectorstore.py`, `api.py`) |
+| 4 | Base vectorielle + API REST (FastAPI) | S3 | ✅ terminée — Chroma (comparée à numpy et FAISS), routes `POST /index`, `GET /stats`, `POST /search` |
 | 5 | Moteur de recherche et RAG | S3 | ⏳ à faire (`rag.py`) |
 | 6 | Front-end (chat + sources) | S4 | ⏳ à faire (`app/streamlit_app.py`) |
 | 7 | Dataviz et analyse exploratoire | S4 | ⏳ à faire |
@@ -80,6 +80,31 @@ python scripts/boucle_k.py        # compare les 18 configurations (1re fois : t�
 python scripts/chunk_embed.py     # construit la configuration retenue -> data/chunks/ (hors Git) + 5 passages au hasard
 ```
 
+## Base vectorielle et API REST (Étape 4)
+
+Les passages et leurs vecteurs sont rangés dans **Chroma**, une base vectorielle locale et persistante
+(`data/chroma/`, hors Git). Chaque passage garde son texte et ses métadonnées pour citer : fichier, format,
+page (ou section), titre. Le nom du modèle d'embedding est écrit dans la base : une recherche faite avec un
+autre modèle est refusée. Chroma a été comparée à numpy et à FAISS sur les mêmes données
+([`data/audit/comparaison_bases.json`](data/audit/comparaison_bases.json)).
+
+L'API (FastAPI + Uvicorn) a trois routes :
+
+| Route | Rôle |
+|---|---|
+| `POST /index` | range `data/chunks/` dans Chroma ; renvoie le nombre de passages indexés |
+| `GET /stats` | nombre de passages et de documents par format, modèle, découpage |
+| `POST /search` | `{"question": "...", "k": 5}` → les K passages les plus proches, avec fichier, page et score |
+
+```bash
+python scripts/serve.py                         # démarre l'API sur http://127.0.0.1:8000 (page de test : /docs)
+curl -X POST http://127.0.0.1:8000/index        # construit data/chroma/ (~3 s)
+curl -X POST http://127.0.0.1:8000/search -H "Content-Type: application/json" \
+     -d '{"question": "Que faire après un hameçonnage ?", "k": 3}'
+python scripts/check_api.py                     # envoie les 21 questions à l'API et mesure hit@K
+python scripts/compare_vectorstores.py          # compare numpy, FAISS et Chroma
+```
+
 ## Installation
 
 Prérequis : Python 3.11 ou plus récent, git. Testé sous Windows 11.
@@ -107,7 +132,7 @@ python scripts/audit_corpus.py                          # audit : format, scan, 
 python scripts/verify_questions.py                      # vérifie que chaque extrait des questions est à la bonne page
 python scripts/export_readable.py                       # régénère sources.csv et data/eval/questions.md
 python scripts/parse.py                                 # étape 2 : textes nettoyés dans data/clean/
-python -m pytest -q                                     # tests du corpus et du parsing
+python -m pytest -q                                     # tests (corpus, parsing, découpage, base, API)
 ```
 
 Le téléchargement est poli : User-Agent explicite, une seconde entre deux requêtes, `robots.txt` respecté.

@@ -1,5 +1,5 @@
 {
- "date": "2026-11-12",
+ "date": "2026-11-15",
  "nb_questions": 21,
  "regle_de_choix": "Règle fixée avant les résultats : 1) hit@5 global le plus haut ; 2) puis hit@1 ; 3) puis MRR ; 4) puis le moins de passages RFC dans le top 5 des questions françaises ; 5) puis le modèle le plus léger.",
  "regle_egalite": "Règle ajoutée le 12/11, avant la 2e comparaison : pour le critère 1, un écart de hit@5 d'au plus une question compte comme une égalité ; on passe alors au critère 2.",
@@ -23,8 +23,8 @@
    "passages_par_s": 54.4,
    "date": "2026-11-12",
    "depuis_cache": true,
-   "passages_nouveaux_cette_fois": 0,
-   "encodage_cette_fois_s": 0.7
+   "passages_nouveaux_cette_fois": 1136,
+   "encodage_cette_fois_s": 25.6
   },
   "e5-base": {
    "chargement_s": 23.3,
@@ -33,8 +33,8 @@
    "passages_par_s": 10.4,
    "date": "2026-11-12",
    "depuis_cache": true,
-   "passages_nouveaux_cette_fois": 0,
-   "encodage_cette_fois_s": 1.0
+   "passages_nouveaux_cette_fois": 1136,
+   "encodage_cette_fois_s": 108.1
   }
  },
  "configurations": [
@@ -45,12 +45,12 @@
    "strategie": "taille_fixe",
    "taille": 300,
    "chevauchement": 60,
-   "nb_passages": 4615,
+   "nb_passages": 4613,
    "longueur_moyenne": 280,
    "part_rfc": 0.539,
    "part_tronques": 0.061,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 4.7,
    "resultats": {
     "global": {
      "hit@1": 0.429,
@@ -65,7 +65,7 @@
      "hit@5": 0.706,
      "mrr": 0.578,
      "n": 17,
-     "rfc_dans_top5_moyen": 0.65
+     "rfc_dans_top5_moyen": 0.59
     },
     "en": {
      "hit@1": 0.25,
@@ -120,13 +120,13 @@
       "hit@5": 0,
       "rr": 0.0,
       "couverture@5": "0/1",
-      "rfc_dans_top5": 2,
+      "rfc_dans_top5": 1,
       "top5": [
-       "anssi_guide-hygiene-informatique_2017.pdf page 9",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 17",
        "ietf_rfc7489-dmarc_2015.txt page 54",
-       "ietf_rfc9989-dmarc_2026.txt section 5",
-       "anssi_guide-hygiene-informatique_2017.pdf page 53"
+       "anssi_guide-hygiene-informatique_2017.pdf page 60"
       ]
      },
      {
@@ -198,7 +198,7 @@
        "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
        "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
        "ghr_modele-charte-informatique_2024.docx section 9",
-       "anssi_guide-hygiene-informatique_2017.pdf page 21"
+       "anssi_guide-hygiene-informatique_2017.pdf page 19"
       ]
      },
      {
@@ -285,9 +285,9 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 35",
-       "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 34"
       ]
      },
@@ -340,8 +340,8 @@
       "top5": [
        "cnil_phishing-detecter-message-malveillant_2015.html section 3",
        "cnil_phishing-detecter-message-malveillant_2015.html section 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "cnil_phishing-detecter-message-malveillant_2015.html section 2",
-       "cnil_phishing-detecter-message-malveillant_2015.html section 3",
        "cnil_phishing-detecter-message-malveillant_2015.html section 3"
       ]
      },
@@ -464,12 +464,12 @@
    "strategie": "taille_fixe",
    "taille": 500,
    "chevauchement": 100,
-   "nb_passages": 2819,
+   "nb_passages": 2818,
    "longueur_moyenne": 456,
    "part_rfc": 0.539,
-   "part_tronques": 0.817,
+   "part_tronques": 0.813,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 3.4,
    "resultats": {
     "global": {
      "hit@1": 0.381,
@@ -541,11 +541,11 @@
       "couverture@5": "0/1",
       "rfc_dans_top5": 2,
       "top5": [
-       "anssi_guide-hygiene-informatique_2017.pdf page 5",
        "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "ietf_rfc7489-dmarc_2015.txt page 27",
-       "ietf_rfc7489-dmarc_2015.txt page 53",
-       "anssi_guide-hygiene-informatique_2017.pdf page 59"
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 5",
+       "ietf_rfc7489-dmarc_2015.txt page 53"
       ]
      },
      {
@@ -615,9 +615,9 @@
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "ghr_modele-charte-informatique_2024.docx section 9",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11"
+       "anssi_guide-hygiene-informatique_2017.pdf page 18",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
+       "cybermalveillance_que-faire-phishing_2026.html section 5"
       ]
      },
      {
@@ -707,7 +707,7 @@
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "ghr_modele-charte-informatique_2024.docx section 19",
        "anssi_guide-hygiene-informatique_2017.pdf page 35",
-       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+       "anssi_guide-hygiene-informatique_2017.pdf page 34"
       ]
      },
      {
@@ -884,11 +884,11 @@
    "taille": 800,
    "chevauchement": 160,
    "nb_passages": 1836,
-   "longueur_moyenne": 692,
+   "longueur_moyenne": 691,
    "part_rfc": 0.532,
    "part_tronques": 0.87,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 2.6,
    "resultats": {
     "global": {
      "hit@1": 0.524,
@@ -961,10 +961,10 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 60",
-       "anssi_guide-hygiene-informatique_2017.pdf page 48",
-       "anssi_guide-hygiene-informatique_2017.pdf page 59",
        "anssi_guide-hygiene-informatique_2017.pdf page 60",
-       "anssi_guide-hygiene-informatique_2017.pdf page 3"
+       "anssi_guide-hygiene-informatique_2017.pdf page 48",
+       "anssi_guide-hygiene-informatique_2017.pdf page 3",
+       "anssi_guide-hygiene-informatique_2017.pdf page 59"
       ]
      },
      {
@@ -1033,10 +1033,10 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
        "ghr_modele-charte-informatique_2024.docx section 9",
-       "ghr_modele-charte-informatique_2024.docx section 35"
+       "ghr_modele-charte-informatique_2024.docx section 35",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19"
       ]
      },
      {
@@ -1302,27 +1302,27 @@
    "strategie": "paragraphes",
    "taille": 300,
    "chevauchement": 60,
-   "nb_passages": 5040,
-   "longueur_moyenne": 229,
-   "part_rfc": 0.543,
-   "part_tronques": 0.033,
+   "nb_passages": 5005,
+   "longueur_moyenne": 230,
+   "part_rfc": 0.547,
+   "part_tronques": 0.034,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 3.3,
    "resultats": {
     "global": {
      "hit@1": 0.476,
      "hit@3": 0.762,
-     "hit@5": 0.857,
-     "mrr": 0.633,
+     "hit@5": 0.905,
+     "mrr": 0.644,
      "n": 21
     },
     "fr": {
      "hit@1": 0.529,
      "hit@3": 0.706,
-     "hit@5": 0.824,
-     "mrr": 0.634,
+     "hit@5": 0.882,
+     "mrr": 0.649,
      "n": 17,
-     "rfc_dans_top5_moyen": 0.59
+     "rfc_dans_top5_moyen": 0.65
     },
     "en": {
      "hit@1": 0.25,
@@ -1371,19 +1371,19 @@
      {
       "id": "Q03",
       "groupe": "fr",
-      "rang": 5,
+      "rang": 4,
       "hit@1": 0,
       "hit@3": 0,
       "hit@5": 1,
-      "rr": 0.2,
+      "rr": 0.25,
       "couverture@5": "1/1",
-      "rfc_dans_top5": 2,
+      "rfc_dans_top5": 3,
       "top5": [
        "ietf_rfc7489-dmarc_2015.txt page 16",
        "ietf_rfc9989-dmarc_2026.txt section 5",
-       "anssi_guide-hygiene-informatique_2017.pdf page 9",
        "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 17",
-       "anssi_guide-interconnexion-internet_2020.pdf page 51"
+       "anssi_guide-interconnexion-internet_2020.pdf page 51",
+       "ietf_rfc9989-dmarc_2026.txt section 5"
       ]
      },
      {
@@ -1443,19 +1443,19 @@
      {
       "id": "Q07",
       "groupe": "fr",
-      "rang": null,
+      "rang": 5,
       "hit@1": 0,
       "hit@3": 0,
-      "hit@5": 0,
-      "rr": 0.0,
-      "couverture@5": "0/2",
+      "hit@5": 1,
+      "rr": 0.2,
+      "couverture@5": "1/2",
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "ghr_modele-charte-informatique_2024.docx section 9",
        "cybermalveillance_que-faire-phishing_2026.html section 6",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19"
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1"
       ]
      },
      {
@@ -1712,7 +1712,7 @@
      }
     ]
    },
-   "rang_choix": 12
+   "rang_choix": 11
   },
   {
    "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -1721,12 +1721,12 @@
    "strategie": "paragraphes",
    "taille": 500,
    "chevauchement": 100,
-   "nb_passages": 3087,
-   "longueur_moyenne": 360,
-   "part_rfc": 0.543,
-   "part_tronques": 0.421,
+   "nb_passages": 3068,
+   "longueur_moyenne": 362,
+   "part_rfc": 0.546,
+   "part_tronques": 0.423,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 2.4,
    "resultats": {
     "global": {
      "hit@1": 0.476,
@@ -1741,7 +1741,7 @@
      "hit@5": 0.824,
      "mrr": 0.662,
      "n": 17,
-     "rfc_dans_top5_moyen": 0.53
+     "rfc_dans_top5_moyen": 0.47
     },
     "en": {
      "hit@1": 0.25,
@@ -1796,13 +1796,13 @@
       "hit@5": 1,
       "rr": 1.0,
       "couverture@5": "1/1",
-      "rfc_dans_top5": 2,
+      "rfc_dans_top5": 1,
       "top5": [
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
        "ietf_rfc9989-dmarc_2026.txt section 14",
        "anssi_guide-hygiene-informatique_2017.pdf page 25",
-       "anssi_guide-hygiene-informatique_2017.pdf page 60",
-       "ietf_rfc7489-dmarc_2015.txt page 54"
+       "anssi_guide-hygiene-informatique_2017.pdf page 5",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60"
       ]
      },
      {
@@ -1874,7 +1874,7 @@
        "ghr_modele-charte-informatique_2024.docx section 9",
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
-       "ghr_modele-charte-informatique_2024.docx section 9"
+       "anssi_guide-hygiene-informatique_2017.pdf page 21"
       ]
      },
      {
@@ -1961,9 +1961,9 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "certfr_alerte-messageries-instantanees_2026.pdf page 2",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-hygiene-informatique_2017.pdf page 34"
       ]
      },
@@ -2140,12 +2140,12 @@
    "strategie": "paragraphes",
    "taille": 800,
    "chevauchement": 160,
-   "nb_passages": 1905,
-   "longueur_moyenne": 569,
-   "part_rfc": 0.532,
-   "part_tronques": 0.776,
+   "nb_passages": 1893,
+   "longueur_moyenne": 572,
+   "part_rfc": 0.536,
+   "part_tronques": 0.779,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 1.8,
    "resultats": {
     "global": {
      "hit@1": 0.286,
@@ -2219,7 +2219,7 @@
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
-       "anssi_guide-hygiene-informatique_2017.pdf page 59",
+       "anssi_guide-hygiene-informatique_2017.pdf page 5",
        "ietf_rfc9989-dmarc_2026.txt section 12",
        "anssi_guide-hygiene-informatique_2017.pdf page 60"
       ]
@@ -2293,7 +2293,7 @@
        "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
        "ghr_modele-charte-informatique_2024.docx section 9",
        "cybermalveillance_que-faire-phishing_2026.html section 5",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19"
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11"
       ]
      },
      {
@@ -2380,8 +2380,8 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "certfr_alerte-messageries-instantanees_2026.pdf page 2",
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "wikipedia_hameconnage_2026.html section 3"
       ]
@@ -2559,12 +2559,12 @@
    "strategie": "titres",
    "taille": 300,
    "chevauchement": 60,
-   "nb_passages": 4676,
-   "longueur_moyenne": 258,
-   "part_rfc": 0.54,
-   "part_tronques": 0.059,
+   "nb_passages": 4629,
+   "longueur_moyenne": 261,
+   "part_rfc": 0.545,
+   "part_tronques": 0.06,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 3.1,
    "resultats": {
     "global": {
      "hit@1": 0.571,
@@ -2637,8 +2637,8 @@
       "rfc_dans_top5": 1,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 60",
-       "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 17",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
        "ietf_rfc9989-dmarc_2026.txt section 5"
       ]
@@ -2709,8 +2709,8 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "anssi_guide-hygiene-informatique_2017.pdf page 18",
+       "anssi_guide-hygiene-informatique_2017.pdf page 21",
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "ghr_modele-charte-informatique_2024.docx section 9"
       ]
@@ -2801,8 +2801,8 @@
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35"
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34"
       ]
      },
      {
@@ -2969,7 +2969,7 @@
      }
     ]
    },
-   "rang_choix": 11
+   "rang_choix": 12
   },
   {
    "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -2978,12 +2978,12 @@
    "strategie": "titres",
    "taille": 500,
    "chevauchement": 100,
-   "nb_passages": 3052,
-   "longueur_moyenne": 389,
-   "part_rfc": 0.535,
-   "part_tronques": 0.622,
+   "nb_passages": 3005,
+   "longueur_moyenne": 395,
+   "part_rfc": 0.544,
+   "part_tronques": 0.634,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 2.4,
    "resultats": {
     "global": {
      "hit@1": 0.476,
@@ -3055,9 +3055,9 @@
       "couverture@5": "1/1",
       "rfc_dans_top5": 1,
       "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "anssi_guide-hygiene-informatique_2017.pdf page 5",
-       "anssi_guide-hygiene-informatique_2017.pdf page 60",
-       "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
        "ietf_rfc9989-dmarc_2026.txt section 15"
       ]
@@ -3130,8 +3130,8 @@
        "ghr_modele-charte-informatique_2024.docx section 9",
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "anssi_guide-hygiene-informatique_2017.pdf page 21"
+       "ghr_modele-charte-informatique_2024.docx section 35",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11"
       ]
      },
      {
@@ -3397,12 +3397,12 @@
    "strategie": "titres",
    "taille": 800,
    "chevauchement": 160,
-   "nb_passages": 2150,
-   "longueur_moyenne": 535,
-   "part_rfc": 0.526,
-   "part_tronques": 0.658,
+   "nb_passages": 2103,
+   "longueur_moyenne": 548,
+   "part_rfc": 0.538,
+   "part_tronques": 0.671,
    "limite_jetons": 128,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 1.9,
    "resultats": {
     "global": {
      "hit@1": 0.333,
@@ -3417,7 +3417,7 @@
      "hit@5": 0.882,
      "mrr": 0.603,
      "n": 17,
-     "rfc_dans_top5_moyen": 0.47
+     "rfc_dans_top5_moyen": 0.53
     },
     "en": {
      "hit@1": 0.0,
@@ -3472,13 +3472,13 @@
       "hit@5": 1,
       "rr": 0.25,
       "couverture@5": "1/1",
-      "rfc_dans_top5": 0,
+      "rfc_dans_top5": 1,
       "top5": [
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
+       "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "anssi_guide-hygiene-informatique_2017.pdf page 54",
-       "anssi_guide-hygiene-informatique_2017.pdf page 60",
-       "anssi_guide-hygiene-informatique_2017.pdf page 60",
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
-       "anssi_guide-hygiene-informatique_2017.pdf page 59"
+       "ietf_rfc7489-dmarc_2015.txt page 27"
       ]
      },
      {
@@ -3547,10 +3547,10 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "ghr_modele-charte-informatique_2024.docx section 9",
-       "anssi_guide-hygiene-informatique_2017.pdf page 21",
-       "ghr_modele-charte-informatique_2024.docx section 35"
+       "ghr_modele-charte-informatique_2024.docx section 35",
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19"
       ]
      },
      {
@@ -3637,8 +3637,8 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "certfr_alerte-messageries-instantanees_2026.pdf page 2"
       ]
@@ -3816,12 +3816,12 @@
    "strategie": "taille_fixe",
    "taille": 300,
    "chevauchement": 60,
-   "nb_passages": 4615,
+   "nb_passages": 4613,
    "longueur_moyenne": 280,
    "part_rfc": 0.539,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 18.4,
    "resultats": {
     "global": {
      "hit@1": 0.81,
@@ -3894,10 +3894,10 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-interconnexion-internet_2020.pdf page 50",
        "anssi_guide-interconnexion-internet_2020.pdf page 50",
-       "anssi_guide-interconnexion-internet_2020.pdf page 50"
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
+       "anssi_guide-interconnexion-internet_2020.pdf page 51"
       ]
      },
      {
@@ -4057,9 +4057,9 @@
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 39"
+       "anssi_guide-hygiene-informatique_2017.pdf page 39",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34"
       ]
      },
      {
@@ -4235,12 +4235,12 @@
    "strategie": "taille_fixe",
    "taille": 500,
    "chevauchement": 100,
-   "nb_passages": 2819,
+   "nb_passages": 2818,
    "longueur_moyenne": 456,
    "part_rfc": 0.539,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 18.2,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -4314,9 +4314,9 @@
       "top5": [
        "anssi_guide-interconnexion-internet_2020.pdf page 50",
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-interconnexion-internet_2020.pdf page 50",
-       "wikipedia_dmarc_2026.html section 2"
+       "wikipedia_dmarc_2026.html section 2",
+       "anssi_guide-interconnexion-internet_2020.pdf page 51"
       ]
      },
      {
@@ -4478,7 +4478,7 @@
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-hygiene-informatique_2017.pdf page 3",
-       "anssi_guide-hygiene-informatique_2017.pdf page 39"
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
       ]
      },
      {
@@ -4655,11 +4655,11 @@
    "taille": 800,
    "chevauchement": 160,
    "nb_passages": 1836,
-   "longueur_moyenne": 692,
+   "longueur_moyenne": 691,
    "part_rfc": 0.532,
    "part_tronques": 0.001,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 14.5,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -4895,9 +4895,9 @@
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 69",
-       "certfr_alerte-messageries-instantanees_2026.pdf page 2",
-       "anssi_guide-hygiene-informatique_2017.pdf page 8"
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
       ]
      },
      {
@@ -5073,12 +5073,12 @@
    "strategie": "paragraphes",
    "taille": 300,
    "chevauchement": 60,
-   "nb_passages": 5040,
-   "longueur_moyenne": 229,
-   "part_rfc": 0.543,
+   "nb_passages": 5005,
+   "longueur_moyenne": 230,
+   "part_rfc": 0.547,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 11.3,
    "resultats": {
     "global": {
      "hit@1": 0.667,
@@ -5315,8 +5315,8 @@
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "certfr_alerte-messageries-instantanees_2026.pdf page 2",
-       "anssi_guide-hygiene-informatique_2017.pdf page 46",
-       "anssi_guide-hygiene-informatique_2017.pdf page 34"
+       "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "anssi_guide-hygiene-informatique_2017.pdf page 46"
       ]
      },
      {
@@ -5492,12 +5492,12 @@
    "strategie": "paragraphes",
    "taille": 500,
    "chevauchement": 100,
-   "nb_passages": 3087,
-   "longueur_moyenne": 360,
-   "part_rfc": 0.543,
+   "nb_passages": 3068,
+   "longueur_moyenne": 362,
+   "part_rfc": 0.546,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 8.9,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -5735,7 +5735,7 @@
        "anssi_guide-hygiene-informatique_2017.pdf page 3",
        "certfr_alerte-messageries-instantanees_2026.pdf page 2",
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 45"
+       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
       ]
      },
      {
@@ -5911,12 +5911,12 @@
    "strategie": "paragraphes",
    "taille": 800,
    "chevauchement": 160,
-   "nb_passages": 1905,
-   "longueur_moyenne": 569,
-   "part_rfc": 0.532,
+   "nb_passages": 1893,
+   "longueur_moyenne": 572,
+   "part_rfc": 0.536,
    "part_tronques": 0.001,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 7.3,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -6152,9 +6152,9 @@
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 35",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 69",
-       "anssi_guide-hygiene-informatique_2017.pdf page 3",
-       "certfr_alerte-messageries-instantanees_2026.pdf page 2"
+       "anssi_guide-hygiene-informatique_2017.pdf page 3"
       ]
      },
      {
@@ -6330,12 +6330,12 @@
    "strategie": "titres",
    "taille": 300,
    "chevauchement": 60,
-   "nb_passages": 4676,
-   "longueur_moyenne": 258,
-   "part_rfc": 0.54,
+   "nb_passages": 4629,
+   "longueur_moyenne": 261,
+   "part_rfc": 0.545,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 9.7,
    "resultats": {
     "global": {
      "hit@1": 0.81,
@@ -6409,8 +6409,8 @@
       "top5": [
        "anssi_guide-interconnexion-internet_2020.pdf page 47",
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35",
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
+       "anssi_guide-interconnexion-internet_2020.pdf page 50",
        "anssi_guide-interconnexion-internet_2020.pdf page 50"
       ]
      },
@@ -6570,10 +6570,10 @@
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 34",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34",
+       "anssi_guide-hygiene-informatique_2017.pdf page 34",
        "anssi_guide-hygiene-informatique_2017.pdf page 35",
-       "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 34",
-       "anssi_guide-hygiene-informatique_2017.pdf page 21"
+       "anssi_guide-interconnexion-internet_2020.pdf page 45"
       ]
      },
      {
@@ -6749,12 +6749,12 @@
    "strategie": "titres",
    "taille": 500,
    "chevauchement": 100,
-   "nb_passages": 3052,
-   "longueur_moyenne": 389,
-   "part_rfc": 0.535,
+   "nb_passages": 3005,
+   "longueur_moyenne": 395,
+   "part_rfc": 0.544,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 10.0,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -6830,7 +6830,7 @@
        "anssi_guide-interconnexion-internet_2020.pdf page 51",
        "anssi_guide-interconnexion-internet_2020.pdf page 50",
        "anssi_guide-interconnexion-internet_2020.pdf page 50",
-       "anssi_guide-hygiene-informatique_2017.pdf page 35"
+       "anssi_guide-interconnexion-internet_2020.pdf page 51"
       ]
      },
      {
@@ -7168,12 +7168,12 @@
    "strategie": "titres",
    "taille": 800,
    "chevauchement": 160,
-   "nb_passages": 2150,
-   "longueur_moyenne": 535,
-   "part_rfc": 0.526,
+   "nb_passages": 2103,
+   "longueur_moyenne": 548,
+   "part_rfc": 0.538,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 0.1,
+   "secondes_encodage": 9.8,
    "resultats": {
     "global": {
      "hit@1": 0.762,

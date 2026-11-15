@@ -69,16 +69,20 @@ embeddings:
 
 # --- Étape 4 : base vectorielle et API ---
 vectorstore:
-  backend: chroma           # comparé à FAISS et Qdrant ; données dans paths.chroma
+  backend: chroma           # comparé à FAISS et Qdrant (scripts/compare_vectorstores.py) ; données dans paths.chroma
   collection: phishrag      # le nom du modèle d'embedding est stocké dans les métadonnées de la collection
+  distance: cosine          # « hnsw:space » de Chroma : distance = 1 - similarité cosinus
+  batch_size: 1000          # passages ajoutés par appel (Chroma accepte au plus ~5 400 par appel)
 
 api:
   host: 127.0.0.1
   port: 8000
+  prechargement_modele: true  # charger le modèle d'embedding au démarrage (sinon 1re recherche ~10 s)
 
 # --- Étape 5 : recherche et génération ---
 retrieval:
-  top_k: 5
+  top_k: 5                  # K par défaut de POST /search (et du RAG à l'étape 5)
+  max_k: 20                 # K maximal accepté par l'API
 
 llm:
   # Serveur par défaut : Ollama (open source, proposé par les consignes officielles).

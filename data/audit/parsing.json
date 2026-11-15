@@ -16,6 +16,7 @@
     "sections_ignorees": [],
     "titres_detectes": 7,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 34
   },
@@ -36,6 +37,7 @@
     "sections_ignorees": [],
     "titres_detectes": 6,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 25
   },
@@ -54,6 +56,7 @@
     "sections_ignorees": [],
     "titres_detectes": 6,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 28
   },
@@ -64,16 +67,17 @@
     "nb_unites": 69,
     "type_unite": "page",
     "caracteres_bruts": 77177,
-    "caracteres_propres": 74668,
-    "lignes_entete_pied_supprimees": 111,
+    "caracteres_propres": 73801,
+    "lignes_entete_pied_supprimees": 109,
     "numeros_page_supprimes": 0,
     "pages_deux_colonnes": [],
     "paragraphes_doublons_supprimes": 0,
     "sections_ignorees": [],
-    "titres_detectes": 110,
+    "titres_detectes": 68,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 89,
     "mots_colles_propres": 0,
-    "paragraphes": 433
+    "paragraphes": 344
   },
   {
     "id": "pdf05",
@@ -82,9 +86,9 @@
     "nb_unites": 54,
     "type_unite": "page",
     "caracteres_bruts": 115560,
-    "caracteres_propres": 114470,
+    "caracteres_propres": 114480,
     "lignes_entete_pied_supprimees": 163,
-    "numeros_page_supprimes": 5,
+    "numeros_page_supprimes": 0,
     "pages_deux_colonnes": [],
     "paragraphes_doublons_supprimes": 0,
     "sections_ignorees": [
@@ -93,6 +97,7 @@
     ],
     "titres_detectes": 192,
     "mots_colles_bruts": 1172,
+    "decorations_retirees": 0,
     "mots_colles_propres": 1,
     "paragraphes": 617
   },
@@ -111,6 +116,7 @@
     "sections_ignorees": [],
     "titres_detectes": 5,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 39
   },
@@ -131,6 +137,7 @@
     ],
     "titres_detectes": 82,
     "mots_colles_bruts": 292,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 304
   },
@@ -151,6 +158,7 @@
     "sections_ignorees": [],
     "titres_detectes": 6,
     "mots_colles_bruts": 1,
+    "decorations_retirees": 0,
     "mots_colles_propres": 1,
     "paragraphes": 25
   },
@@ -169,6 +177,7 @@
     "sections_ignorees": [],
     "titres_detectes": 33,
     "mots_colles_bruts": 2,
+    "decorations_retirees": 0,
     "mots_colles_propres": 2,
     "paragraphes": 71
   },
@@ -189,6 +198,7 @@
     ],
     "titres_detectes": 94,
     "mots_colles_bruts": 1060,
+    "decorations_retirees": 0,
     "mots_colles_propres": 3,
     "paragraphes": 549
   },
@@ -210,6 +220,7 @@
     ],
     "titres_detectes": 15,
     "mots_colles_bruts": 1,
+    "decorations_retirees": 0,
     "mots_colles_propres": 1,
     "paragraphes": 56
   },
@@ -231,6 +242,7 @@
     ],
     "titres_detectes": 4,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 29
   },
@@ -253,6 +265,7 @@
     ],
     "titres_detectes": 4,
     "mots_colles_bruts": 1,
+    "decorations_retirees": 0,
     "mots_colles_propres": 1,
     "paragraphes": 52
   },
@@ -274,6 +287,7 @@
     ],
     "titres_detectes": 10,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 47
   },
@@ -295,6 +309,7 @@
     ],
     "titres_detectes": 9,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 35
   },
@@ -315,6 +330,7 @@
     ],
     "titres_detectes": 3,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 53
   },
@@ -337,6 +353,7 @@
     ],
     "titres_detectes": 16,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 46
   },
@@ -355,6 +372,7 @@
     "sections_ignorees": [],
     "titres_detectes": 5,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 45
   },
@@ -376,6 +394,7 @@
     ],
     "titres_detectes": 3,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 28
   },
@@ -400,6 +419,7 @@
     ],
     "titres_detectes": 112,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 629
   },
@@ -424,6 +444,7 @@
     ],
     "titres_detectes": 113,
     "mots_colles_bruts": 4,
+    "decorations_retirees": 0,
     "mots_colles_propres": 4,
     "paragraphes": 739
   },
@@ -448,6 +469,7 @@
     ],
     "titres_detectes": 88,
     "mots_colles_bruts": 4,
+    "decorations_retirees": 0,
     "mots_colles_propres": 4,
     "paragraphes": 715
   },
@@ -472,6 +494,7 @@
     ],
     "titres_detectes": 150,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 754
   },
@@ -496,6 +519,7 @@
     ],
     "titres_detectes": 73,
     "mots_colles_bruts": 1,
+    "decorations_retirees": 0,
     "mots_colles_propres": 1,
     "paragraphes": 326
   },
@@ -514,6 +538,7 @@
     "sections_ignorees": [],
     "titres_detectes": 0,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 16
   },
@@ -532,6 +557,7 @@
     "sections_ignorees": [],
     "titres_detectes": 41,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 168
   },
@@ -550,6 +576,7 @@
     "sections_ignorees": [],
     "titres_detectes": 0,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 20
   },
@@ -568,6 +595,7 @@
     "sections_ignorees": [],
     "titres_detectes": 8,
     "mots_colles_bruts": 0,
+    "decorations_retirees": 0,
     "mots_colles_propres": 0,
     "paragraphes": 19
   }

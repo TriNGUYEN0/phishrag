@@ -16,6 +16,7 @@ Where the content is written:
     this file            shared PDF tools (table, to_pdf, check_pdf) + Étape 1 report content
     report_etape2.py     Étape 2 report, Vietnamese version, aide-mémoire
     report_etape3.py     Étape 3 report, Vietnamese version, aide-mémoire, hit@K chart
+    report_etape4.py     Étape 4 report, Vietnamese version, aide-mémoire, architecture diagram
     report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
@@ -665,6 +666,8 @@ ETAPE_VI = {
     2: "Bước 2 — Parsing và làm sạch: mỗi tài liệu thành một file JSON sạch, giữ số trang / mục để trích dẫn.",
     3: "Bước 3 — Cắt đoạn (chunking) và vector hóa: so sánh 3 cách cắt × 3 kích thước × 2 model bằng hit@K "
        "trên 21 câu hỏi (lần 1: 3 model, 10 câu hỏi).",
+    4: "Bước 4 — Cơ sở dữ liệu vector (Chroma, so sánh với numpy / FAISS) và API REST (FastAPI: POST /index, "
+       "GET /stats, POST /search); sửa lỗi parsing của guide d'hygiène ANSSI.",
 }
 FILE_VI = {
     "1_": "báo cáo cho giảng viên (tiếng Pháp B1)",
@@ -678,6 +681,8 @@ FIGURE_VI = {
     "code_etape2_flux.png": "sơ đồ luồng dữ liệu của code bước 2",
     "code_etape3_flux.png": "sơ đồ luồng dữ liệu của code bước 3",
     "hit_k_configurations.png": "biểu đồ: hit@1 / hit@3 / hit@5 của 18 cấu hình, lần so sánh 2 (cách cắt × kích thước × model)",
+    "code_etape4_flux.png": "sơ đồ luồng dữ liệu của code bước 4",
+    "architecture_etape4.png": "sơ đồ kiến trúc bước 4: đường index và đường tìm kiếm",
 }
 
 
@@ -718,7 +723,7 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3], help="étapes (défaut : toutes)")
+    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4], help="étapes (défaut : toutes)")
     parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
     args = parser.parse_args()
     kinds = set(args.doc)
@@ -734,6 +739,9 @@ def main() -> int:
         elif etape == 3:
             from report_etape3 import etape3_docs
             docs += etape3_docs(kinds)
+        elif etape == 4:
+            from report_etape4 import etape4_docs
+            docs += etape4_docs(kinds)
         else:
             print(f"Étape {etape} : pas encore de documents")
     for name, md_text, footer, chars, max_pages in docs:

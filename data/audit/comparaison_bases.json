@@ -1,0 +1,58 @@
+{
+ "date": "2026-11-15",
+ "modele": "intfloat/multilingual-e5-base",
+ "nb_passages": 4613,
+ "dimension": 768,
+ "k": 5,
+ "nb_questions": 21,
+ "requetes_pour_accord": "21 questions + 200 passages tirés au hasard (graine 42)",
+ "mesure_temps": "médiane de 5 répétitions par requête, sans le temps de vectorisation de la question",
+ "non_mesurees": {
+  "Qdrant": "serveur dédié (Docker) ; filtrage riche sur les métadonnées ; non mesuré ici",
+  "pgvector": "extension de PostgreSQL ; demande une base PostgreSQL ; non mesuré ici"
+ },
+ "bases": [
+  {
+   "base": "numpy (étape 3)",
+   "recherche": "exacte",
+   "indexation_s": 0.01,
+   "taille_disque_mo": 16.8,
+   "recherche_ms_mediane": 0.253,
+   "accord_top5_avec_exacte": 1.0,
+   "hit@1": 0.81,
+   "hit@3": 0.952,
+   "hit@5": 1.0,
+   "mrr": 0.883,
+   "stocke_textes_et_metadonnees": "non : textes et métadonnées dans chunks.jsonl, à relire soi-même",
+   "serveur_a_lancer": "non (bibliothèque)"
+  },
+  {
+   "base": "FAISS 1.16.0 (IndexFlatIP)",
+   "recherche": "exacte",
+   "indexation_s": 0.01,
+   "taille_disque_mo": 16.8,
+   "recherche_ms_mediane": 0.483,
+   "accord_top5_avec_exacte": 1.0,
+   "hit@1": 0.81,
+   "hit@3": 0.952,
+   "hit@5": 1.0,
+   "mrr": 0.883,
+   "stocke_textes_et_metadonnees": "non : seulement les vecteurs ; textes et métadonnées à gérer à côté",
+   "serveur_a_lancer": "non (bibliothèque)"
+  },
+  {
+   "base": "Chroma 1.5.9 (HNSW)",
+   "recherche": "approchée",
+   "indexation_s": 3.24,
+   "taille_disque_mo": 29.0,
+   "recherche_ms_mediane": 2.291,
+   "accord_top5_avec_exacte": 0.9991,
+   "hit@1": 0.81,
+   "hit@3": 0.952,
+   "hit@5": 1.0,
+   "mrr": 0.885,
+   "stocke_textes_et_metadonnees": "oui : vecteurs + textes + métadonnées dans la même base",
+   "serveur_a_lancer": "non (embarquée)"
+  }
+ ]
+}

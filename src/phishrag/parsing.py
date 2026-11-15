@@ -91,6 +91,7 @@ class ParseStats:
     sections_ignorees: list[str] = field(default_factory=list)
     titres_detectes: int = 0
     mots_colles_bruts: int = 0
+    decorations_retirees: int = 0  # Étape 4 fix: level badges and chapter numerals (ANSSI hygiene guide)
 
     def set_raw(self, units: list) -> None:
         """Remember the size of the raw text (Étape 1 reader) and its glued words.
@@ -286,6 +287,15 @@ class PdfParser:
     X_TOLERANCE_RATIO = 0.15  # measured: 2 524 glued words -> 1 (see docs/CHOIX.md)
     EDGE = 0.12
     BULLETS = tuple("•●▪■□◦‣–—-✓➢⟶→")
+    # Layout decorations of the ANSSI hygiene guide (fix made at the start of Étape 4):
+    #   - level badges "/ STANDARD", "/RENFORCÉ" (small font, read as sub-titles);
+    #   - chapter numerals "III", "VII" repeated at the top of each page.
+    # They carry no content for a search, and as titles they were given to every passage below them.
+    DECORATION = re.compile(r"/?\s*(?:standard|renforc[ée])|[IVX]{1,4}", re.I)
+    # Annex tables repeat the two column names after each chapter title:
+    # "I - Sensibiliser et former STANDARD RENFORCÉ" -> "I - Sensibiliser et former".
+    BADGE_COLUMNS = re.compile(r"\s+standard\s+renforc[ée]$", re.I)
+    BIG_NUMBER_RATIO = 2.0  # a digit at least twice the size of its line = a measure number
 
     def __init__(self, stats: ParseStats):
         self.stats = stats
@@ -308,8 +318,33 @@ class PdfParser:
             bold = sum("bold" in c["fontname"].lower() or "black" in c["fontname"].lower()
                        for c in chars) >= 0.8 * len(chars)
             edge = ln["top"] < self.EDGE * page_height or ln["bottom"] > (1 - self.EDGE) * page_height
+            number, rest = self._split_big_number(chars)
+            if number and rest:
+                # pdfplumber put the big measure number ("1", font size 50) on the same line as the
+                # 2nd line of its title: "Former les équipes / 1 opérationnelles…". Give the number
+                # its own line; parse() then puts it in front of the title ("1 Former les équipes…").
+                rest_size = statistics.median(c["size"] for c in rest)
+                number_size = min(c["size"] for c in chars[:len(number)])
+                lines.append(PdfLine(number, ln["top"], ln["bottom"], number_size, False, edge))
+                text = re.sub(rf"^\s*{number}\s*", "", ln["text"])
+                lines.append(PdfLine(text, ln["top"], ln["bottom"], rest_size, bold, edge))
+                continue
             lines.append(PdfLine(ln["text"], ln["top"], ln["bottom"], size, bold, edge))
         return lines
+
+    @classmethod
+    def _split_big_number(cls, chars: list[dict]) -> tuple[str, list[dict]]:
+        """Leading digits much bigger than the rest of the line -> (number, other chars); else ("", chars)."""
+        i = 0
+        while i < len(chars) and chars[i]["text"].isdigit():
+            i += 1
+        if i == 0 or i == len(chars):
+            return "", chars
+        rest = chars[i:]
+        rest_size = statistics.median(c["size"] for c in rest)
+        if min(c["size"] for c in chars[:i]) < cls.BIG_NUMBER_RATIO * rest_size:
+            return "", chars
+        return "".join(c["text"] for c in chars[:i]), rest
 
     def _words_to_lines(self, words: list[dict], page_height: float) -> list[PdfLine]:
         """Group the words of one column into lines (same vertical position), left to right."""
@@ -419,6 +454,18 @@ class PdfParser:
             return Block(text, heading=3)       # short bold paragraph = sub-title
         return Block(text)
 
+    def _drop_decorations(self, blocks: list[Block]) -> list[Block]:
+        """Remove level badges and chapter numerals; clean the badge columns of the annex titles."""
+        kept = []
+        for b in blocks:
+            if self.DECORATION.fullmatch(b.text.strip()):
+                self.stats.decorations_retirees += 1
+                continue
+            if b.heading:
+                b.text = self.BADGE_COLUMNS.sub("", b.text)
+            kept.append(b)
+        return kept
+
     def parse(self, file: Path) -> list[CleanUnit]:
         import pdfplumber
 
@@ -445,7 +492,12 @@ class PdfParser:
             for region in regions:
                 kept = []
                 for ln in region:
-                    if HeaderFooterFilter.is_repeated(ln.text, ln.edge, keys):
+                    # A page number has the size of the text. A huge number near the top of the
+                    # page is a measure number (ANSSI hygiene guide, "2" in font size 50): its
+                    # key "#" looks like a page number, but it must be kept.
+                    if ln.text.strip().isdigit() and ln.size >= self.BIG_NUMBER_RATIO * body:
+                        kept.append(ln)
+                    elif HeaderFooterFilter.is_repeated(ln.text, ln.edge, keys):
                         self.stats.lignes_entete_pied += 1
                     elif ln.edge and TextCleaner.is_page_number(ln.text):
                         self.stats.numeros_page += 1
@@ -454,14 +506,14 @@ class PdfParser:
                 # A very big number alone (ANSSI recommendation "4", font size 50) sits
                 # between the two lines of its title and would cut it: take it out,
                 # then glue it in front of the nearest paragraph (its title).
-                big = [ln for ln in kept if ln.text.strip().isdigit() and ln.size >= 2 * body]
+                big = [ln for ln in kept if ln.text.strip().isdigit() and ln.size >= self.BIG_NUMBER_RATIO * body]
                 paras = self._paragraphs([ln for ln in kept if ln not in big], body, pitch)
                 for num in big:
                     if paras:
                         target = min(paras, key=lambda p: abs(p[0].top - num.top))
                         target[0].text = f"{num.text.strip()} {target[0].text}"
                 blocks += [self._to_block(p, body) for p in paras]
-            blocks = [b for b in blocks if b.text]
+            blocks = self._drop_decorations([b for b in blocks if b.text])
             # Table of contents: a page titled "Sommaire" / "Table des matières", and the
             # following pages while most of their lines end with a page number. These
             # lines only repeat the titles: they would come up in every search.
@@ -759,6 +811,7 @@ def parse_corpus(only: list[str] | None = None, today: str | None = None) -> lis
             "sections_ignorees": stats.sections_ignorees,
             "titres_detectes": stats.titres_detectes,
             "mots_colles_bruts": stats.mots_colles_bruts,
+            "decorations_retirees": stats.decorations_retirees,
             "mots_colles_propres": len(GLUED.findall(doc["texte"])),
             "paragraphes": sum(len(re.split(r"\n\s*\n", u["texte"])) for u in locations(doc)),
         })

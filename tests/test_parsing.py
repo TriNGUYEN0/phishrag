@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from phishrag.corpus import normalize_for_match, read_units  # noqa: E402
-from phishrag.parsing import (REQUIRED_FIELDS, HeaderFooterFilter, TextCleaner, TxtParser,  # noqa: E402
-                              ParseStats, clean_path, find_column_split, locations)
+from phishrag.parsing import (REQUIRED_FIELDS, Block, HeaderFooterFilter, PdfParser, TextCleaner,  # noqa: E402
+                              TxtParser, ParseStats, clean_path, find_column_split, locations)
 
 SOURCES = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
 VALID = [e for e in SOURCES if e["statut"] == "valide"]
@@ -243,3 +243,43 @@ def test_spaced_dot_leaders():
 ])
 def test_rfc_sections_without_content_are_skipped(title, skipped):
     assert bool(TxtParser.SKIP.match(title)) == skipped
+
+
+# --------------------------------------------------------------------------- #
+# Fix made at the start of Étape 4 (ANSSI hygiene guide, pdf04)
+# --------------------------------------------------------------------------- #
+def _chars(text: str, sizes: list[float]) -> list[dict]:
+    return [{"text": t, "size": s} for t, s in zip(text, sizes)]
+
+
+def test_big_measure_number_is_split_from_its_title_line():
+    # "1 opérationnelles": the "1" is in font size 50, the title in size 15
+    number, rest = PdfParser._split_big_number(_chars("1opé", [50, 15, 15, 15]))
+    assert number == "1" and "".join(c["text"] for c in rest) == "opé"
+    number, rest = PdfParser._split_big_number(_chars("27dep", [50, 50, 15, 15, 15]))
+    assert number == "27"
+
+
+@pytest.mark.parametrize("text, sizes", [("12 mai", [10] * 6), ("2024", [15] * 4), ("3x", [16, 10])])
+def test_normal_numbers_are_not_split(text, sizes):
+    assert PdfParser._split_big_number(_chars(text, sizes))[0] == ""
+
+
+def test_badges_and_chapter_numerals_are_dropped():
+    parser = PdfParser(ParseStats())
+    blocks = [Block("/ sTANDARD", 3), Block("/RENFORcé", 3), Block("III", 3), Block("VII", 2), Block("I"),
+              Block("I - Sensibiliser et former sTANDARD RENFORcé", 2), Block("Recommandation renforcée", 3),
+              Block("Le niveau standard suffit.")]
+    kept = parser._drop_decorations(blocks)
+    assert [b.text for b in kept] == ["I - Sensibiliser et former", "Recommandation renforcée",
+                                      "Le niveau standard suffit."]
+    assert parser.stats.decorations_retirees == 5
+
+
+@needs_clean
+def test_hygiene_guide_titles_are_clean():
+    titles = [m.group(1) for p in clean_doc("pdf04")["pages"]
+              for m in re.finditer(r"(?m)^#{2,3} (.+)$", p["texte"])]
+    assert not [t for t in titles if re.fullmatch(r"/?\s*(standard|renforc[ée])|[IVX]{1,4}", t, re.I)]
+    numbered = {int(m.group(1)) for t in titles if (m := re.match(r"(\d{1,2}) [A-ZÀ-Ý]", t))}
+    assert numbered == set(range(1, 43))  # the 42 measures, each number in front of its title

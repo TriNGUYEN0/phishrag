@@ -19,10 +19,14 @@ trafilatura>=2.0      # seulement pour comparer avec notre lecteur HTML (scripts
 sentence-transformers>=3.0  # embeddings locaux (installe torch ; version CPU suffisante)
 numpy>=1.26           # vecteurs, similarité cosinus
 
+# --- Étape 4 : base vectorielle et API REST ---
+chromadb>=1.0         # base vectorielle embarquée et persistante (data/chroma/)
+fastapi>=0.110        # API REST ; modèles pydantic, page /docs
+uvicorn[standard]>=0.29  # serveur qui lance l'API (scripts/serve.py)
+httpx>=0.27           # utilisé par TestClient de FastAPI dans les tests
+faiss-cpu>=1.8        # seulement pour comparer avec Chroma (scripts/compare_vectorstores.py)
+
 # --- Étapes suivantes (décommenter au fur et à mesure) ---
-# chromadb               # Étape 4 : base vectorielle
-# fastapi                # Étape 4 : API REST
-# uvicorn                # Étape 4 : serveur ASGI
 # openai                 # Étape 5 : client compatible LM Studio / Ollama
 # streamlit              # Étape 6-7 : front-end
 # ragas                  # Étape 8 (optionnel) : évaluation
