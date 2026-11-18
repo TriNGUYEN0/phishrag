@@ -86,7 +86,7 @@
     "nb_unites": 54,
     "type_unite": "page",
     "caracteres_bruts": 115560,
-    "caracteres_propres": 114480,
+    "caracteres_propres": 114474,
     "lignes_entete_pied_supprimees": 163,
     "numeros_page_supprimes": 0,
     "pages_deux_colonnes": [],
@@ -148,7 +148,7 @@
     "nb_unites": 1,
     "type_unite": "page",
     "caracteres_bruts": 5218,
-    "caracteres_propres": 5252,
+    "caracteres_propres": 5251,
     "lignes_entete_pied_supprimees": 0,
     "numeros_page_supprimes": 0,
     "pages_deux_colonnes": [
@@ -160,7 +160,7 @@
     "mots_colles_bruts": 1,
     "decorations_retirees": 0,
     "mots_colles_propres": 1,
-    "paragraphes": 25
+    "paragraphes": 24
   },
   {
     "id": "pdf09",
@@ -188,7 +188,7 @@
     "nb_unites": 45,
     "type_unite": "page",
     "caracteres_bruts": 108666,
-    "caracteres_propres": 113808,
+    "caracteres_propres": 113788,
     "lignes_entete_pied_supprimees": 133,
     "numeros_page_supprimes": 2,
     "pages_deux_colonnes": [],

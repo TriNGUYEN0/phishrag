@@ -62,6 +62,7 @@ class Hit:
     titre: str
     document: str
     langue: str
+    contexte: str = ""      # text given to the LLM when the context is widened (rag.expand_context)
 
     @property
     def localisation(self) -> str:
@@ -215,6 +216,39 @@ class VectorStore:
                             section=meta.get("section"), titre=meta.get("titre", ""),
                             document=meta.get("document", ""), langue=meta.get("langue", "")))
         return hits
+
+    def neighbours(self, hits: list[Hit], window: int = 1) -> dict[str, tuple[list[str], list[str]]]:
+        """For each hit: (texts before, texts after), in reading order = its `window` neighbours
+        on each side, on the SAME page / section.
+
+        Passage ids are "<document>-<number>" with numbers that follow the reading order of the
+        document (chunking.chunk_document), so the neighbours of "doc-12" are "doc-11" and "doc-13".
+        A neighbour on another page or section is not used: the citation [n] would become wrong.
+        """
+        wanted: dict[str, list[tuple[str, int]]] = {}
+        for h in hits:
+            stem, _, num = h.id.rpartition("-")
+            if not num.isdigit():
+                continue
+            wanted[h.id] = [(f"{stem}-{int(num) + d}", d) for d in range(-window, window + 1)
+                            if d != 0 and int(num) + d >= 0]
+        ids = sorted({i for pairs in wanted.values() for i, _ in pairs})
+        if not ids:
+            return {}
+        got = self._collection().get(ids=ids, include=["documents", "metadatas"])
+        found = {pid: (text, meta) for pid, text, meta in zip(got["ids"], got["documents"], got["metadatas"])}
+        out = {}
+        for h in hits:
+            before, after = [], []
+            for pid, d in wanted.get(h.id, []):
+                if pid not in found:
+                    continue
+                text, meta = found[pid]
+                if (meta["source"], meta.get("page"), meta.get("section")) != (h.source, h.page, h.section):
+                    continue
+                (before if d < 0 else after).append((d, text))
+            out[h.id] = ([t for _, t in sorted(before)], [t for _, t in sorted(after)])  # reading order
+        return out
 
 
 def index_from_chunks(store: VectorStore | None = None, chunks_dir: Path | None = None,

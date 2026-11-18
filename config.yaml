@@ -83,18 +83,31 @@ api:
 retrieval:
   top_k: 5                  # K par défaut de POST /search (et du RAG à l'étape 5)
   max_k: 20                 # K maximal accepté par l'API
+  # Contexte élargi (tour d'amélioration, 18/11) : la recherche reste sur les passages de 300 car.,
+  # mais le LLM lit chaque passage avec son voisin d'avant et d'après (même page / section).
+  contexte_elargi: true     # retenu au tour 2 (scripts/compare_rag.py --tour 2) avec gemma4:e4b
+  voisins: 1                # nombre de passages voisins de chaque côté
+  contexte_max_caracteres: 900   # longueur maximale d'un passage élargi (300 + 2 voisins - chevauchements ≈ 780)
 
 llm:
   # Serveur par défaut : Ollama (open source, proposé par les consignes officielles).
   # LM Studio reste possible : changer cette seule ligne (ollama | lmstudio),
   # ou définir la variable d'environnement PHISHRAG_LLM=lmstudio.
   active: ollama
-  temperature: 0.1
-  max_tokens: 800
+  temperature: 0.1          # basse : réponses stables, collées au contexte
+  seed: 42                  # graine fixe : la même question donne la même réponse (comparaison reproductible)
+  max_tokens: 400           # longueur maximale de la réponse, en tokens (consigne du prompt : 2 à 5 phrases)
+  num_ctx: 4096             # fenêtre de contexte d'Ollama ; un prompt plus long serait coupé SANS avertissement
+                            # (5 passages élargis + consignes v2 : 1 720 tokens au plus, mesuré)
+  timeout_s: 900            # sur CPU, une réponse de mistral peut prendre 2 minutes
+  think: false              # qwen3.5 / gemma4 : pas de « réflexion » cachée avant la réponse (trop lent sur CPU)
+  candidates: [mistral, "llama3.2:3b"]   # 1er tour de l'étape 5 (scripts/compare_rag.py)
+                            # 2e tour (18/11) : llama3.2:3b, qwen3.5:4b, gemma4:e4b (compare_rag.py --tour 2)
   providers:
     ollama:                 # open source (licence MIT) ; API compatible OpenAI
       base_url: http://localhost:11434/v1
-      model: mistral        # à installer avec : ollama pull mistral
+      model: "gemma4:e4b"   # retenu au 2e tour de l'étape 5 (16/21 justes et sourcées, 18,7 s/question) ;
+                            # ollama pull gemma4:e4b (6,6 Go) ; comparé à llama3.2:3b, qwen3.5:4b, mistral
       api_key: ollama       # ignorée par le serveur local, exigée par le client OpenAI
     lmstudio:               # alternative : locale et gratuite, mais NON open source
       base_url: http://localhost:1234/v1

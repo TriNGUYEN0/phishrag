@@ -20,7 +20,7 @@ Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes répartie
 | 2 | Parsing et prétraitement | S2 | ✅ terminée — un JSON propre par document (`data/clean/`), 2 colonnes, en-têtes |
 | 3 | Chunking et vectorisation | S2 | ✅ terminée — 18 configurations comparées (hit@K, 21 questions), passages + vecteurs dans `data/chunks/` |
 | 4 | Base vectorielle + API REST (FastAPI) | S3 | ✅ terminée — Chroma (comparée à numpy et FAISS), routes `POST /index`, `GET /stats`, `POST /search` |
-| 5 | Moteur de recherche et RAG | S3 | ⏳ à faire (`rag.py`) |
+| 5 | Moteur de recherche et RAG | S3 | ✅ terminée — `POST /ask` (Ollama, gemma4:e4b), 2 tours de comparaison de LLM sur 22 questions, test final |
 | 6 | Front-end (chat + sources) | S4 | ⏳ à faire (`app/streamlit_app.py`) |
 | 7 | Dataviz et analyse exploratoire | S4 | ⏳ à faire |
 | 8 | Finalisation, tests, évaluation, démo | S5 | ⏳ à faire |
@@ -105,6 +105,37 @@ python scripts/check_api.py                     # envoie les 21 questions à l'A
 python scripts/compare_vectorstores.py          # compare numpy, FAISS et Chroma
 ```
 
+## Recherche et réponse par un LLM local (Étape 5)
+
+Pour une question, l'API cherche les 5 passages les plus proches (300 caractères), les numérote [1] à [5] et
+les donne à un LLM local (Ollama) avec cette consigne : « À partir uniquement du contexte fourni ci-dessous,
+réponds précisément à la question. Si la réponse n'y est pas, indique que tu ne sais pas. » Chaque passage est
+donné au LLM avec son voisin d'avant et d'après sur la même page (« contexte élargi », ~780 caractères). Le LLM
+cite un numéro après chaque phrase (un court exemple dans le prompt montre la forme) ; le programme affiche le
+fichier et la page de chaque passage (les sources ne sont jamais écrites par le LLM).
+
+Deux tours de comparaison sur les 22 questions de validation, avec les 4 critères du cours (taille, langue,
+vitesse, obéissance) et la même règle de choix :
+1. mistral 7B et llama3.2:3b × deux découpages ([`data/eval/reponses_rag.md`](data/eval/reponses_rag.md),
+   [`data/eval/resultats_rag.json`](data/eval/resultats_rag.json)) : llama3.2:3b gagne (10/21 réponses justes et
+   sourcées) ;
+2. nouveau prompt, contexte élargi, deux modèles récents qwen3.5:4b et gemma4:e4b
+   ([`data/eval/reponses_rag_tour2.md`](data/eval/reponses_rag_tour2.md),
+   [`data/eval/resultats_rag_tour2.json`](data/eval/resultats_rag_tour2.json)). Choix : **gemma4:e4b**
+   (16/21, ~19 s par réponse sur CPU, ~6,6 Go de mémoire) ; qwen3.5:4b (17/21, 28 s, ~3,5 Go) est à égalité selon
+   la règle mais plus lent.
+Un jeu de questions de test écrit par l'auteur n'a servi qu'une fois, après le choix
+([`data/eval/reponses_test_final_etape5.md`](data/eval/reponses_test_final_etape5.md)).
+
+```bash
+ollama pull gemma4:e4b                          # le LLM retenu (6,6 Go) ; llama3.2:3b, qwen3.5:4b, mistral pour comparer
+python scripts/serve.py                         # Ollama doit être lancé
+curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" \
+     -d '{"question": "Que faire après un hameçonnage ?"}'
+python scripts/compare_rag.py                   # 1er tour : 2 LLM x 2 découpages (~45 min sur CPU)
+python scripts/compare_rag.py --tour 2          # 2e tour : prompt v2, contexte élargi, qwen3.5 / gemma4 (~35 min)
+```
+
 ## Installation
 
 Prérequis : Python 3.11 ou plus récent, git. Testé sous Windows 11.
@@ -144,11 +175,13 @@ signale par un avertissement, sans échec. Les pages Wikipédia sont figées sur
 
 ## Configuration du LLM local
 
-Par défaut, le projet utilise **Ollama** avec le modèle **Mistral**. Ollama est open source et il est proposé
-par les consignes du cours. Installation : <https://ollama.com>, puis :
+Par défaut, le projet utilise **Ollama** avec le modèle **gemma4:e4b** (choisi à l'étape 5, comparé à llama3.2:3b,
+qwen3.5:4b et Mistral 7B).
+Ollama est open source et il est proposé par les consignes du cours. Installation : <https://ollama.com>
+(sous Windows : `winget install Ollama.Ollama`), puis :
 
 ```bash
-ollama pull mistral      # télécharge le modèle (une seule fois)
+ollama pull gemma4:e4b   # télécharge le modèle (une seule fois, 6,6 Go) ; llama3.2:3b (2,0 Go) si la RAM manque
 ollama serve             # démarre le serveur local sur http://localhost:11434
 ```
 
@@ -186,3 +219,7 @@ La justification des choix techniques sera ajoutée à ce README à l'étape 8.
 Le code est un travail universitaire. Les documents du corpus restent sous la licence de leur éditeur
 (Licence Ouverte Etalab, CC BY-SA, CC BY-ND, CC BY-NC-SA, licence MITRE, IETF Trust…), indiquée pour
 chacun dans `sources.json` ; un document est marqué « à vérifier » (modèle de charte du GHR).
+
+Les modèles utilisés ont leur propre licence : multilingual-e5-base (MIT), Mistral 7B (Apache 2.0),
+Llama 3.2 3B (« Llama 3.2 Community License » : poids ouverts, mais pas une licence open source au sens de
+l'OSI), Ollama (MIT).

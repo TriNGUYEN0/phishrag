@@ -6,7 +6,7 @@
 
 **Source :** `wikipedia_ingenierie-sociale_2026.html` — section sur la gestion de la culture de la sécurité de l'information
 
-> *(Extrait exact non disponible dans ce tour sans le fichier brut — à copier-coller depuis la section correspondante du document.)*
+> (Extrait exact non disponible dans ce tour sans le fichier brut — à copier-coller depuis la section correspondante du document.)
 
 ---
 
@@ -18,7 +18,7 @@
 
 **Source :** `mitre_attack-t1566-phishing_2026.html` — sections Sub-techniques & Mitigations (M1054)
 
-> *(Extrait exact non disponible dans ce tour sans le fichier brut — à copier-coller depuis la section correspondante du document.)*
+> (Extrait exact non disponible dans ce tour sans le fichier brut — à copier-coller depuis la section correspondante du document.)
 
 ---
 
@@ -30,7 +30,7 @@
 
 **Source :** `wikipedia_hameconnage_2026.html` — sections sur la terminologie (Journal officiel) et les techniques (in-session phishing)
 
-> *(Extrait exact non disponible dans ce tour sans le fichier brut — à copier-coller depuis la section correspondante du document.)*
+> (Extrait exact non disponible dans ce tour sans le fichier brut — à copier-coller depuis la section correspondante du document.)
 
 ### Q4 — factuelle, moyenne
 

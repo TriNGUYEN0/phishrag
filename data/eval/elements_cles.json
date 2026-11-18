@@ -1,0 +1,26 @@
+{
+ "description": "Grille de notation des réponses du RAG (étape 5). Pour chaque question : les éléments clés de reponse_attendue (data/eval/questions.json). Un élément est une liste de variantes (expressions régulières) ; il est trouvé si UNE variante est dans la réponse. Le texte est comparé après normalisation (minuscules, sans accents, guillemets unifiés, « 300 000 » -> « 300000 », « 9 h 30 » -> « 9h30 »). Réponse « juste » = tous les éléments trouvés ; « partielle » = au moins un. Grille écrite le 15/11 AVANT de lire la première réponse d'un LLM. Q11 n'a pas d'élément : la bonne réponse est le refus « Je ne sais pas ».",
+ "questions": {
+  "Q01": [["menace (n|numero) ?°? ?1", "premiere menace", "premier rang", "1re menace", "principale menace", "menace la plus", "numero un"], ["70%", "70 pour ?cent"]],
+  "Q02": [["cinq ans", "5 ans"], ["300000"]],
+  "Q03": [["none"], ["statisti", "rapport", "analys", "observ", "surveill"]],
+  "Q04": [["\\b10\\b", "\\bdix\\b"], ["permerror"]],
+  "Q05": [["'t'", "\\bt=", "balise t\\b", "testing"]],
+  "Q06": [["qr"], ["apparei"], ["associ", "\\blie", "relie", "rattach", "connect", "jumel"]],
+  "Q07": [["90 jours"], ["jeton", "token", "session"], ["regle", "transfert", "delegation"]],
+  "Q08": [["\\bip\\b", "adresse", "serveur"], ["correspond", "align", "affich", "\\bfrom\\b", "identique", "meme domaine"]],
+  "Q09": [["manipul"], ["psycholog", "humain", "faiblesse"]],
+  "Q10": [["0805805817"], ["9h"], ["18h30"]],
+  "Q12": [["banque", "bancaire"], ["fonds", "retour", "recuper", "rappel", "bloqu", "annul"]],
+  "Q13": [["fuite"]],
+  "Q14": [["domaine"], ["servicenow", "saas", "paas", "fournisseur"], ["identifiant"]],
+  "Q15": [["france victimes"], ["116006"]],
+  "Q16": [["piece", "repond", "ouvr", "cliqu"], ["rssi", "service informatique", "responsable de la securite", "securite des systemes"]],
+  "Q17": [["office quebecois", "quebec"], ["2004"]],
+  "Q18": [["pourcent", "proportion", "%"], ["\\b100\\b"]],
+  "Q19": [["personnel"], ["mention"], ["professionnel"]],
+  "Q20": [["cibl"], ["personne", "entreprise", "organisation", "secteur", "individu", "specifique", "precis", "particulier"]],
+  "Q21": [["dns"], ["_domainkey"], ["selecteur", "\\bs="]],
+  "Q22": [["annotation", "modifi", "ajout", "alter", "change"], ["\\barc\\b", "authenticated received chain"]]
+ }
+}

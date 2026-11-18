@@ -17,6 +17,7 @@ Where the content is written:
     report_etape2.py     Étape 2 report, Vietnamese version, aide-mémoire
     report_etape3.py     Étape 3 report, Vietnamese version, aide-mémoire, hit@K chart
     report_etape4.py     Étape 4 report, Vietnamese version, aide-mémoire, architecture diagram
+    report_etape5.py     Étape 5 report, Vietnamese version, aide-mémoire, LLM comparison chart
     report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
@@ -668,6 +669,9 @@ ETAPE_VI = {
        "trên 21 câu hỏi (lần 1: 3 model, 10 câu hỏi).",
     4: "Bước 4 — Cơ sở dữ liệu vector (Chroma, so sánh với numpy / FAISS) và API REST (FastAPI: POST /index, "
        "GET /stats, POST /search); sửa lỗi parsing của guide d'hygiène ANSSI.",
+    5: "Bước 5 — RAG: câu hỏi → 5 đoạn → prompt → LLM cục bộ (Ollama) → câu trả lời có nguồn; route POST /ask; "
+       "vòng 1: mistral / llama3.2:3b × 2 cách cắt theo 4 tiêu chí; kiểm tra cuối bằng questions_test.md; "
+       "vòng 2: ngữ cảnh mở rộng, prompt v2, qwen3.5:4b / gemma4:e4b → chọn gemma4:e4b.",
 }
 FILE_VI = {
     "1_": "báo cáo cho giảng viên (tiếng Pháp B1)",
@@ -683,6 +687,9 @@ FIGURE_VI = {
     "hit_k_configurations.png": "biểu đồ: hit@1 / hit@3 / hit@5 của 18 cấu hình, lần so sánh 2 (cách cắt × kích thước × model)",
     "code_etape4_flux.png": "sơ đồ luồng dữ liệu của code bước 4",
     "architecture_etape4.png": "sơ đồ kiến trúc bước 4: đường index và đường tìm kiếm",
+    "code_etape5_flux.png": "sơ đồ luồng dữ liệu của code bước 5",
+    "comparaison_llm.png": "biểu đồ: câu trả lời đúng + có nguồn, và thời gian mỗi câu, của 4 tổ hợp LLM × cách cắt",
+    "comparaison_tour2.png": "biểu đồ vòng 2: câu đúng + có nguồn của 5 tổ hợp (prompt v2, ngữ cảnh mở rộng, model mới)",
 }
 
 
@@ -723,7 +730,7 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4], help="étapes (défaut : toutes)")
+    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4, 5], help="étapes (défaut : toutes)")
     parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
     args = parser.parse_args()
     kinds = set(args.doc)
@@ -742,6 +749,9 @@ def main() -> int:
         elif etape == 4:
             from report_etape4 import etape4_docs
             docs += etape4_docs(kinds)
+        elif etape == 5:
+            from report_etape5 import etape5_docs
+            docs += etape5_docs(kinds)
         else:
             print(f"Étape {etape} : pas encore de documents")
     for name, md_text, footer, chars, max_pages in docs:

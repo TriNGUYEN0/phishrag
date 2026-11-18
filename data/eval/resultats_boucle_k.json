@@ -23,8 +23,8 @@
    "passages_par_s": 54.4,
    "date": "2026-11-12",
    "depuis_cache": true,
-   "passages_nouveaux_cette_fois": 1136,
-   "encodage_cette_fois_s": 25.6
+   "passages_nouveaux_cette_fois": 673,
+   "encodage_cette_fois_s": 32.2
   },
   "e5-base": {
    "chargement_s": 23.3,
@@ -33,8 +33,8 @@
    "passages_par_s": 10.4,
    "date": "2026-11-12",
    "depuis_cache": true,
-   "passages_nouveaux_cette_fois": 1136,
-   "encodage_cette_fois_s": 108.1
+   "passages_nouveaux_cette_fois": 673,
+   "encodage_cette_fois_s": 114.7
   }
  },
  "configurations": [
@@ -50,7 +50,7 @@
    "part_rfc": 0.539,
    "part_tronques": 0.061,
    "limite_jetons": 128,
-   "secondes_encodage": 4.7,
+   "secondes_encodage": 6.4,
    "resultats": {
     "global": {
      "hit@1": 0.429,
@@ -467,22 +467,22 @@
    "nb_passages": 2818,
    "longueur_moyenne": 456,
    "part_rfc": 0.539,
-   "part_tronques": 0.813,
+   "part_tronques": 0.812,
    "limite_jetons": 128,
-   "secondes_encodage": 3.4,
+   "secondes_encodage": 4.5,
    "resultats": {
     "global": {
      "hit@1": 0.381,
-     "hit@3": 0.714,
-     "hit@5": 0.81,
-     "mrr": 0.543,
+     "hit@3": 0.762,
+     "hit@5": 0.857,
+     "mrr": 0.559,
      "n": 21
     },
     "fr": {
      "hit@1": 0.471,
-     "hit@3": 0.706,
-     "hit@5": 0.824,
-     "mrr": 0.592,
+     "hit@3": 0.765,
+     "hit@5": 0.882,
+     "mrr": 0.612,
      "n": 17,
      "rfc_dans_top5_moyen": 0.53
     },
@@ -605,19 +605,19 @@
      {
       "id": "Q07",
       "groupe": "fr",
-      "rang": null,
+      "rang": 3,
       "hit@1": 0,
-      "hit@3": 0,
-      "hit@5": 0,
-      "rr": 0.0,
-      "couverture@5": "0/2",
+      "hit@3": 1,
+      "hit@5": 1,
+      "rr": 0.3333333333333333,
+      "couverture@5": "1/2",
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "ghr_modele-charte-informatique_2024.docx section 9",
+       "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
        "anssi_guide-hygiene-informatique_2017.pdf page 18",
-       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11",
-       "cybermalveillance_que-faire-phishing_2026.html section 5"
+       "certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 11"
       ]
      },
      {
@@ -874,7 +874,7 @@
      }
     ]
    },
-   "rang_choix": 17
+   "rang_choix": 14
   },
   {
    "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -888,7 +888,7 @@
    "part_rfc": 0.532,
    "part_tronques": 0.87,
    "limite_jetons": 128,
-   "secondes_encodage": 2.6,
+   "secondes_encodage": 3.4,
    "resultats": {
     "global": {
      "hit@1": 0.524,
@@ -1293,7 +1293,7 @@
      }
     ]
    },
-   "rang_choix": 15
+   "rang_choix": 16
   },
   {
    "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -1307,7 +1307,7 @@
    "part_rfc": 0.547,
    "part_tronques": 0.034,
    "limite_jetons": 128,
-   "secondes_encodage": 3.3,
+   "secondes_encodage": 5.1,
    "resultats": {
     "global": {
      "hit@1": 0.476,
@@ -1726,20 +1726,20 @@
    "part_rfc": 0.546,
    "part_tronques": 0.423,
    "limite_jetons": 128,
-   "secondes_encodage": 2.4,
+   "secondes_encodage": 2.7,
    "resultats": {
     "global": {
      "hit@1": 0.476,
-     "hit@3": 0.667,
+     "hit@3": 0.714,
      "hit@5": 0.81,
-     "mrr": 0.607,
+     "mrr": 0.611,
      "n": 21
     },
     "fr": {
      "hit@1": 0.529,
-     "hit@3": 0.765,
+     "hit@3": 0.824,
      "hit@5": 0.824,
-     "mrr": 0.662,
+     "mrr": 0.667,
      "n": 17,
      "rfc_dans_top5_moyen": 0.47
     },
@@ -1862,18 +1862,18 @@
      {
       "id": "Q07",
       "groupe": "fr",
-      "rang": 4,
+      "rang": 3,
       "hit@1": 0,
-      "hit@3": 0,
+      "hit@3": 1,
       "hit@5": 1,
-      "rr": 0.25,
+      "rr": 0.3333333333333333,
       "couverture@5": "1/2",
       "rfc_dans_top5": 0,
       "top5": [
        "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "ghr_modele-charte-informatique_2024.docx section 9",
-       "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "certsante_fiche-campagne-hameconnage_2023.pdf page 1",
+       "anssi_guide-hygiene-informatique_2017.pdf page 19",
        "anssi_guide-hygiene-informatique_2017.pdf page 21"
       ]
      },
@@ -2131,7 +2131,7 @@
      }
     ]
    },
-   "rang_choix": 16
+   "rang_choix": 17
   },
   {
    "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -2140,12 +2140,12 @@
    "strategie": "paragraphes",
    "taille": 800,
    "chevauchement": 160,
-   "nb_passages": 1893,
-   "longueur_moyenne": 572,
+   "nb_passages": 1892,
+   "longueur_moyenne": 573,
    "part_rfc": 0.536,
    "part_tronques": 0.779,
    "limite_jetons": 128,
-   "secondes_encodage": 1.8,
+   "secondes_encodage": 2.2,
    "resultats": {
     "global": {
      "hit@1": 0.286,
@@ -2564,7 +2564,7 @@
    "part_rfc": 0.545,
    "part_tronques": 0.06,
    "limite_jetons": 128,
-   "secondes_encodage": 3.1,
+   "secondes_encodage": 3.2,
    "resultats": {
     "global": {
      "hit@1": 0.571,
@@ -2983,7 +2983,7 @@
    "part_rfc": 0.544,
    "part_tronques": 0.634,
    "limite_jetons": 128,
-   "secondes_encodage": 2.4,
+   "secondes_encodage": 3.1,
    "resultats": {
     "global": {
      "hit@1": 0.476,
@@ -3402,7 +3402,7 @@
    "part_rfc": 0.538,
    "part_tronques": 0.671,
    "limite_jetons": 128,
-   "secondes_encodage": 1.9,
+   "secondes_encodage": 1.8,
    "resultats": {
     "global": {
      "hit@1": 0.333,
@@ -3807,7 +3807,7 @@
      }
     ]
    },
-   "rang_choix": 14
+   "rang_choix": 15
   },
   {
    "modele": "intfloat/multilingual-e5-base",
@@ -3821,7 +3821,7 @@
    "part_rfc": 0.539,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 18.4,
+   "secondes_encodage": 17.9,
    "resultats": {
     "global": {
      "hit@1": 0.81,
@@ -4240,7 +4240,7 @@
    "part_rfc": 0.539,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 18.2,
+   "secondes_encodage": 17.7,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -4659,7 +4659,7 @@
    "part_rfc": 0.532,
    "part_tronques": 0.001,
    "limite_jetons": 512,
-   "secondes_encodage": 14.5,
+   "secondes_encodage": 18.7,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -5078,7 +5078,7 @@
    "part_rfc": 0.547,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 11.3,
+   "secondes_encodage": 15.3,
    "resultats": {
     "global": {
      "hit@1": 0.667,
@@ -5497,7 +5497,7 @@
    "part_rfc": 0.546,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 8.9,
+   "secondes_encodage": 8.7,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -5911,12 +5911,12 @@
    "strategie": "paragraphes",
    "taille": 800,
    "chevauchement": 160,
-   "nb_passages": 1893,
-   "longueur_moyenne": 572,
+   "nb_passages": 1892,
+   "longueur_moyenne": 573,
    "part_rfc": 0.536,
    "part_tronques": 0.001,
    "limite_jetons": 512,
-   "secondes_encodage": 7.3,
+   "secondes_encodage": 8.2,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -6335,7 +6335,7 @@
    "part_rfc": 0.545,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 9.7,
+   "secondes_encodage": 7.9,
    "resultats": {
     "global": {
      "hit@1": 0.81,
@@ -6754,7 +6754,7 @@
    "part_rfc": 0.544,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 10.0,
+   "secondes_encodage": 10.6,
    "resultats": {
     "global": {
      "hit@1": 0.762,
@@ -7173,7 +7173,7 @@
    "part_rfc": 0.538,
    "part_tronques": 0.0,
    "limite_jetons": 512,
-   "secondes_encodage": 9.8,
+   "secondes_encodage": 9.7,
    "resultats": {
     "global": {
      "hit@1": 0.762,

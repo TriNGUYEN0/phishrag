@@ -220,6 +220,7 @@ class PdfLine:
     size: float
     bold: bool
     edge: bool  # in the top or bottom 12 % of the page (where headers and footers live)
+    label: bool = False  # number label split from a title line ("29", "R34"): glued back in front of its title
 
 
 def find_column_split(boxes: list[tuple[float, float, float]], width: float,
@@ -296,6 +297,13 @@ class PdfParser:
     # "I - Sensibiliser et former STANDARD RENFORCÉ" -> "I - Sensibiliser et former".
     BADGE_COLUMNS = re.compile(r"\s+standard\s+renforc[ée]$", re.I)
     BIG_NUMBER_RATIO = 2.0  # a digit at least twice the size of its line = a measure number
+    # Number labels printed in the margin of a title, on the same line as its 2nd line (Étapes 4-5):
+    # "1" in font size 50 (ANSSI hygiene guide), "R34" in size 12 bold next to a title in size 17.9
+    # (CERT-FR cloud report). A label = "N" or "RN" at the start of the line, at least 30 % bigger or
+    # smaller than the rest of the line, and separated from it by a visible gap.
+    LABEL = re.compile(r"R?\d{1,3}")
+    LABEL_RATIO = 1.3
+    LABEL_GAP = 2.0  # points
 
     def __init__(self, stats: ParseStats):
         self.stats = stats
@@ -318,33 +326,39 @@ class PdfParser:
             bold = sum("bold" in c["fontname"].lower() or "black" in c["fontname"].lower()
                        for c in chars) >= 0.8 * len(chars)
             edge = ln["top"] < self.EDGE * page_height or ln["bottom"] > (1 - self.EDGE) * page_height
-            number, rest = self._split_big_number(chars)
-            if number and rest:
-                # pdfplumber put the big measure number ("1", font size 50) on the same line as the
-                # 2nd line of its title: "Former les équipes / 1 opérationnelles…". Give the number
-                # its own line; parse() then puts it in front of the title ("1 Former les équipes…").
+            label, rest = self._split_label(chars)
+            if label:
+                # pdfplumber put the label ("1" in size 50, "R34" in size 12) on the same line as the
+                # 2nd line of its title: "Former les équipes / 1 opérationnelles…". Give the label its
+                # own line; parse() then puts it in front of the title ("1 Former les équipes…").
                 rest_size = statistics.median(c["size"] for c in rest)
-                number_size = min(c["size"] for c in chars[:len(number)])
-                lines.append(PdfLine(number, ln["top"], ln["bottom"], number_size, False, edge))
-                text = re.sub(rf"^\s*{number}\s*", "", ln["text"])
+                label_size = min(c["size"] for c in chars[:len(chars) - len(rest)])
+                lines.append(PdfLine(label, ln["top"], ln["bottom"], label_size, False, edge, label=True))
+                text = re.sub(rf"^\s*{label}\s*", "", ln["text"])
                 lines.append(PdfLine(text, ln["top"], ln["bottom"], rest_size, bold, edge))
                 continue
             lines.append(PdfLine(ln["text"], ln["top"], ln["bottom"], size, bold, edge))
         return lines
 
     @classmethod
-    def _split_big_number(cls, chars: list[dict]) -> tuple[str, list[dict]]:
-        """Leading digits much bigger than the rest of the line -> (number, other chars); else ("", chars)."""
-        i = 0
+    def _split_label(cls, chars: list[dict]) -> tuple[str, list[dict]]:
+        """Leading label ("29", "R34") of another size than the rest of the line -> (label, other chars).
+
+        Returns ("", chars) when the line does not start with such a label.
+        """
+        i = 1 if chars and chars[0]["text"] == "R" else 0
         while i < len(chars) and chars[i]["text"].isdigit():
             i += 1
-        if i == 0 or i == len(chars):
+        label = "".join(c["text"] for c in chars[:i])
+        if i == len(chars) or not cls.LABEL.fullmatch(label):
             return "", chars
         rest = chars[i:]
-        rest_size = statistics.median(c["size"] for c in rest)
-        if min(c["size"] for c in chars[:i]) < cls.BIG_NUMBER_RATIO * rest_size:
+        a, b = min(c["size"] for c in chars[:i]), statistics.median(c["size"] for c in rest)
+        if max(a, b) < cls.LABEL_RATIO * min(a, b):
             return "", chars
-        return "".join(c["text"] for c in chars[:i]), rest
+        if "x0" in rest[0] and rest[0]["x0"] - chars[i - 1]["x1"] < cls.LABEL_GAP:
+            return "", chars
+        return label, rest
 
     def _words_to_lines(self, words: list[dict], page_height: float) -> list[PdfLine]:
         """Group the words of one column into lines (same vertical position), left to right."""
@@ -418,7 +432,10 @@ class PdfParser:
                 if gap >= 15:
                     left += ws[:cut + 1]
                     right += ws[cut + 1:]
-                elif any(w["x0"] < gutter < w["x1"] for w in ws):
+                elif any(w["x0"] < gutter < w["x1"] for w in ws) or gaps:
+                    # A word crosses the gutter, or two words stand on both sides of it with only a
+                    # normal space between them: one full-width line (CERT Santé introduction, fixed
+                    # at Étape 5: "basée sur l'utilisation … de" went to the right column).
                     full += ws
                 else:
                     left += [w for w in ws if w["x1"] <= gutter]
@@ -495,7 +512,7 @@ class PdfParser:
                     # A page number has the size of the text. A huge number near the top of the
                     # page is a measure number (ANSSI hygiene guide, "2" in font size 50): its
                     # key "#" looks like a page number, but it must be kept.
-                    if ln.text.strip().isdigit() and ln.size >= self.BIG_NUMBER_RATIO * body:
+                    if ln.label or (ln.text.strip().isdigit() and ln.size >= self.BIG_NUMBER_RATIO * body):
                         kept.append(ln)
                     elif HeaderFooterFilter.is_repeated(ln.text, ln.edge, keys):
                         self.stats.lignes_entete_pied += 1
@@ -506,7 +523,8 @@ class PdfParser:
                 # A very big number alone (ANSSI recommendation "4", font size 50) sits
                 # between the two lines of its title and would cut it: take it out,
                 # then glue it in front of the nearest paragraph (its title).
-                big = [ln for ln in kept if ln.text.strip().isdigit() and ln.size >= self.BIG_NUMBER_RATIO * body]
+                big = [ln for ln in kept
+                       if ln.label or (ln.text.strip().isdigit() and ln.size >= self.BIG_NUMBER_RATIO * body)]
                 paras = self._paragraphs([ln for ln in kept if ln not in big], body, pitch)
                 for num in big:
                     if paras:

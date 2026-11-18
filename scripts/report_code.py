@@ -726,3 +726,152 @@ def code_etape4() -> str:
         ]),
     ]
     return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 5
+# --------------------------------------------------------------------------- #
+def code_etape5() -> str:
+    res = json.loads((path("questions").parent / "resultats_rag.json").read_text(encoding="utf-8"))
+    best = next(c for c in res["combinaisons"] if c["nom"] == res["classement"][0])
+    res2 = json.loads((path("questions").parent / "resultats_rag_tour2.json").read_text(encoding="utf-8"))
+    best2 = next(c for c in res2["combinaisons"] if c["nom"] == res2["classement"][0])
+    fig = flow_diagram([
+        [("Câu hỏi (POST /ask)", "question + k (mặc định 5)", "data")],
+        [("RAGPipeline.retrieve", "Embedder « query: » → VectorStore.search", "module")],
+        [("expand_context", "VectorStore.neighbours: đoạn trước + sau, cùng trang", "module")],
+        [("build_messages", "SYSTEM_PROMPT (v2) + đoạn đánh số [1]..[5]", "module")],
+        [("LLMClient.chat", "Ollama /api/chat: temperature 0.1, seed 42, think=false", "module")],
+        [("RAGPipeline.answer", "cited_numbers · is_refusal → sources", "module")],
+        [("AskResponse (JSON)", "reponse, refus, citations, sources (file + trang), tokens/s", "data")],
+    ], "code_etape5_flux", etape=5,
+        labels=["vector câu hỏi", "5 Hit (300 ký tự)", "5 Hit + contexte (~780)", "messages", "LLMAnswer", "dict"])
+    L = [
+        "# Cấu trúc code — Bước 5 (Étape 5): tìm kiếm và RAG",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Bước 5 nối phần tìm kiếm (bước 4) với một **LLM chạy trên máy** (Ollama). Với một câu hỏi: tìm 5 đoạn gần "
+        "nhất trong Chroma, đánh số [1]..[5], đưa vào **prompt** tiếng Pháp (« chỉ trả lời từ contexte, nếu không "
+        "có thì nói « Je ne sais pas » »), rồi LLM viết câu trả lời có trích [n]. Code nối mỗi số [n] với file và "
+        "trang của đoạn đó: nguồn **không bao giờ do LLM tự viết**. Route mới: `POST /ask`. Script "
+        "`compare_rag.py` so sánh 2 LLM × 2 cách cắt trên 22 câu hỏi theo 4 tiêu chí của fiche (vòng 1), rồi "
+        "`--tour 2` thử ngữ cảnh mở rộng (đoạn liền trước và liền sau, cùng trang), prompt v2 và hai model mới.\n",
+        "**Đầu vào → đầu ra:** câu hỏi (JSON) → câu trả lời + nguồn (JSON) ; `questions.json` → "
+        "`data/eval/resultats_rag.json` + `reponses_rag.md` (vòng 1), `resultats_rag_tour2.json` + "
+        "`reponses_rag_tour2.md` (vòng 2).\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+
+        "## 3. Cây thư mục (file tạo hoặc sửa trong bước 5)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["src/phishrag/rag.py (từ khung → code)",
+             "PROMPTS (v1, v2), build_messages, expand_context, LLMClient (Ollama / LM Studio), RAGPipeline"],
+            ["src/phishrag/vectorstore.py (sửa)", "Hit.contexte; VectorStore.neighbours (đoạn liền kề, cùng trang)"],
+            ["src/phishrag/api.py (sửa)", "route POST /ask, model AskRequest / AskResponse / Source, lỗi 503"],
+            ["src/phishrag/evaluation.py (sửa)", "chấm câu trả lời: grade_answer, summarize_rag, rank_rag, RAG_RULE"],
+            ["src/phishrag/config.py, config.yaml (sửa)",
+             "llm: model gemma4:e4b, seed, num_ctx, think; retrieval: contexte_elargi, voisins"],
+            ["scripts/compare_rag.py (mới)", "vòng 1 (2 LLM × 2 cấu hình) và --tour 2; lưu mọi câu trả lời"],
+            ["scripts/test_final.py (mới)", "chạy questions_test.md MỘT lần với cấu hình đã chốt"],
+            ["data/eval/elements_cles.json (mới)", "ý chính của mỗi câu trả lời mong đợi (viết trước khi chạy)"],
+            ["data/eval/resultats_rag.json, reponses_rag.md (mới)", "vòng 1: mọi câu trả lời, điểm, thời gian"],
+            ["data/eval/resultats_rag_tour2.json, reponses_rag_tour2.md (mới)", "vòng 2: 5 tổ hợp × 22 câu"],
+            ["src/phishrag/parsing.py (sửa)", "sửa bước 2: nhãn R34 trong tiêu đề, dòng bị cắt của CERT Santé"],
+            ["tests/test_rag.py (mới), tests/test_parsing.py (sửa)", "kiểm thử prompt, trích dẫn, chấm điểm, /ask (LLM giả)"],
+            ["scripts/report_etape5.py (mới), report_code.py, build_report.py (sửa)", "4 PDF của bước 5"],
+        ], [44, 56], small=True),
+
+        "## 4. Từng class và hàm chính",
+        "### rag.py: prompt và đọc câu trả lời",
+        methods_table([
+            ("PROMPTS / SYSTEM_PROMPT", "—", "str", "v1 và v2 (mỗi câu phải có [n] + 1 ví dụ); câu của fiche giữ nguyên"),
+            ("build_messages(question, hits)", "câu hỏi, 5 Hit", "list[dict]", "system + user: đoạn đánh số (file, trang — tiêu đề)"),
+            ("cited_numbers(text)", "câu trả lời", "list[int]", "đọc [1], [2][4], [1, 3]"),
+            ("is_refusal(text)", "câu trả lời", "bool", "có « je ne sais pas » không (bỏ dấu, chữ hoa)"),
+            ("normalize(text)", "văn bản", "str", "bỏ dấu, « 300 000 » → 300000, « 9 h 30 » → 9h30 (để chấm)"),
+        ]),
+        "### rag.py: ngữ cảnh mở rộng (vòng 2)",
+        methods_table([
+            ("expand_context(store, hits)", "5 Hit", "5 Hit", "điền Hit.contexte = đoạn + đoạn liền trước/sau"),
+            ("VectorStore.neighbours(hits)", "5 Hit", "dict", "id « doc-12 » → « doc-11 », « doc-13 », chỉ khi cùng trang"),
+            ("join_overlapping(a, b)", "2 đoạn", "str", "nối hai đoạn, bỏ phần chồng 60 ký tự (chỉ viết một lần)"),
+            ("widen(before, text, after, max)", "3 đoạn", "str", "giữ nguyên đoạn tìm được, cắt bớt hai bên nếu > 900"),
+        ]),
+        "### LLMClient (class, rag.py)",
+        "**Vai trò:** gọi server LLM trong config.yaml. Với Ollama, dùng API gốc `/api/chat` vì nó trả về số token "
+        "và thời gian (đo tokens/s chính xác). Với LM Studio, dùng API kiểu OpenAI.",
+        methods_table([
+            ("chat(messages)", "list[dict]", "LLMAnswer",
+             "gửi prompt (think=false); lỗi kết nối → LLMUnavailableError (HTTP 503)"),
+            ("memory_gb()", "—", "float", "RAM của model đã tải (Ollama /api/ps): tiêu chí « taille »"),
+            ("LLMAnswer.tokens_per_s", "—", "float", "tốc độ viết: tiêu chí « vitesse »"),
+        ]),
+        "### RAGPipeline (class, rag.py)",
+        methods_table([
+            ("retrieve(question, k)", "câu hỏi", "list[Hit]", "vector câu hỏi (model e5) → Chroma, top K; + expand_context"),
+            ("answer(question, k)", "câu hỏi", "dict", "tìm + prompt + LLM; nối [n] → nguồn; refus, sans_citation, thời gian"),
+        ]),
+        "**Được gọi bởi:** api.py (`POST /ask`), compare_rag.py, test_final.py. **Gọi đến:** VectorStore, Embedder, "
+        "LLMClient.\n",
+        "### evaluation.py: chấm câu trả lời",
+        methods_table([
+            ("grade_answer(result, question, elements)", "1 câu trả lời", "dict",
+             "ý chính tìm thấy, nguồn trích đúng, từ chối sai, số không có trong contexte, ngôn ngữ"),
+            ("summarize_rag(rows)", "22 câu trả lời", "dict", "tổng của một tổ hợp LLM × cách cắt"),
+            ("rank_rag(combos)", "các tổ hợp", "list", "quy tắc chọn RAG_RULE (viết trước khi có kết quả)"),
+        ]),
+
+        "## 5. Cách chạy",
+        pre(
+            "ollama pull gemma4:e4b                          # model đã chọn (6,6 Go, một lần)\n"
+            "python scripts/serve.py                         # API (Ollama phải đang chạy)\n"
+            "curl -X POST http://127.0.0.1:8000/index        # nếu data/chroma/ chưa có\n"
+            "curl -X POST http://127.0.0.1:8000/ask -H \"Content-Type: application/json\" -d '{\"question\": \"...\"}'\n"
+            "python scripts/compare_rag.py                   # vòng 1: 2 LLM × 2 cấu hình (~1 giờ 20 trên CPU)\n"
+            "python scripts/compare_rag.py --tour 2          # vòng 2: prompt v2, ngữ cảnh mở rộng (~35 phút)\n"
+            "python scripts/compare_rag.py --notes-seulement # chấm lại, không gọi LLM\n"
+            "python scripts/test_final.py                    # questions_test.md, MỘT lần duy nhất\n"
+            "python -m pytest -q                             # kiểm thử (LLM giả, không cần Ollama)\n"
+            "python scripts/build_report.py --etape 5        # 4 file PDF của bước 5\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        f"- Vòng 1 chọn **{best['nom']}**; vòng 2 chọn **{best2['llm']} + prompt v2 + ngữ cảnh mở rộng** vì đứng "
+        f"đầu theo cùng quy tắc ({best2['resume']['juste_et_sourcee']}/{best2['resume']['n_questions']} câu đúng có "
+        "nguồn; bằng qwen3.5:4b nhưng nhanh hơn).",
+        "- Chọn **tìm bằng đoạn 300 ký tự, đưa LLM đoạn liền kề** vì vector đoạn ngắn chính xác hơn, còn LLM cần câu "
+        "đầy đủ; chỉ lấy đoạn **cùng trang** để trích dẫn vẫn đúng.",
+        "- Chọn **think=false** vì chế độ « suy nghĩ » của qwen3.5 / gemma4 mất nhiều phút mỗi câu trên CPU.",
+        "- Chọn **nguồn lấy từ metadata, không từ LLM** vì LLM có thể viết sai tên file; nó chỉ viết số [n].",
+        "- Chọn **API gốc của Ollama** vì nó cho số token và thời gian thật (tiêu chí « vitesse »).",
+        "- Chọn **temperature 0.1 + seed 42** vì cùng câu hỏi phải cho cùng câu trả lời (so sánh công bằng).",
+        "- Chọn **num_ctx 4096** vì Ollama cắt prompt quá dài mà không báo.",
+        "- Chọn **chạy CPU** vì GPU Intel Arc (Vulkan) làm chậm việc viết (4,3 so với 7,5 tokens/s) và mistral bị lỗi.",
+        "- Chọn **chấm bằng ý chính + nguồn, viết trước** vì đơn giản, giải thích được; mọi câu trả lời được lưu để "
+        "đọc lại.\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Comment empêchez-vous le LLM d'inventer ?",
+             "Le prompt dit de répondre seulement avec le contexte, sinon « Je ne sais pas ». Je le mesure : refus "
+             "sur Q11, et nombres absents du contexte.",
+             "Làm sao ngăn LLM bịa? — Prompt yêu cầu chỉ dùng contexte, nếu không thì « Je ne sais pas ». Tôi đo: "
+             "từ chối ở Q11, và các con số không có trong contexte."),
+            ("D'où viennent les sources affichées ?",
+             "Des métadonnées des passages. Le LLM écrit seulement un numéro [n] ; le code relie ce numéro au "
+             "fichier et à la page.",
+             "Nguồn hiển thị lấy từ đâu? — Từ metadata của đoạn. LLM chỉ viết số [n]; code nối số đó với file và trang."),
+            ("Pourquoi une température basse ?",
+             "Pour des réponses stables et proches du texte. Avec la graine fixe, la même question donne la même "
+             "réponse.",
+             "Vì sao temperature thấp? — Để câu trả lời ổn định, sát văn bản. Với seed cố định, cùng câu hỏi cho cùng "
+             "câu trả lời."),
+            ("Comment avez-vous noté les réponses ?",
+             "Pour chaque question, j'ai écrit les idées clés avant les essais. Je vérifie aussi la source citée. "
+             "Toutes les réponses sont dans un fichier, pour une relecture.",
+             "Bạn chấm câu trả lời thế nào? — Với mỗi câu, tôi viết ý chính trước khi chạy, kiểm tra nguồn trích; "
+             "mọi câu trả lời được lưu để đọc lại."),
+        ]),
+    ]
+    return "\n".join(L)

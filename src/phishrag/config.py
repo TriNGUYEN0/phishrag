@@ -39,5 +39,7 @@ def llm_settings() -> dict[str, Any]:
     llm = get_config()["llm"]
     name = os.environ.get("PHISHRAG_LLM", llm["active"])
     settings = dict(llm["providers"][name])
-    settings.update(provider=name, temperature=llm["temperature"], max_tokens=llm["max_tokens"])
+    settings.update(provider=name, temperature=llm["temperature"], max_tokens=llm["max_tokens"],
+                    seed=llm.get("seed", 42), num_ctx=llm.get("num_ctx", 4096), timeout_s=llm.get("timeout_s", 600),
+                    think=llm.get("think"))
     return settings

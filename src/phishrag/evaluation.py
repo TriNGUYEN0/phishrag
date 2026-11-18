@@ -21,6 +21,7 @@ most ONE question counts as a tie, because one question is too little to decide.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -143,3 +144,136 @@ def rank_configurations(results: list[dict], tolerance: int = 1) -> list[dict]:
     pool = [r for r in results if best - found(r) <= tolerance]
     rest = [r for r in results if best - found(r) > tolerance]
     return sorted(pool, key=lambda r: strict_key(r)[1:]) + sorted(rest, key=strict_key)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 5 — grading the answers of the RAG (simple and explainable)
+# --------------------------------------------------------------------------- #
+# Rule written on 15/11 BEFORE the first answer of an LLM was read (same idea as Étape 3).
+RAG_RULE = ("Règle fixée avant les résultats (étape 5) : 1) éliminatoire : la combinaison refuse Q11 "
+            "(« Je ne sais pas ») et répond en français à au moins 90 % des questions ; 2) le plus de réponses "
+            "justes ET sourcées (tous les éléments clés + au moins un passage cité au bon fichier et à la bonne "
+            "page/section) ; un écart d'au plus une question compte comme une égalité ; 3) puis le moins de faux "
+            "refus (« Je ne sais pas » alors que la bonne source est dans le contexte) ; 4) puis le moins de nombres "
+            "absents du contexte (inventions possibles) ; 5) puis le temps moyen par question le plus court.")
+NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def load_key_elements() -> dict[str, list[list[str]]]:
+    """data/eval/elements_cles.json: for each question, the key elements of the expected answer."""
+    return json.loads((path("questions").parent / "elements_cles.json").read_text(encoding="utf-8"))["questions"]
+
+
+def found_elements(answer: str, elements: list[list[str]]) -> list[bool]:
+    """For each key element: is one of its variants (regex) in the normalised answer?"""
+    from phishrag.rag import CITATION, normalize
+
+    text = normalize(CITATION.sub(" ", answer))
+    return [any(re.search(v, text) for v in variants) for variants in elements]
+
+
+def numbers_outside_context(answer: str, context: str, question: str) -> list[str]:
+    """Numbers written by the LLM that are neither in the passages nor in the question.
+
+    A simple sign of invention (criterion "obéissance"): every figure of a good answer comes
+    from the context. Citation numbers [1]..[5] are removed first.
+    """
+    from phishrag.rag import CITATION, normalize
+
+    seen = set(NUMBER.findall(normalize(context))) | set(NUMBER.findall(normalize(question)))
+    out = []
+    for n in NUMBER.findall(normalize(CITATION.sub(" ", answer))):
+        if n not in seen and n.replace(",", ".") not in seen and n not in out:
+            out.append(n)
+    return out
+
+
+def answer_language(answer: str) -> str:
+    from langdetect import DetectorFactory, detect
+
+    from phishrag.rag import CITATION
+
+    DetectorFactory.seed = 0  # langdetect is random without a seed
+    text = CITATION.sub(" ", answer).strip()
+    try:
+        return detect(text) if len(text) >= 20 else "?"
+    except Exception:
+        return "?"
+
+
+def grade_answer(result: dict, question: Question | None, elements: list[list[str]] | None) -> dict:
+    """Grade one answer of RAGPipeline.answer().
+
+    question = None for the out-of-corpus question Q11: the only good answer is the refusal.
+    Returns: refus, elements found, juste / partielle, cited source correct, good source in the
+    context, false refusal, numbers outside the context, language.
+    """
+    from types import SimpleNamespace
+
+    hits = [SimpleNamespace(source=s["source"], page=s["page"], section=s["section"]) for s in result["sources"]]
+    # The text the LLM really read: the widened context when there is one (numbers of a neighbour
+    # passage are in the context, they are not inventions).
+    context = "\n".join(s.get("contexte") or s["texte"] for s in result["sources"])
+    # "Je ne sais pas." is too short for langdetect; it is the French formula asked by the prompt.
+    language = "fr" if result["refus"] and len(result["reponse"]) < 40 else answer_language(result["reponse"])
+    grade = {"refus": result["refus"], "langue": language,
+             "nombres_hors_contexte": numbers_outside_context(result["reponse"], context, result["question"]),
+             "sans_citation": result["sans_citation"], "citations_invalides": result["citations_invalides"]}
+    if question is None:  # Q11
+        return {**grade, "hors_corpus": True, "obeit": result["refus"]}
+    found = found_elements(result["reponse"], elements or [])
+    in_context = any(is_good(h, question.expected) for h in hits)
+    cited_ok = any(is_good(hits[n - 1], question.expected) for n in result["citations"])
+    juste = bool(found) and all(found)
+    return {**grade, "hors_corpus": False, "elements": f"{sum(found)}/{len(found)}", "juste": juste,
+            "partielle": any(found) and not juste, "source_citee_juste": cited_ok,
+            "juste_et_sourcee": juste and cited_ok, "bonne_source_dans_contexte": in_context,
+            "faux_refus": result["refus"] and in_context}
+
+
+def summarize_rag(rows: list[dict]) -> dict:
+    """Totals of one (LLM, retrieval) combination; rows = graded answers of every question."""
+    normal = [r for r in rows if not r["note"]["hors_corpus"]]
+    q11 = [r for r in rows if r["note"]["hors_corpus"]]
+    n = len(normal)
+    times = [r["duree_llm_s"] for r in rows]
+    speeds = [r["tokens_par_s"] for r in rows if r["tokens_par_s"]]
+    prompt_speeds = [r["tokens_prompt_par_s"] for r in rows if r["tokens_prompt_par_s"]]
+    return {
+        "n_questions": n,
+        "juste_et_sourcee": sum(r["note"]["juste_et_sourcee"] for r in normal),
+        "juste": sum(r["note"]["juste"] for r in normal),
+        "partielle": sum(r["note"]["partielle"] for r in normal),
+        "source_citee_juste": sum(r["note"]["source_citee_juste"] for r in normal),
+        "bonne_source_dans_contexte": sum(r["note"]["bonne_source_dans_contexte"] for r in normal),
+        "faux_refus": sum(r["note"]["faux_refus"] for r in normal),
+        "refus_q11": all(r["note"]["obeit"] for r in q11) if q11 else None,
+        "reponses_avec_nombres_hors_contexte": sum(bool(r["note"]["nombres_hors_contexte"]) for r in rows),
+        "sans_citation": sum(r["note"]["sans_citation"] for r in rows),
+        "part_francais": round(sum(r["note"]["langue"] == "fr" for r in rows) / len(rows), 3),
+        "tokens_par_s_moyen": round(sum(speeds) / len(speeds), 2) if speeds else None,
+        "tokens_prompt_par_s_moyen": round(sum(prompt_speeds) / len(prompt_speeds), 1) if prompt_speeds else None,
+        "duree_moyenne_s": round(sum(times) / len(times), 1),
+        "duree_max_s": round(max(times), 1),
+        "tokens_reponse_moyen": round(sum(r["tokens_reponse"] or 0 for r in rows) / len(rows)),
+        "tokens_prompt_moyen": round(sum(r["tokens_prompt"] or 0 for r in rows) / len(rows)),
+    }
+
+
+def rank_rag(combos: list[dict], tolerance: int = 1) -> list[dict]:
+    """Order the (LLM, retrieval) combinations with RAG_RULE. combos[i]["resume"] = summarize_rag()."""
+    def ok(c):
+        s = c["resume"]
+        return bool(s["refus_q11"]) and s["part_francais"] >= 0.9
+
+    eligible = [c for c in combos if ok(c)]
+    out = [c for c in combos if not ok(c)]
+    if not eligible:
+        return out
+    best = max(c["resume"]["juste_et_sourcee"] for c in eligible)
+    pool = [c for c in eligible if best - c["resume"]["juste_et_sourcee"] <= tolerance]
+    rest = [c for c in eligible if best - c["resume"]["juste_et_sourcee"] > tolerance]
+    key = lambda c: (c["resume"]["faux_refus"], c["resume"]["reponses_avec_nombres_hors_contexte"],
+                     c["resume"]["duree_moyenne_s"])
+    return (sorted(pool, key=key)
+            + sorted(rest, key=lambda c: (-c["resume"]["juste_et_sourcee"], *key(c))) + out)

@@ -1,0 +1,23 @@
+{
+ "description": "Grille de notation des questions de test finales (data/eval/questions_test.md, écrites par l'étudiant). Même méthode que data/eval/elements_cles.json : éléments clés tirés de la « Réponse attendue », chaque élément = liste de variantes (expressions régulières sur le texte normalisé). Grille écrite le 15/11 APRÈS le choix final (llama3.2:3b, e5-base taille fixe 300, K = 5) et AVANT la seule exécution du test. « source » = fichier attendu du corpus (suffixe _2 du fichier de l'étudiant retiré) ; « pages » = pages attendues quand le fichier de l'étudiant en donne. Q6 : la RFC 8461 a été écartée du corpus à l'étape 1 (txt05) ; la réponse n'est pas dans la base.",
+ "questions": {
+  "Q1": {"source": "wikipedia_ingenierie-sociale_2026.html", "pages": null,
+         "elements": [["pre-? ?evaluation"], ["planification strategique"], ["planification operationnelle"], ["execution"], ["post-? ?evaluation"]]},
+  "Q2": {"source": "mitre_attack-t1566-phishing_2026.html", "pages": null,
+         "elements": [["m1054"], ["t1566\\.001", "attachment", "piece jointe"], ["t1566\\.002", "spearphishing link", "lien"], ["t1566\\.003", "via service"], ["t1566\\.004", "voice", "vocal", "voix", "telephon"]]},
+  "Q3": {"source": "wikipedia_hameconnage_2026.html", "pages": null,
+         "elements": [["xss", "cross.?site scripting"], ["14 septembre 2021"]]},
+  "Q4": {"source": "cnil_fiche-gare-a-l-hameconnage_2026.pdf", "pages": [3],
+         "elements": [["cliqu", "lien"], ["expediteur"], ["mot de passe", "informations personnelles"], ["adulte"], ["supprim"]]},
+  "Q5": {"source": "certfr_etat-menace-cloud_2025.pdf", "pages": [6, 7],
+         "elements": [["\\bcles?\\b"], ["traitement", "stockage"]]},
+  "Q6": {"source": "ietf_rfc8461-mta-sts_2018.txt", "pages": [10], "hors_index": true,
+         "elements": [["\\b200\\b"], ["3xx", "redirect", "redirection"], ["cache", "caching"]]},
+  "Q7": {"source": "ietf_rfc7208-spf_2014.txt", "pages": [17],
+         "elements": [["include"], ["\\b10\\b", "\\bdix\\b", "\\bten\\b"], ["permerror"]]},
+  "Q8": {"source": "eduscol_situations-objets-communicants_2025.docx", "pages": null,
+         "elements": [["contacts"], ["velo"]]},
+  "Q9": {"source": "eduscol_sequence-cybersecurite-4e_2025.docx", "pages": null,
+         "elements": [["numero de serie"], ["transmission"]]}
+ }
+}

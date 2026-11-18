@@ -254,15 +254,29 @@ def _chars(text: str, sizes: list[float]) -> list[dict]:
 
 def test_big_measure_number_is_split_from_its_title_line():
     # "1 opérationnelles": the "1" is in font size 50, the title in size 15
-    number, rest = PdfParser._split_big_number(_chars("1opé", [50, 15, 15, 15]))
+    number, rest = PdfParser._split_label(_chars("1opé", [50, 15, 15, 15]))
     assert number == "1" and "".join(c["text"] for c in rest) == "opé"
-    number, rest = PdfParser._split_big_number(_chars("27dep", [50, 50, 15, 15, 15]))
+    number, rest = PdfParser._split_label(_chars("27dep", [50, 50, 15, 15, 15]))
     assert number == "27"
 
 
-@pytest.mark.parametrize("text, sizes", [("12 mai", [10] * 6), ("2024", [15] * 4), ("3x", [16, 10])])
+def test_small_recommendation_label_is_split_from_its_title_line():
+    # CERT-FR cloud report: "R34" in size 12 bold, next to the 2nd title line in size 17.9
+    label, rest = PdfParser._split_label(_chars("R34des", [12, 12, 12, 17.9, 17.9, 17.9]))
+    assert label == "R34" and "".join(c["text"] for c in rest) == "des"
+
+
+@pytest.mark.parametrize("text, sizes", [("12mai", [10] * 5), ("2024", [15] * 4), ("3x", [11, 10]),
+                                         ("R33Le", [12, 12, 12, 10.9, 10.9]), ("Rapport", [20] + [12] * 6)])
 def test_normal_numbers_are_not_split(text, sizes):
-    assert PdfParser._split_big_number(_chars(text, sizes))[0] == ""
+    assert PdfParser._split_label(_chars(text, sizes))[0] == ""
+
+
+def test_label_needs_a_visible_gap():
+    chars = [{"text": t, "size": s, "x0": x, "x1": x + 6} for t, s, x in [("R", 12, 80), ("3", 12, 86), ("d", 18, 93)]]
+    assert PdfParser._split_label(chars)[0] == ""                     # 1 point: same word
+    chars[2]["x0"] = 137
+    assert PdfParser._split_label(chars)[0] == "R3"
 
 
 def test_badges_and_chapter_numerals_are_dropped():
