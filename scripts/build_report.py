@@ -18,6 +18,7 @@ Where the content is written:
     report_etape3.py     Étape 3 report, Vietnamese version, aide-mémoire, hit@K chart
     report_etape4.py     Étape 4 report, Vietnamese version, aide-mémoire, architecture diagram
     report_etape5.py     Étape 5 report, Vietnamese version, aide-mémoire, LLM comparison chart
+    report_etape6.py     Étape 6 report, Vietnamese version, aide-mémoire, screenshots of the interface
     report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
@@ -672,6 +673,9 @@ ETAPE_VI = {
     5: "Bước 5 — RAG: câu hỏi → 5 đoạn → prompt → LLM cục bộ (Ollama) → câu trả lời có nguồn; route POST /ask; "
        "vòng 1: mistral / llama3.2:3b × 2 cách cắt theo 4 tiêu chí; kiểm tra cuối bằng questions_test.md; "
        "vòng 2: ngữ cảnh mở rộng, prompt v2, qwen3.5:4b / gemma4:e4b → chọn gemma4:e4b.",
+    6: "Bước 6 — Giao diện chat (Streamlit, so sánh với Gradio / HTML-JS): chỉ gọi API (GET /stats, POST /ask), "
+       "câu trả lời có [n], mỗi nguồn một hộp (file, trang, nhà xuất bản), thông báo lỗi rõ; trang Exploration "
+       "để trống cho bước 7.",
 }
 FILE_VI = {
     "1_": "báo cáo cho giảng viên (tiếng Pháp B1)",
@@ -690,6 +694,17 @@ FIGURE_VI = {
     "code_etape5_flux.png": "sơ đồ luồng dữ liệu của code bước 5",
     "comparaison_llm.png": "biểu đồ: câu trả lời đúng + có nguồn, và thời gian mỗi câu, của 4 tổ hợp LLM × cách cắt",
     "comparaison_tour2.png": "biểu đồ vòng 2: câu đúng + có nguồn của 5 tổ hợp (prompt v2, ngữ cảnh mở rộng, model mới)",
+    "architecture_etape6.png": "sơ đồ bước 6: trình duyệt → Streamlit → API (HTTP) → Chroma + Ollama",
+    "code_etape6_flux.png": "sơ đồ luồng dữ liệu của code bước 6",
+    "interface_q10.png": "ảnh chụp giao diện (Edge): câu Q10, câu trả lời có [n], nguồn [1] đang mở",
+    "interface_q11.png": "ảnh chụp: câu Q11 (ngoài corpus), giao diện báo « Pas de réponse dans le corpus »",
+    "interface_attente.png": "ảnh chụp: trạng thái « Réponse en cours… » có đồng hồ",
+    "interface_erreur_api.png": "ảnh chụp: thông báo lỗi khi API chưa chạy",
+    "interface_erreur_llm.png": "ảnh chụp: thông báo lỗi khi server LLM không trả lời",
+    "interface_exploration.png": "ảnh chụp: trang Exploration, giữ chỗ cho bước 7",
+    "rapport_q10.png": "ảnh Q10 đã cắt gọn, dùng trong báo cáo",
+    "rapport_q11.png": "ảnh Q11 đã cắt gọn, dùng trong báo cáo",
+    "rapport_erreurs.png": "hai thông báo lỗi (API tắt, LLM tắt), dùng trong báo cáo",
 }
 
 
@@ -730,7 +745,7 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4, 5], help="étapes (défaut : toutes)")
+    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6], help="étapes (défaut : toutes)")
     parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
     args = parser.parse_args()
     kinds = set(args.doc)
@@ -752,6 +767,9 @@ def main() -> int:
         elif etape == 5:
             from report_etape5 import etape5_docs
             docs += etape5_docs(kinds)
+        elif etape == 6:
+            from report_etape6 import etape6_docs
+            docs += etape6_docs(kinds)
         else:
             print(f"Étape {etape} : pas encore de documents")
     for name, md_text, footer, chars, max_pages in docs:

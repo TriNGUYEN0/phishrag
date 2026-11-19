@@ -26,7 +26,9 @@ uvicorn[standard]>=0.29  # serveur qui lance l'API (scripts/serve.py)
 httpx>=0.27           # utilisé par TestClient de FastAPI dans les tests
 faiss-cpu>=1.8        # seulement pour comparer avec Chroma (scripts/compare_vectorstores.py)
 
+# --- Étape 6 : front-end ---
+streamlit>=1.43       # interface de chat (app/streamlit_app.py) ; installe aussi pandas et altair (graphiques, étape 7)
+# requests (étape 1) sert au front-end pour appeler l'API
+
 # --- Étapes suivantes (décommenter au fur et à mesure) ---
-# openai                 # Étape 5 : client compatible LM Studio / Ollama
-# streamlit              # Étape 6-7 : front-end
 # ragas                  # Étape 8 (optionnel) : évaluation

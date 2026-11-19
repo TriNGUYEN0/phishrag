@@ -875,3 +875,135 @@ def code_etape5() -> str:
         ]),
     ]
     return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 6
+# --------------------------------------------------------------------------- #
+def code_etape6() -> str:
+    fig = flow_diagram([
+        [("Trình duyệt", "http://127.0.0.1:8501: gõ câu hỏi", "data")],
+        [("streamlit_app.main", "st.navigation (Chat / Exploration) · sidebar_state → GET /stats", "script")],
+        [("chat_page.show → ask", "st.chat_input · st.spinner « Réponse en cours… » (đồng hồ)", "module")],
+        [("ApiClient.ask (api_client.py)", "requests POST /ask · lỗi → ApiError (titre, conseil)", "module")],
+        [("API POST /ask (api.py, terminal khác)", "RAGPipeline.answer + describe (éditeur, url)", "module")],
+        [("formatting.py", "answer_markdown · source_label · timing_caption", "module")],
+        [("st.chat_message + st.expander", "câu trả lời có [n] + mỗi nguồn một hộp", "data")],
+    ], "code_etape6_flux", etape=6,
+        labels=["question", "st.session_state", "question, k", "HTTP + JSON", "dict AskResponse", "Markdown"])
+    L = [
+        "# Cấu trúc code — Bước 6 (Étape 6): giao diện chat",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Bước 6 làm một **trang web chat** bằng Streamlit (thư mục `app/`). Người dùng gõ câu hỏi; giao diện gửi câu "
+        "hỏi đến **API** (route `POST /ask` của bước 5, chạy ở terminal khác) bằng HTTP; API trả về JSON (câu trả "
+        "lời, trích dẫn, nguồn); giao diện hiển thị câu trả lời với [n] màu xanh và **mỗi nguồn một hộp** (file, "
+        "trang/mục, nhà xuất bản, đoạn văn). Giao diện **không import code RAG**: chỉ gọi `GET /stats` và "
+        "`POST /ask`. Trang thứ hai « Exploration » để trống cho bước 7.\n",
+        "**Đầu vào → đầu ra:** câu hỏi gõ trong trình duyệt → `POST /ask` → câu trả lời + nguồn trên màn hình. "
+        "Script `check_front.py`: câu hỏi Q10, Q08, Q11 → `data/audit/essais_interface.json`.\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig),
+        "*Màu: xám = dữ liệu / màn hình, xanh dương = file chạy bằng lệnh `streamlit run`, xanh lá = module. Chữ "
+        "nghiêng màu xanh: dữ liệu đi qua mũi tên. Mũi tên giữa ApiClient và API là **mạng HTTP**: hai chương trình "
+        "riêng.*\n",
+
+        "## 3. Cây thư mục (file tạo hoặc sửa trong bước 6)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["app/streamlit_app.py (từ khung → code)", "điểm vào: cấu hình trang, menu 2 trang, thanh « État du système »"],
+            ["app/chat_page.py (mới)", "trang Chat: lịch sử, ô nhập, « Réponse en cours… », câu trả lời, nguồn"],
+            ["app/api_client.py (mới)", "ApiClient: gọi GET /stats, POST /ask; mọi lỗi → ApiError (câu tiếng Pháp)"],
+            ["app/formatting.py (mới)", "hàm thuần: tô [n], escape Markdown, nhãn nguồn, thời gian (dấu phẩy)"],
+            ["app/exploration_page.py (mới)", "trang Exploration: chỉ giữ chỗ cho bước 7"],
+            [".streamlit/config.toml (mới)", "chỉ mở trên máy này (127.0.0.1), tắt thống kê gửi về Streamlit"],
+            ["src/phishrag/api.py (sửa)", "thêm editeur, titre_document, url, contexte; /stats có modele_llm"],
+            ["src/phishrag/rag.py (sửa)", "LLM quá chậm → lỗi 503 có thông báo (trước: lỗi 500)"],
+            ["config.yaml (sửa), requirements.txt (sửa)", "mục frontend (thời gian chờ); thêm streamlit"],
+            ["scripts/check_front.py (mới)", "thử giao diện với API thật (AppTest) → essais_interface.json"],
+            ["tests/test_frontend.py (mới)", "17 test: văn bản, ApiClient + server HTTP thật, giao diện, quy tắc import"],
+            ["scripts/report_etape6.py (mới), report_code.py, build_report.py (sửa)", "4 PDF của bước 6"],
+        ], [44, 56], small=True),
+
+        "## 4. Từng class và hàm chính",
+        "### ApiClient (class, app/api_client.py)",
+        "**Vai trò:** nơi duy nhất nói chuyện với API. Biến mọi lỗi (API tắt, Ollama tắt, cơ sở dữ liệu rỗng…) thành "
+        "`ApiError` có hai câu: chuyện gì xảy ra (`titre`) và phải làm gì (`conseil`).",
+        methods_table([
+            ("ApiClient(base_url, ...)", "địa chỉ API, thời gian chờ", "—",
+             "địa chỉ lấy từ config.yaml (api) hoặc PHISHRAG_API_URL"),
+            ("stats()", "—", "dict", "GET /stats: số tài liệu, số đoạn, model (chờ tối đa 5 s)"),
+            ("ask(question, k)", "câu hỏi, K", "dict", "POST /ask; thêm duree_client_s (thời gian người dùng thấy)"),
+            ("error_for_status(code, detail)", "mã HTTP", "ApiError", "503 → Ollama; 409 → POST /index; 422 → câu hỏi"),
+        ]),
+        "**Được gọi bởi:** chat_page.py, streamlit_app.py, check_front.py. **Gọi đến:** thư viện `requests` (HTTP).\n",
+        "### chat_page.py (hàm, không có class)",
+        methods_table([
+            ("show()", "—", "—", "vẽ trang: thanh trượt K, nút xóa, lịch sử, ô nhập câu hỏi"),
+            ("ask(turn, k)", "lượt hỏi", "—", "st.spinner « Réponse en cours… » + ApiClient.ask; lưu câu trả lời"),
+            ("render_answer(r)", "dict của API", "—", "câu trả lời, khung từ chối, cảnh báo, thời gian, các nguồn"),
+            ("render_source(src)", "1 nguồn", "—", "st.expander: tài liệu, 2 tab (đoạn tìm được / LLM đã đọc), link"),
+            ("render_turn(turn, last)", "lượt hỏi", "—", "vẽ lại một lượt; lượt bị ngắt → « Réponse interrompue »"),
+        ]),
+        "### formatting.py (hàm thuần, test không cần Streamlit)",
+        methods_table([
+            ("answer_markdown(text, valid)", "câu trả lời", "str", "[n] đúng → xanh, sai → đỏ; « $ » được escape"),
+            ("escape_markdown / plain_block", "văn bản", "str", "hiện đúng như viết (dấu _, *, #, $ của tài liệu)"),
+            ("source_label(src)", "1 nguồn", "str", "« [n] file · trang · éditeur · cité / non cité »"),
+            ("timing_caption(r)", "dict", "str", "« Réponse en 22,7 s (recherche · LLM · tải model · tokens/s) »"),
+            ("document_link(src)", "1 nguồn", "str", "url của tài liệu; PDF thêm #page=N"),
+        ]),
+        "### streamlit_app.py và api.py (phần sửa)",
+        methods_table([
+            ("main()", "—", "—", "đọc config, tạo ApiClient, menu 2 trang (st.navigation), chạy trang"),
+            ("sidebar_state(client)", "ApiClient", "—", "thanh trái: API kết nối chưa, số tài liệu, model"),
+            ("cached_stats(url)", "địa chỉ", "dict", "GET /stats giữ 30 s (Streamlit chạy lại script mỗi lần bấm)"),
+            ("api.describe(passage)", "1 đoạn", "dict", "thêm editeur, titre_document, url từ sources.json"),
+        ]),
+
+        "## 5. Cách chạy",
+        pre(
+            "pip install -r requirements.txt                 # thêm streamlit (một lần)\n"
+            "# Terminal 1 (Ollama phải đang chạy, đã có gemma4:e4b)\n"
+            "python scripts/serve.py                         # API: http://127.0.0.1:8000\n"
+            "# Terminal 2, từ thư mục gốc của dự án (để đọc .streamlit/config.toml)\n"
+            "streamlit run app/streamlit_app.py              # giao diện: http://127.0.0.1:8501\n"
+            "python scripts/check_front.py                   # thử Q10, Q08, Q11 + API tắt (API phải chạy)\n"
+            "python -m pytest -q tests/test_frontend.py      # 17 test, không cần Ollama\n"
+            "python scripts/build_report.py --etape 6        # 4 file PDF của bước 6\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        "- Chọn **Streamlit** vì viết bằng Python, có sẵn hộp mở được cho nguồn và trang biểu đồ cho bước 7 "
+        "(so với Gradio và HTML/JS).",
+        "- Chọn **chỉ gọi API qua HTTP** vì fiche yêu cầu; model nặng ở lại trong API; giao diện khởi động nhanh.",
+        "- Chọn **tắt gatherUsageStats và mở ở 127.0.0.1** vì Streamlit mặc định gửi thống kê và mở cho cả mạng.",
+        "- Chọn **thêm éditeur / url trong API, không trong Chroma** vì đổi nhãn không cần index lại.",
+        "- Chọn **hiện « texte lu par le LLM »** vì với ngữ cảnh mở rộng, câu đúng có thể đến từ đoạn bên cạnh.",
+        "- Chọn **ApiError có lời khuyên** vì người dùng phải biết làm gì (mở API, mở Ollama, index).",
+        "- Chọn **AppTest + server HTTP thật trong test** vì kiểm tra cả giao diện lẫn mạng mà không cần Ollama.\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Comment l'interface trouve-t-elle l'API ?",
+             "Par l'adresse écrite dans config.yaml (127.0.0.1:8000). On peut la changer avec une variable "
+             "d'environnement.",
+             "Giao diện tìm API thế nào? — Theo địa chỉ trong config.yaml (127.0.0.1:8000). Có thể đổi bằng biến "
+             "môi trường."),
+            ("Pourquoi Streamlit relance-t-il le script ?",
+             "C'est son principe : à chaque clic, tout le script s'exécute. L'historique est gardé dans "
+             "st.session_state.",
+             "Sao Streamlit chạy lại script? — Đó là nguyên tắc của nó: mỗi lần bấm, cả script chạy lại. Lịch sử được "
+             "giữ trong st.session_state."),
+            ("Comment testez-vous l'interface sans navigateur ?",
+             "Avec AppTest de Streamlit : le test tape une question et lit ce que la page affiche. L'API tourne "
+             "dans un vrai serveur, avec un faux LLM.",
+             "Test giao diện không cần trình duyệt thế nào? — Bằng AppTest của Streamlit: test gõ câu hỏi và đọc "
+             "những gì trang hiển thị. API chạy trên server thật, với LLM giả."),
+            ("Que se passe-t-il si Ollama est arrêté ?",
+             "L'API répond 503. L'interface affiche « Le LLM local ne répond pas » et dit comment lancer Ollama.",
+             "Nếu Ollama tắt thì sao? — API trả lỗi 503. Giao diện hiện « Le LLM local ne répond pas » và cách mở "
+             "Ollama."),
+        ]),
+    ]
+    return "\n".join(L)

@@ -21,7 +21,7 @@ Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes répartie
 | 3 | Chunking et vectorisation | S2 | ✅ terminée — 18 configurations comparées (hit@K, 21 questions), passages + vecteurs dans `data/chunks/` |
 | 4 | Base vectorielle + API REST (FastAPI) | S3 | ✅ terminée — Chroma (comparée à numpy et FAISS), routes `POST /index`, `GET /stats`, `POST /search` |
 | 5 | Moteur de recherche et RAG | S3 | ✅ terminée — `POST /ask` (Ollama, gemma4:e4b), 2 tours de comparaison de LLM sur 22 questions, test final |
-| 6 | Front-end (chat + sources) | S4 | ⏳ à faire (`app/streamlit_app.py`) |
+| 6 | Front-end (chat + sources) | S4 | ✅ terminée — interface Streamlit (chat, sources sous chaque réponse), appelle seulement l'API ; page Exploration réservée à l'étape 7 |
 | 7 | Dataviz et analyse exploratoire | S4 | ⏳ à faire |
 | 8 | Finalisation, tests, évaluation, démo | S5 | ⏳ à faire |
 
@@ -136,6 +136,26 @@ python scripts/compare_rag.py                   # 1er tour : 2 LLM x 2 découpag
 python scripts/compare_rag.py --tour 2          # 2e tour : prompt v2, contexte élargi, qwen3.5 / gemma4 (~35 min)
 ```
 
+## Interface de chat (Étape 6)
+
+Une interface web **Streamlit** (`app/`) : on écrit une question, on lit la réponse avec ses citations [n], et sous
+la réponse, une boîte par source (fichier, page ou section, éditeur), qu'on ouvre pour lire le passage. L'interface
+garde l'historique de la page, affiche « Réponse en cours… » avec un chronomètre, le temps de réponse, et un message
+clair si l'API ou Ollama ne répondent pas. Elle **n'appelle que l'API** (`GET /stats`, `POST /ask`) : il faut
+lancer les deux, dans deux terminaux, depuis la racine du projet.
+
+```bash
+# Terminal 1 : l'API (Ollama doit être lancé, le modèle gemma4:e4b téléchargé)
+python scripts/serve.py                         # http://127.0.0.1:8000
+# Terminal 2 : l'interface
+streamlit run app/streamlit_app.py              # http://127.0.0.1:8501 (s'ouvre dans le navigateur)
+```
+
+Streamlit ne publie rien sur Internet : `.streamlit/config.toml` limite l'interface à cet ordinateur et coupe ses
+statistiques d'usage. Streamlit a été comparé à Gradio et à une page HTML/JS. Essais réels (Q10, Q08, Q11 hors
+corpus, API arrêtée, LLM arrêté) : [`data/audit/essais_interface.json`](data/audit/essais_interface.json)
+(`python scripts/check_front.py`, API lancée). La page « Exploration » est réservée aux graphiques de l'étape 7.
+
 ## Installation
 
 Prérequis : Python 3.11 ou plus récent, git. Testé sous Windows 11.
@@ -207,7 +227,7 @@ data/raw/            documents bruts (hors Git)      data/audit/          résul
 data/eval/           questions de validation         scripts/             téléchargement, audit, exports
 data/clean/          textes nettoyés (étape 2)       data/chroma/         base vectorielle (étape 4)
 data/chunks/         passages + vecteurs (étape 3)
-src/phishrag/        code du RAG (étapes 2 à 5)      app/                 interface (étapes 6-7)
+src/phishrag/        code du RAG (étapes 2 à 5)      app/                 interface Streamlit (étapes 6-7)
 tests/               tests pytest
 ```
 

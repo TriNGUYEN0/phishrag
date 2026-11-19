@@ -1,0 +1,352 @@
+{
+  "date": "2026-11-18T20:00:29",
+  "api": "http://127.0.0.1:8000",
+  "modele_llm": "gemma4:e4b",
+  "essais": [
+    {
+      "cas": "normal",
+      "id": "Q10",
+      "question": "Quel numéro peut-on appeler pour signaler une tentative d'hameçonnage à Info Escroqueries, et à quels horaires ?",
+      "barre_laterale": [
+        "API connectée"
+      ],
+      "duree_affichage_s": 28.91,
+      "duree_llm_s": 28.52,
+      "duree_chargement_s": 9.1,
+      "tokens_prompt": 1562,
+      "tokens_prompt_par_s": 117.9,
+      "tokens_reponse": 76,
+      "tokens_par_s": 19.29,
+      "reponse_api": "On peut contacter Info Escroqueries au 0 805 805 817 [1][3][4][5]. Cet appel est un numéro vert et gratuit depuis la France [1][3][4]. Le service est disponible du lundi au vendredi de 9h à 18h30 [1][3][4].",
+      "refus": false,
+      "citations": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "messages_info": [],
+      "avertissements": [],
+      "erreurs": [],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation).",
+        "Réponse en 28,9 s (recherche 0,35 s · LLM 28,5 s dont chargement du modèle 9,1 s · 19,3 tokens/s) — gemma4:e4b",
+        "titre de la partie : « Je suis victime, que faire ? Comment signaler les tentatives d’escroquerie sur internet ? » · format HTML · langue fr · similarité 0,90",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Victime d’hameçonnage, que faire ? » · format HTML · langue fr · similarité 0,89",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Si vous êtes victime d’une escroquerie en ligne ? » · format HTML · langue fr · similarité 0,89",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Je suis victime, que faire ? Comment signaler les tentatives d’escroquerie sur internet ? » · format HTML · langue fr · similarité 0,87",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « VICTIME » · format PDF · langue fr · similarité 0,87",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi)."
+      ],
+      "boites_sources": [
+        "**\\[1\\]** dgccrf\\_hameconnage\\-comment\\-faire\\_2026\\.html · section 2 · DGCCRF — Ministère de l'Économie \\(economie\\.gouv\\.fr\\) · :green[cité]",
+        "**\\[2\\]** cybermalveillance\\_que\\-faire\\-phishing\\_2026\\.html · section 6 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[3\\]** cnil\\_phishing\\-detecter\\-message\\-malveillant\\_2015\\.html · section 5 · CNIL · :green[cité]",
+        "**\\[4\\]** dgccrf\\_hameconnage\\-comment\\-faire\\_2026\\.html · section 2 · DGCCRF — Ministère de l'Économie \\(economie\\.gouv\\.fr\\) · :green[cité]",
+        "**\\[5\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 1 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :green[cité]"
+      ],
+      "exception": [],
+      "identique_tour2": true
+    },
+    {
+      "cas": "normal",
+      "id": "Q08",
+      "question": "Pourquoi SPF ne suffit-il pas à lui seul à empêcher l'usurpation d'un domaine de messagerie, et qu'ajoute DMARC ?",
+      "barre_laterale": [
+        "API connectée"
+      ],
+      "duree_affichage_s": 22.73,
+      "duree_llm_s": 22.51,
+      "duree_chargement_s": 0.02,
+      "tokens_prompt": 1468,
+      "tokens_prompt_par_s": 109.4,
+      "tokens_reponse": 110,
+      "tokens_par_s": 16.13,
+      "reponse_api": "Les mécanismes SPF, DKIM et DMARC ne protègent pas contre toutes les attaques utilisant la messagerie comme vecteur [2]. Par exemple, ils ne préviennent pas l'usurpation de l'identité de l'émetteur du courriel en amont du serveur SMTP d'envoi [2]. DMARC nécessite que le message ait satisfait aux validations SPF et/ou DKIM et que les noms de domaines correspondent pour aider les destinataires à déterminer la conformité du message [1][5].",
+      "refus": false,
+      "citations": [
+        2,
+        1,
+        5
+      ],
+      "messages_info": [],
+      "avertissements": [],
+      "erreurs": [],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation).",
+        "Réponse en 22,7 s (recherche 0,20 s · LLM 22,5 s · 16,1 tokens/s) — gemma4:e4b",
+        "titre de la partie : « Principe » · format HTML · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « 5.4 Protection contre les courriels illégitimes » · format PDF · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « 5.4 Protection contre les courriels illégitimes » · format PDF · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « A.2. Method Exclusion » · format TXT · langue en · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Principe » · format HTML · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi)."
+      ],
+      "boites_sources": [
+        "**\\[1\\]** wikipedia\\_dmarc\\_2026\\.html · section 2 · Wikipédia \\(contributeurs\\) · :green[cité]",
+        "**\\[2\\]** anssi\\_guide\\-interconnexion\\-internet\\_2020\\.pdf · page 48 · ANSSI · :green[cité]",
+        "**\\[3\\]** anssi\\_guide\\-interconnexion\\-internet\\_2020\\.pdf · page 48 · ANSSI · :gray[non cité]",
+        "**\\[4\\]** ietf\\_rfc9989\\-dmarc\\_2026\\.txt · section 14 · IETF / RFC Editor · :gray[non cité]",
+        "**\\[5\\]** wikipedia\\_dmarc\\_2026\\.html · section 2 · Wikipédia \\(contributeurs\\) · :green[cité]"
+      ],
+      "exception": [],
+      "identique_tour2": true
+    },
+    {
+      "cas": "normal",
+      "id": "Q11",
+      "question": "Selon le rapport « Cost of a Data Breach » d'IBM, quel est le coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage ?",
+      "barre_laterale": [
+        "API connectée"
+      ],
+      "duree_affichage_s": 19.25,
+      "duree_llm_s": 19.01,
+      "duree_chargement_s": 0.02,
+      "tokens_prompt": 1711,
+      "tokens_prompt_par_s": 104.8,
+      "tokens_reponse": 6,
+      "tokens_par_s": 16.24,
+      "reponse_api": "Je ne sais pas.",
+      "refus": true,
+      "citations": [],
+      "messages_info": [
+        "**Pas de réponse dans le corpus.** L'assistant dit qu'il ne sait pas au lieu d'inventer."
+      ],
+      "avertissements": [],
+      "erreurs": [],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation).",
+        "Réponse en 19,2 s (recherche 0,21 s · LLM 19,0 s · 16,2 tokens/s) — gemma4:e4b",
+        "5 passages ont été lus ; aucun ne contient la réponse.",
+        "titre de la partie : « LES INFRACTIONS » · format PDF · langue fr · similarité 0,87",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « LES INFRACTIONS » · format PDF · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « LES INFRACTIONS » · format PDF · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « En fonction du cas d’espèce, les infractions suivantes peuvent être retenues : » · format HTML · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « En fonction du cas d’espèce, les infractions suivantes peuvent être retenues : » · format HTML · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi)."
+      ],
+      "boites_sources": [
+        "**\\[1\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 2 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[2\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 2 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[3\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 2 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[4\\]** cybermalveillance\\_que\\-faire\\-phishing\\_2026\\.html · section 7 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[5\\]** cybermalveillance\\_que\\-faire\\-phishing\\_2026\\.html · section 7 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]"
+      ],
+      "exception": [],
+      "identique_tour2": true
+    },
+    {
+      "cas": "api_arretee",
+      "id": "Q10",
+      "question": "Quel numéro peut-on appeler pour signaler une tentative d'hameçonnage à Info Escroqueries, et à quels horaires ?",
+      "barre_laterale": [
+        "**L'API PhishRAG ne répond pas (http://127.0.0.1:61334).**  \nLancez-la dans un autre terminal : python scripts/serve.py"
+      ],
+      "duree_affichage_s": 4.09,
+      "duree_llm_s": null,
+      "duree_chargement_s": null,
+      "tokens_prompt": null,
+      "tokens_prompt_par_s": null,
+      "tokens_reponse": null,
+      "tokens_par_s": null,
+      "reponse_api": null,
+      "refus": null,
+      "citations": null,
+      "messages_info": [],
+      "avertissements": [],
+      "erreurs": [
+        "**L'API PhishRAG ne répond pas (http://127.0.0.1:61334).**  \nLancez-la dans un autre terminal : python scripts/serve.py"
+      ],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation)."
+      ],
+      "boites_sources": [],
+      "exception": []
+    },
+    {
+      "cas": "repetee",
+      "id": "Q10",
+      "question": "Quel numéro peut-on appeler pour signaler une tentative d'hameçonnage à Info Escroqueries, et à quels horaires ?",
+      "barre_laterale": [
+        "API connectée"
+      ],
+      "duree_affichage_s": 7.75,
+      "duree_llm_s": 7.48,
+      "duree_chargement_s": 0.02,
+      "tokens_prompt": 1562,
+      "tokens_prompt_par_s": 4786.7,
+      "tokens_reponse": 84,
+      "tokens_par_s": 17.46,
+      "reponse_api": "On peut contacter Info Escroqueries au 0 805 805 817 [1][3][4][5]. Ce numéro est un numéro vert, ce qui signifie que l'appel est gratuit depuis la France [1][3][4]. Le service est disponible du lundi au vendredi de 9h à 18h30 [1][3][4].",
+      "refus": false,
+      "citations": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "messages_info": [],
+      "avertissements": [],
+      "erreurs": [],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation).",
+        "Réponse en 7,7 s (recherche 0,24 s · LLM 7,5 s · 17,5 tokens/s) — gemma4:e4b",
+        "titre de la partie : « Je suis victime, que faire ? Comment signaler les tentatives d’escroquerie sur internet ? » · format HTML · langue fr · similarité 0,90",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Victime d’hameçonnage, que faire ? » · format HTML · langue fr · similarité 0,89",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Si vous êtes victime d’une escroquerie en ligne ? » · format HTML · langue fr · similarité 0,89",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Je suis victime, que faire ? Comment signaler les tentatives d’escroquerie sur internet ? » · format HTML · langue fr · similarité 0,87",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « VICTIME » · format PDF · langue fr · similarité 0,87",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi)."
+      ],
+      "boites_sources": [
+        "**\\[1\\]** dgccrf\\_hameconnage\\-comment\\-faire\\_2026\\.html · section 2 · DGCCRF — Ministère de l'Économie \\(economie\\.gouv\\.fr\\) · :green[cité]",
+        "**\\[2\\]** cybermalveillance\\_que\\-faire\\-phishing\\_2026\\.html · section 6 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[3\\]** cnil\\_phishing\\-detecter\\-message\\-malveillant\\_2015\\.html · section 5 · CNIL · :green[cité]",
+        "**\\[4\\]** dgccrf\\_hameconnage\\-comment\\-faire\\_2026\\.html · section 2 · DGCCRF — Ministère de l'Économie \\(economie\\.gouv\\.fr\\) · :green[cité]",
+        "**\\[5\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 1 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :green[cité]"
+      ],
+      "exception": [],
+      "identique_tour2": false
+    },
+    {
+      "cas": "repetee",
+      "id": "Q08",
+      "question": "Pourquoi SPF ne suffit-il pas à lui seul à empêcher l'usurpation d'un domaine de messagerie, et qu'ajoute DMARC ?",
+      "barre_laterale": [
+        "API connectée"
+      ],
+      "duree_affichage_s": 9.51,
+      "duree_llm_s": 8.98,
+      "duree_chargement_s": 0.01,
+      "tokens_prompt": 1468,
+      "tokens_prompt_par_s": 3165.5,
+      "tokens_reponse": 125,
+      "tokens_par_s": 19.9,
+      "reponse_api": "Les mécanismes SPF, DKIM et DMARC ne protègent pas contre certaines attaques utilisant la messagerie comme vecteur d'attaque [2]. Par exemple, ils ne protègent pas contre l'usurpation de l'identité de l'émetteur du courriel en amont du serveur SMTP d'envoi [2]. DMARC nécessite que le message ait satisfait aux validations SPF et/ou DKIM et que les noms de domaines correspondent pour aider les destinataires à déterminer si le message est conforme à ce qu'ils connaissent de l'expéditeur [1][5].",
+      "refus": false,
+      "citations": [
+        2,
+        1,
+        5
+      ],
+      "messages_info": [],
+      "avertissements": [],
+      "erreurs": [],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation).",
+        "Réponse en 9,5 s (recherche 0,50 s · LLM 9,0 s · 19,9 tokens/s) — gemma4:e4b",
+        "titre de la partie : « Principe » · format HTML · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « 5.4 Protection contre les courriels illégitimes » · format PDF · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « 5.4 Protection contre les courriels illégitimes » · format PDF · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « A.2. Method Exclusion » · format TXT · langue en · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « Principe » · format HTML · langue fr · similarité 0,85",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi)."
+      ],
+      "boites_sources": [
+        "**\\[1\\]** wikipedia\\_dmarc\\_2026\\.html · section 2 · Wikipédia \\(contributeurs\\) · :green[cité]",
+        "**\\[2\\]** anssi\\_guide\\-interconnexion\\-internet\\_2020\\.pdf · page 48 · ANSSI · :green[cité]",
+        "**\\[3\\]** anssi\\_guide\\-interconnexion\\-internet\\_2020\\.pdf · page 48 · ANSSI · :gray[non cité]",
+        "**\\[4\\]** ietf\\_rfc9989\\-dmarc\\_2026\\.txt · section 14 · IETF / RFC Editor · :gray[non cité]",
+        "**\\[5\\]** wikipedia\\_dmarc\\_2026\\.html · section 2 · Wikipédia \\(contributeurs\\) · :green[cité]"
+      ],
+      "exception": [],
+      "identique_tour2": false
+    },
+    {
+      "cas": "repetee",
+      "id": "Q11",
+      "question": "Selon le rapport « Cost of a Data Breach » d'IBM, quel est le coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage ?",
+      "barre_laterale": [
+        "API connectée"
+      ],
+      "duree_affichage_s": 3.69,
+      "duree_llm_s": 3.16,
+      "duree_chargement_s": 0.01,
+      "tokens_prompt": 1711,
+      "tokens_prompt_par_s": 3892.6,
+      "tokens_reponse": 6,
+      "tokens_par_s": 13.84,
+      "reponse_api": "Je ne sais pas.",
+      "refus": true,
+      "citations": [],
+      "messages_info": [
+        "**Pas de réponse dans le corpus.** L'assistant dit qu'il ne sait pas au lieu d'inventer."
+      ],
+      "avertissements": [],
+      "erreurs": [],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation).",
+        "Réponse en 3,7 s (recherche 0,51 s · LLM 3,2 s · 13,8 tokens/s) — gemma4:e4b",
+        "5 passages ont été lus ; aucun ne contient la réponse.",
+        "titre de la partie : « LES INFRACTIONS » · format PDF · langue fr · similarité 0,87",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « LES INFRACTIONS » · format PDF · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « LES INFRACTIONS » · format PDF · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « En fonction du cas d’espèce, les infractions suivantes peuvent être retenues : » · format HTML · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi).",
+        "titre de la partie : « En fonction du cas d’espèce, les infractions suivantes peuvent être retenues : » · format HTML · langue fr · similarité 0,86",
+        "Le passage trouvé et ses voisins de la même page ou section (contexte élargi)."
+      ],
+      "boites_sources": [
+        "**\\[1\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 2 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[2\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 2 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[3\\]** cybermalveillance\\_fiche\\-reflexe\\-hameconnage\\_2026\\.pdf · page 2 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[4\\]** cybermalveillance\\_que\\-faire\\-phishing\\_2026\\.html · section 7 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]",
+        "**\\[5\\]** cybermalveillance\\_que\\-faire\\-phishing\\_2026\\.html · section 7 · Cybermalveillance\\.gouv\\.fr \\(GIP ACYMA\\) · :gray[non cité]"
+      ],
+      "exception": [],
+      "identique_tour2": true
+    },
+    {
+      "cas": "llm_arrete",
+      "id": "Q10",
+      "question": "Quel numéro peut-on appeler pour signaler une tentative d'hameçonnage à Info Escroqueries, et à quels horaires ?",
+      "barre_laterale": [
+        "API connectée"
+      ],
+      "duree_affichage_s": 4.38,
+      "duree_llm_s": null,
+      "duree_chargement_s": null,
+      "tokens_prompt": null,
+      "tokens_prompt_par_s": null,
+      "tokens_reponse": null,
+      "tokens_par_s": null,
+      "reponse_api": null,
+      "refus": null,
+      "citations": null,
+      "messages_info": [],
+      "avertissements": [],
+      "erreurs": [
+        "**Le LLM local ne répond pas.**  \nLancez Ollama (l'application, ou « ollama serve » dans un terminal), puis posez la question à nouveau."
+      ],
+      "legendes": [
+        "Questions sur l'hameçonnage : les réponses viennent uniquement des documents du corpus, avec leurs sources. Chaque question est traitée seule (pas de mémoire de la conversation).",
+        "Détail : serveur LLM injoignable (http://localhost:1234/v1) : lancer LM Studio"
+      ],
+      "boites_sources": [],
+      "exception": []
+    }
+  ]
+}

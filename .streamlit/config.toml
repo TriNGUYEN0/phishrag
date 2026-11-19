@@ -1,0 +1,11 @@
+# Réglages de Streamlit (étape 6), lus automatiquement quand on lance « streamlit run » depuis la racine du projet.
+
+[server]
+address = "127.0.0.1"   # interface visible seulement sur cet ordinateur (par défaut : toutes les interfaces réseau)
+port = 8501
+
+[browser]
+gatherUsageStats = false   # par défaut, Streamlit envoie des statistiques d'usage sur Internet : projet 100 % local
+
+[client]
+toolbarMode = "minimal"    # cache le bouton « Deploy » (publication sur le cloud de Streamlit)

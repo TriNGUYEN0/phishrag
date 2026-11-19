@@ -79,6 +79,13 @@ api:
   port: 8000
   prechargement_modele: true  # charger le modèle d'embedding au démarrage (sinon 1re recherche ~10 s)
 
+# --- Étape 6 : front-end (Streamlit, app/streamlit_app.py) ---
+# Adresse de l'API : section api ci-dessus (ou variable PHISHRAG_API_URL).
+# Port, adresse locale et statistiques d'usage de Streamlit : fichier .streamlit/config.toml.
+frontend:
+  delai_stats_s: 5          # GET /stats répond en moins d'une seconde ; au-delà, l'API est considérée absente
+  delai_reponse_s: 600      # POST /ask : ~20 s par question sur CPU, plus le chargement du LLM au 1er appel
+
 # --- Étape 5 : recherche et génération ---
 retrieval:
   top_k: 5                  # K par défaut de POST /search (et du RAG à l'étape 5)

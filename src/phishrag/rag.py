@@ -244,8 +244,11 @@ class LLMClient:
                 return self._ollama(httpx, messages, start)
             return self._openai_compatible(httpx, messages, start)
         except httpx.ConnectError as exc:
+            server = "Ollama (ollama serve)" if self.provider == "ollama" else "LM Studio"
             raise LLMUnavailableError(
-                f"serveur LLM injoignable ({self.settings['base_url']}) : lancer Ollama (ollama serve)") from exc
+                f"serveur LLM injoignable ({self.settings['base_url']}) : lancer {server}") from exc
+        except httpx.TimeoutException as exc:  # otherwise FastAPI answers a bare "500 Internal Server Error"
+            raise LLMUnavailableError(f"le LLM n'a pas répondu en {self.timeout} s") from exc
         except httpx.HTTPStatusError as exc:
             raise LLMUnavailableError(f"erreur du serveur LLM : {exc.response.text[:300]}") from exc
 
