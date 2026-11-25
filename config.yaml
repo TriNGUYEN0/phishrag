@@ -85,6 +85,26 @@ api:
 frontend:
   delai_stats_s: 5          # GET /stats répond en moins d'une seconde ; au-delà, l'API est considérée absente
   delai_reponse_s: 600      # POST /ask : ~20 s par question sur CPU, plus le chargement du LLM au 1er appel
+  delai_analyse_s: 120      # GET /analyse/... : 1er calcul 2 s (corpus) à 20 s (projection), ensuite gardé en mémoire
+
+# --- Étape 7 : dataviz et mode analytique (src/phishrag/analytics.py, GET /analyse/...) ---
+analyse:
+  # Mots-clés « stratégiques » du thème (fiche de l'étape 7), comptés dans chaque document de data/clean/.
+  # Expressions régulières, insensibles à la casse ; français ET anglais (6 documents sont en anglais).
+  mots_cles:
+    "hameçonnage / phishing": 'hame[çc]onn\w*|phish\w*'
+    "courriel / e-mail": '\bcourriels?\b|\be-?mails?\b'
+    "SPF": '\bspf\b'
+    "DKIM": '\bdkim\b'
+    "DMARC": '\bdmarc\b'
+    "mot de passe": '\bmots? de passe\b|\bpasswords?\b'
+    "pièce jointe": 'pi[èe]ces? jointes?|\battachments?\b'
+    "lien / URL": '\bliens?\b|\blinks?\b|\burls?\b'
+    "usurpation / spoofing": '\busurp\w*|\bspoof\w*'
+    "ingénierie sociale": 'ing[ée]nierie sociale|social engineering'
+    "signalement": '\bsignal(?:er|ez|ement|ements|é|ée|és|ées)\b'   # pas « report » : dans les RFC DMARC, ce sont des rapports entre serveurs
+    "virement": '\bvirements?\b|\bwire transfers?\b'
+    "double authentification": 'multi-?facteurs?|double authentification|two-factor|\b2fa\b|\bmfa\b'
 
 # --- Étape 5 : recherche et génération ---
 retrieval:

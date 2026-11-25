@@ -185,6 +185,15 @@ class VectorStore:
             **self.info(),
         }
 
+    def all_passages(self, vectors: bool = False) -> dict:
+        """Every passage of the base: ids, texts, metadata (and vectors if asked), for the analyses of Étape 7."""
+        include = ["metadatas", "documents"] + (["embeddings"] if vectors else [])
+        got = self._collection().get(include=include)
+        out = {"ids": got["ids"], "textes": got["documents"], "metadatas": got["metadatas"]}
+        if vectors:
+            out["vecteurs"] = np.asarray(got["embeddings"], dtype=np.float32)
+        return out
+
     # -- step 3 of the course example: query ------------------------------ #
     def check_model(self, model_name: str, dimension: int | None = None) -> None:
         """Raise ModelMismatchError if the question is not vectorised like the passages."""

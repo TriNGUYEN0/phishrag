@@ -19,6 +19,7 @@ Where the content is written:
     report_etape4.py     Étape 4 report, Vietnamese version, aide-mémoire, architecture diagram
     report_etape5.py     Étape 5 report, Vietnamese version, aide-mémoire, LLM comparison chart
     report_etape6.py     Étape 6 report, Vietnamese version, aide-mémoire, screenshots of the interface
+    report_etape7.py     Étape 7 report, Vietnamese version, aide-mémoire, screenshots of the Exploration page
     report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
@@ -676,6 +677,9 @@ ETAPE_VI = {
     6: "Bước 6 — Giao diện chat (Streamlit, so sánh với Gradio / HTML-JS): chỉ gọi API (GET /stats, POST /ask), "
        "câu trả lời có [n], mỗi nguồn một hộp (file, trang, nhà xuất bản), thông báo lỗi rõ; trang Exploration "
        "để trống cho bước 7.",
+    7: "Bước 7 — Dataviz và chế độ phân tích: trang Exploration (4 phần: corpus, vector 2D, đánh giá, một câu hỏi), "
+       "biểu đồ Altair (so sánh với Plotly / Matplotlib), 3 route GET /analyse; API chạy không cần Internet "
+       "(sửa việc gọi Hugging Face).",
 }
 FILE_VI = {
     "1_": "báo cáo cho giảng viên (tiếng Pháp B1)",
@@ -705,6 +709,18 @@ FIGURE_VI = {
     "rapport_q10.png": "ảnh Q10 đã cắt gọn, dùng trong báo cáo",
     "rapport_q11.png": "ảnh Q11 đã cắt gọn, dùng trong báo cáo",
     "rapport_erreurs.png": "hai thông báo lỗi (API tắt, LLM tắt), dùng trong báo cáo",
+    "code_etape7_flux.png": "sơ đồ luồng dữ liệu của code bước 7",
+    "exploration_corpus.png": "ảnh chụp phần Corpus (toàn trang): chỉ số, nhà xuất bản, định dạng, độ dài, từ khóa",
+    "exploration_vecteurs.png": "ảnh chụp phần Vecteurs (2D): đám mây điểm ACP, màu theo ngôn ngữ",
+    "exploration_evaluation.png": "ảnh chụp phần Évaluation: hit@K bước 3, LLM bước 5",
+    "exploration_question.png": "ảnh chụp phần Une question: độ tương đồng các đoạn, đoạn được trích",
+    "rapport_editeurs.png": "cắt gọn: số đoạn theo nhà xuất bản (màu = ngôn ngữ)",
+    "rapport_formats.png": "cắt gọn: tài liệu và đoạn theo định dạng",
+    "rapport_tailles.png": "cắt gọn: biểu đồ phân bố độ dài đoạn",
+    "rapport_mots_cles.png": "cắt gọn: bản đồ nhiệt từ khóa × tài liệu (trên 1 000 từ)",
+    "rapport_vecteurs.png": "cắt gọn: đám mây điểm ACP",
+    "rapport_evaluation.png": "cắt gọn: hai biểu đồ đánh giá",
+    "rapport_question.png": "cắt gọn: phân tích câu hỏi Q15",
 }
 
 
@@ -745,7 +761,7 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6], help="étapes (défaut : toutes)")
+    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6, 7], help="étapes (défaut : toutes)")
     parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
     args = parser.parse_args()
     kinds = set(args.doc)
@@ -770,6 +786,9 @@ def main() -> int:
         elif etape == 6:
             from report_etape6 import etape6_docs
             docs += etape6_docs(kinds)
+        elif etape == 7:
+            from report_etape7 import etape7_docs
+            docs += etape7_docs(kinds)
         else:
             print(f"Étape {etape} : pas encore de documents")
     for name, md_text, footer, chars, max_pages in docs:

@@ -64,7 +64,13 @@ class Embedder:
             from sentence_transformers import SentenceTransformer
 
             start = time.perf_counter()
-            self._model = SentenceTransformer(self.model_name, device=self.device)
+            # Local copy first: without local_files_only, the library asks huggingface.co at EVERY start
+            # whether the model changed, and fails when there is no network (measured, Étape 7).
+            # The download happens only if the model was never downloaded on this computer.
+            try:
+                self._model = SentenceTransformer(self.model_name, device=self.device, local_files_only=True)
+            except OSError:
+                self._model = SentenceTransformer(self.model_name, device=self.device)
             # MiniLM is limited to 128 tokens by construction; bge-m3 accepts 8 192 but our
             # passages are <= 800 characters (~250 tokens): 512 is enough and much faster.
             self._model.max_seq_length = min(self._model.max_seq_length or 512, self.max_seq_length)

@@ -1007,3 +1007,120 @@ def code_etape6() -> str:
         ]),
     ]
     return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 7
+# --------------------------------------------------------------------------- #
+def code_etape7() -> str:
+    fig = flow_diagram([
+        [("Chroma (data/chroma/)", "văn bản, metadata, vector", "data"),
+         ("data/clean/ + sources.json", "văn bản sạch, nhà xuất bản", "data"),
+         ("data/eval/*.json", "kết quả bước 3 và 5", "data")],
+        [("analytics.py", "corpus_overview · keyword_counts · projection_2d · evaluation_summary", "module")],
+        [("API: GET /analyse/...", "Services.analyse: tính 1 lần, giữ lại, xóa khi POST /index", "module")],
+        [("ApiClient.analyse / search", "HTTP + JSON (giao diện không import code RAG)", "module")],
+        [("exploration_page.py", "4 phần: Corpus · Vecteurs · Évaluation · Une question", "script")],
+        [("charts.py (Altair)", "1 hàm = 1 biểu đồ, có chú thích + bảng dữ liệu", "module")],
+    ], "code_etape7_flux", etape=7,
+        labels=["đọc dữ liệu", "dict (JSON)", "HTTP", "pandas DataFrame", "alt.Chart"])
+    L = [
+        "# Cấu trúc code — Bước 7 (Étape 7): dataviz và chế độ phân tích",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Bước 7 điền trang **« Exploration »** (chế độ phân tích) bên cạnh trang Chat. Module mới `analytics.py` tính "
+        "các chỉ số từ cơ sở dữ liệu Chroma, văn bản sạch và file kết quả; API trả chúng qua ba route `GET /analyse/...`; "
+        "giao diện vẽ biểu đồ Altair (file `charts.py`). Ngoài ra: model embedding được đọc từ đĩa (không gọi "
+        "Hugging Face nữa) và biểu tượng trang là file trên máy → chạy được **không cần Internet**.\n",
+        "**Đầu vào → đầu ra:** Chroma + `data/clean/` + `data/eval/*.json` → JSON của API → 4 phần với 9 biểu đồ trên "
+        "trang Exploration.\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+
+        "## 3. Cây thư mục (file tạo hoặc sửa trong bước 7)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["src/phishrag/analytics.py (mới)", "tính chỉ số: tài liệu, độ dài đoạn, từ khóa, ACP 2 chiều, kết quả bước 3/5"],
+            ["src/phishrag/api.py (sửa)", "3 route GET /analyse/...; Services.analyse (bộ nhớ đệm); documents_info"],
+            ["src/phishrag/vectorstore.py (sửa)", "VectorStore.all_passages: đọc mọi đoạn (văn bản, metadata, vector)"],
+            ["src/phishrag/embeddings.py (sửa)", "local_files_only=True trước: không gọi Hugging Face khi model đã có"],
+            ["app/exploration_page.py (từ khung → code)", "4 phần, chỉ tính phần đang chọn; bảng dữ liệu dưới mỗi biểu đồ"],
+            ["app/charts.py (mới)", "9 hàm biểu đồ Altair; màu theo vai trò (fr xanh, en cam, xám)"],
+            ["app/api_client.py, streamlit_app.py (sửa)", "ApiClient.analyse, search; biểu tượng favicon.png trên máy"],
+            ["app/favicon.png (mới)", "biểu tượng tab (trước: tải từ fonts.gstatic.com)"],
+            ["config.yaml (sửa)", "analyse.mots_cles (13 từ khóa), frontend.delai_analyse_s"],
+            ["requirements.txt (sửa)", "khai báo altair, pandas (đã cài cùng streamlit)"],
+            ["data/audit/verification_hors_ligne.json (mới)", "kết quả kiểm tra không Internet: trước / sau"],
+            ["tests/test_analytics.py (mới), test_frontend.py (sửa)", "10 + 5 test mới"],
+            ["scripts/report_etape7.py (mới), report_code.py, build_report.py (sửa)", "4 PDF của bước 7"],
+        ], [44, 56], small=True),
+
+        "## 4. Từng hàm chính",
+        "### analytics.py (hàm thuần, trả về dict JSON)",
+        methods_table([
+            ("corpus_overview(passages, info)", "mọi đoạn", "dict", "mỗi tài liệu 1 dòng (nhà xuất bản, định dạng, ngôn ngữ, số đoạn) + độ dài từng đoạn"),
+            ("keyword_counts(clean, keywords)", "data/clean/", "dict", "số lần mỗi từ khóa trong mỗi tài liệu, và trên 1 000 từ"),
+            ("projection_2d(vectors, ...)", "4 613 × 768", "dict", "ACP bằng numpy (SVD): x, y + % khác biệt mỗi trục"),
+            ("evaluation_summary(eval_dir)", "data/eval/", "dict", "18 cấu hình bước 3, các tổ hợp LLM bước 5, cái được chọn"),
+        ]),
+        "**Được gọi bởi:** `Services.analyse` (api.py), report_etape7.py. **Gọi đến:** numpy, json, re.\n",
+        "### api.py: Services.analyse và 3 route",
+        methods_table([
+            ("Services.analyse(kind)", "corpus | projection", "dict", "tính lần đầu (1,5 s / 19 s), giữ lại; POST /index xóa"),
+            ("GET /analyse/corpus", "—", "JSON", "409 nếu cơ sở dữ liệu rỗng"),
+            ("GET /analyse/projection", "—", "JSON", "4 613 điểm (~1,3 Mo)"),
+            ("GET /analyse/evaluation", "—", "JSON", "đọc file kết quả, không cần Chroma"),
+        ]),
+        "### exploration_page.py và charts.py",
+        methods_table([
+            ("show()", "—", "—", "tiêu đề + st.segmented_control chọn 1 trong 4 phần"),
+            ("view_corpus()", "—", "—", "4 chỉ số + 5 biểu đồ (nhà xuất bản, định dạng, độ dài, từ khóa ×2)"),
+            ("view_vectors() / view_evaluation()", "—", "—", "đám mây điểm ACP; hit@K bước 3 + LLM bước 5"),
+            ("view_question()", "—", "—", "câu hỏi từ chat (có [n]) hoặc POST /search không LLM → điểm tương đồng"),
+            ("charts.*(df)", "DataFrame", "alt.Chart", "một biểu đồ; test kiểm tra loại biểu đồ và màu"),
+        ]),
+        "### embeddings.py: Embedder.model (sửa)",
+        "Đọc model với `local_files_only=True`; nếu model chưa có trên máy (`OSError`) thì mới tải về. Trước đây, mỗi lần "
+        "khởi động thư viện hỏi huggingface.co, và **không có Internet thì không tải được model**.\n",
+
+        "## 5. Cách chạy",
+        pre(
+            "python scripts/serve.py                         # API (terminal 1)\n"
+            "streamlit run app/streamlit_app.py              # giao diện (terminal 2) → trang Exploration\n"
+            "curl http://127.0.0.1:8000/analyse/corpus       # thử một route mới\n"
+            "python -m pytest -q tests/test_analytics.py tests/test_frontend.py   # 31 test, không cần Ollama\n"
+            "python scripts/build_report.py --etape 7        # 4 file PDF (đọc cơ sở dữ liệu thật, ~25 s)\n"
+            "# Thử không Internet: tắt Wi-Fi, mở Ollama, chạy 2 lệnh đầu, hỏi một câu, mở Exploration\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        "- Chọn **Altair** vì tương tác, đã cài cùng Streamlit, vẽ được bản đồ nhiệt và đám mây điểm (so với Plotly, "
+        "Matplotlib, st.bar_chart).",
+        "- Chọn **dữ liệu qua API** vì giao diện không được import code RAG; API tính một lần rồi giữ lại.",
+        "- Chọn **ACP (numpy)** thay vì t-SNE / UMAP vì không cần thư viện, kết quả luôn giống nhau, trục có ý nghĩa.",
+        "- Chọn **đếm từ khóa trong data/clean/** vì các đoạn chồng nhau 60 ký tự (đếm hai lần).",
+        "- Chọn **trên 1 000 từ** cho bản đồ nhiệt vì RFC dài sẽ luôn thắng nếu đếm số lần.",
+        "- Chọn **cột thay vì biểu đồ tròn**, **mỗi màu một vai trò**, **một trục mỗi biểu đồ** (quy tắc đọc biểu đồ).",
+        "- Chọn **local_files_only=True** thay vì HF_HUB_OFFLINE=1 vì vẫn tải được model lần đầu trên máy mới.\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Pourquoi une projection ACP et pas t-SNE ?",
+             "L'ACP tient en quelques lignes de numpy, donne toujours le même résultat, et chaque axe dit quelle part "
+             "des différences il montre. t-SNE sépare mieux les groupes, mais change selon les réglages.",
+             "Sao dùng ACP mà không t-SNE? — ACP chỉ vài dòng numpy, kết quả luôn giống nhau, mỗi trục cho biết phần "
+             "khác biệt nó thể hiện. t-SNE tách nhóm tốt hơn nhưng thay đổi theo tham số."),
+            ("Pourquoi la projection est-elle lente la première fois ?",
+             "L'API lit les 4 613 vecteurs dans Chroma (19 s). Ensuite le résultat est gardé en mémoire.",
+             "Sao lần đầu chậm? — API đọc 4 613 vector trong Chroma (19 giây). Sau đó kết quả được giữ lại."),
+            ("Comment l'interface reçoit-elle les données ?",
+             "Par trois routes GET /analyse de l'API. L'interface n'importe pas le code du RAG.",
+             "Giao diện nhận dữ liệu thế nào? — Qua ba route GET /analyse của API. Giao diện không import code RAG."),
+            ("Comment évitez-vous Internet ?",
+             "Le modèle est lu sur le disque d'abord, et l'icône de la page est un fichier local. Je l'ai vérifié avec "
+             "un proxy qui refuse tout.",
+             "Làm sao tránh Internet? — Model đọc từ đĩa trước, biểu tượng trang là file trên máy. Đã kiểm tra bằng "
+             "proxy chặn mọi kết nối."),
+        ]),
+    ]
+    return "\n".join(L)

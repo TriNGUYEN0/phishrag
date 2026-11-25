@@ -68,12 +68,14 @@ def error_for_status(status: int, detail: str, base_url: str) -> ApiError:
 
 
 class ApiClient:
-    """The two routes used by the interface: GET /stats (state of the base) and POST /ask (chat)."""
+    """Routes used by the interface: GET /stats, POST /ask (chat), POST /search and GET /analyse/... (Étape 7)."""
 
-    def __init__(self, base_url: str, timeout_stats_s: float = 5, timeout_ask_s: float = 600):
+    def __init__(self, base_url: str, timeout_stats_s: float = 5, timeout_ask_s: float = 600,
+                 timeout_analyse_s: float = 120):
         self.base_url = base_url.rstrip("/")
         self.timeout_stats_s = timeout_stats_s
         self.timeout_ask_s = timeout_ask_s
+        self.timeout_analyse_s = timeout_analyse_s
 
     def _request(self, method: str, route: str, timeout: float, **kwargs) -> dict:
         try:
@@ -100,3 +102,11 @@ class ApiClient:
         body = self._request("POST", "/ask", self.timeout_ask_s, json=payload)
         body["duree_client_s"] = round(time.perf_counter() - start, 2)
         return body
+
+    def search(self, question: str, k: int) -> dict:
+        """POST /search: the K closest passages and their scores, without the LLM (analytic mode, < 1 s)."""
+        return self._request("POST", "/search", self.timeout_stats_s * 6, json={"question": question, "k": k})
+
+    def analyse(self, kind: str) -> dict:
+        """GET /analyse/corpus | projection | evaluation (Étape 7). The first call can take ~20 s."""
+        return self._request("GET", f"/analyse/{kind}", self.timeout_analyse_s)

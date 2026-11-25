@@ -57,15 +57,17 @@ def sidebar_state(client: ApiClient) -> None:
 
 def main() -> None:
     cfg = get_config()
-    st.set_page_config(page_title="PhishRAG", page_icon=":material/phishing:", layout="centered")
+    # Local icon file: with page_icon=":material/phishing:", Streamlit downloads the icon from
+    # fonts.gstatic.com (seen with the network cut, Étape 7).
+    st.set_page_config(page_title="PhishRAG", page_icon=str(ROOT / "app" / "favicon.png"), layout="centered")
     front = cfg["frontend"]
-    client = ApiClient(api_url(cfg), front["delai_stats_s"], front["delai_reponse_s"])
+    client = ApiClient(api_url(cfg), front["delai_stats_s"], front["delai_reponse_s"], front["delai_analyse_s"])
     st.session_state["client"] = client
     st.session_state.setdefault("top_k", cfg["retrieval"]["top_k"])
 
     page = st.navigation([
         st.Page(chat_page.show, title="Chat", icon=":material/chat:", url_path="chat", default=True),
-        st.Page(exploration_page.show, title="Exploration (étape 7)", icon=":material/bar_chart:",
+        st.Page(exploration_page.show, title="Exploration", icon=":material/bar_chart:",
                 url_path="exploration"),
     ])
     sidebar_state(client)

@@ -22,7 +22,7 @@ Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes répartie
 | 4 | Base vectorielle + API REST (FastAPI) | S3 | ✅ terminée — Chroma (comparée à numpy et FAISS), routes `POST /index`, `GET /stats`, `POST /search` |
 | 5 | Moteur de recherche et RAG | S3 | ✅ terminée — `POST /ask` (Ollama, gemma4:e4b), 2 tours de comparaison de LLM sur 22 questions, test final |
 | 6 | Front-end (chat + sources) | S4 | ✅ terminée — interface Streamlit (chat, sources sous chaque réponse), appelle seulement l'API ; page Exploration réservée à l'étape 7 |
-| 7 | Dataviz et analyse exploratoire | S4 | ⏳ à faire |
+| 7 | Dataviz et analyse exploratoire | S4 | ✅ terminée — page Exploration (mode analytique) : corpus, vecteurs en 2D, évaluation, analyse d'une question ; routes `GET /analyse/...` ; fonctionne sans Internet |
 | 8 | Finalisation, tests, évaluation, démo | S5 | ⏳ à faire |
 
 ## Le corpus (Étape 1)
@@ -154,7 +154,31 @@ streamlit run app/streamlit_app.py              # http://127.0.0.1:8501 (s'ouvre
 Streamlit ne publie rien sur Internet : `.streamlit/config.toml` limite l'interface à cet ordinateur et coupe ses
 statistiques d'usage. Streamlit a été comparé à Gradio et à une page HTML/JS. Essais réels (Q10, Q08, Q11 hors
 corpus, API arrêtée, LLM arrêté) : [`data/audit/essais_interface.json`](data/audit/essais_interface.json)
-(`python scripts/check_front.py`, API lancée). La page « Exploration » est réservée aux graphiques de l'étape 7.
+(`python scripts/check_front.py`, API lancée).
+
+## Exploration du corpus : le mode analytique (Étape 7)
+
+À côté du chat (mode conversationnel), la page **Exploration** donne une vue d'ensemble, en 4 vues :
+- **Corpus** : passages par éditeur et par langue, documents et passages par format, taille des passages,
+  fréquence de 13 mots-clés du thème (liste dans `config.yaml`, section `analyse`) par document ;
+- **Vecteurs (2D)** : les 4 613 vecteurs des passages projetés en 2 dimensions (ACP) ; on peut mettre un document
+  en évidence ;
+- **Évaluation** : les comparaisons qui ont justifié les choix (hit@K de l'étape 3, LLM de l'étape 5) ;
+- **Une question** : pour une question du chat ou une nouvelle recherche, les passages trouvés, leur similarité, et
+  ceux que le LLM a cités.
+
+Graphiques **Altair** (déjà installé avec Streamlit, comparé à Plotly, Matplotlib et `st.bar_chart`) ; chaque
+graphique a une infobulle et son tableau de données. Les données viennent de l'API (l'interface n'importe toujours
+pas le code du RAG) :
+
+| Route | Contenu |
+|---|---|
+| `GET /analyse/corpus` | documents (éditeur, format, langue, nombre de passages), longueur de chaque passage, mots-clés |
+| `GET /analyse/projection` | chaque passage en 2 dimensions (ACP calculée avec numpy), ~20 s au 1er appel |
+| `GET /analyse/evaluation` | résultats de `data/eval/resultats_boucle_k.json` et `resultats_rag*.json` |
+
+**Sans Internet.** Le modèle d'embedding est chargé depuis le disque (il n'est téléchargé que la première fois),
+et l'interface n'utilise aucune ressource en ligne. Vérification : [`data/audit/verification_hors_ligne.json`](data/audit/verification_hors_ligne.json).
 
 ## Installation
 

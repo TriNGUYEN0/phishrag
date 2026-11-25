@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-19",
+  "but": "Vérifier que l'API et l'interface fonctionnent sans Internet (étape 7, point 4).",
+  "methode": "Le réseau de l'ordinateur n'a pas été coupé (cela aurait coupé la session de travail). Chaque programme testé est lancé avec HTTP_PROXY / HTTPS_PROXY vers un petit serveur local qui refuse toute connexion et note l'adresse demandée (NO_PROXY=127.0.0.1,localhost : l'API, Ollama et Streamlit restent joignables). Pour ces programmes, c'est comme si Internet était coupé. Le navigateur (Microsoft Edge, piloté par Playwright) passe par le même serveur ; son propre trafic (edge.microsoft.com, bing.com, azureedge.net) n'est pas compté : il ne vient pas de PhishRAG.",
+  "avant": {
+    "chargement_modele_embedding": "2 tentatives vers huggingface.co:443, puis échec : le modèle e5 ne se charge pas (httpx ProxyError 502), donc l'API ne démarre pas sans Internet",
+    "interface": "3 tentatives de la page vers fonts.gstatic.com (icône d'onglet page_icon=':material/phishing:')"
+  },
+  "corrections": [
+    "src/phishrag/embeddings.py : SentenceTransformer(..., local_files_only=True) d'abord ; téléchargement seulement si le modèle n'a jamais été téléchargé (OSError)",
+    "app/streamlit_app.py : icône d'onglet = fichier local app/favicon.png"
+  ],
+  "apres": {
+    "chargement_modele_embedding": "0 tentative ; modèle chargé en 6,8 s",
+    "api": "démarrage, GET /stats, GET /analyse/corpus (1,5 s), /analyse/evaluation (0,06 s), /analyse/projection (18,7 s au 1er appel), POST /ask (Ollama local) : 0 tentative vers Internet",
+    "interface": "pages Chat et Exploration (4 vues), une vraie question (Q15) : 0 requête de la page vers Internet"
+  },
+  "a_refaire_par_l_etudiant": "Test réel : couper le Wi-Fi, lancer Ollama, python scripts/serve.py, streamlit run app/streamlit_app.py, poser une question et ouvrir la page Exploration."
+}

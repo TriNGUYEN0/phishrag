@@ -28,6 +28,10 @@ faiss-cpu>=1.8        # seulement pour comparer avec Chroma (scripts/compare_vec
 
 # --- Étape 6 : front-end ---
 streamlit>=1.43       # interface de chat (app/streamlit_app.py) ; installe aussi pandas et altair (graphiques, étape 7)
+
+# --- Étape 7 : dataviz (déjà installés avec streamlit ; déclarés car app/ les importe) ---
+altair>=5.0          # graphiques interactifs de la page Exploration (rendus dans le navigateur, sans Internet)
+pandas>=2.0          # tableaux de données des graphiques
 # requests (étape 1) sert au front-end pour appeler l'API
 
 # --- Étapes suivantes (décommenter au fur et à mesure) ---

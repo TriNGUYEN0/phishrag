@@ -6,6 +6,7 @@ runs app/streamlit_app.py without a browser, types a question, and reads what is
     - texts: citations [n] highlighted, Markdown escaped, label of a source, link to the page;
     - api_client: a stopped API, Ollama stopped (503), empty base (409) give a clear message;
     - interface: answer + one box per source + time; error message when the API is stopped;
+    - Exploration page (Étape 7): each view against the API, colour rules of the charts;
     - rule of Étape 6: app/ never imports the RAG code, only the API (HTTP).
 """
 from __future__ import annotations
@@ -27,6 +28,8 @@ import uvicorn  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
+import charts  # noqa: E402
+import pandas as pd  # noqa: E402
 from api_client import ApiClient, ApiError, error_for_status  # noqa: E402
 from formatting import (answer_markdown, document_link, escape_markdown, plain_block,  # noqa: E402
                         source_label, timing_caption)
@@ -188,11 +191,66 @@ def test_interface_api_stopped(monkeypatch):
     assert not at.exception and any("scripts/serve.py" in e.value for e in at.error)
 
 
-def test_exploration_page_is_reserved_for_etape7():
-    at = AppTest.from_string(f"import sys; sys.path.insert(0, {str(ROOT / 'app')!r})\n"
-                             "import exploration_page; exploration_page.show()").run()
-    assert not at.exception and "étape 7" in at.info[0].value
-    assert not at.get("arrow_vega_lite_chart") and not at.get("imgs")   # no chart yet
+def run_view(url: str, view: str, setup: str = "") -> AppTest:
+    """Run one view of the Exploration page against the API at url (AppTest, no browser)."""
+    code = (f"import sys; sys.path.insert(0, {str(ROOT / 'app')!r})\n"
+            "import streamlit as st\nfrom api_client import ApiClient\n"
+            f"st.session_state['client'] = ApiClient({url!r})\n{setup}\n"
+            f"import exploration_page; exploration_page.{view}()")
+    return AppTest.from_string(code, default_timeout=60).run()
+
+
+def test_exploration_corpus_view(api):
+    at = run_view(api, "view_corpus")
+    assert not at.exception
+    assert [m.label for m in at.metric][:2] == ["Documents", "Passages indexés"] and at.metric[0].value == "3"
+    assert len(at.get("vega_lite_chart")) >= 3                   # publishers, formats, sizes (+ keywords)
+    assert any("Données du graphique" in e.label for e in at.expander)  # every chart has its table
+
+
+def test_exploration_vectors_and_evaluation_views(api):
+    at = run_view(api, "view_vectors")
+    assert not at.exception and len(at.get("vega_lite_chart")) == 1
+    at.selectbox[0].select(at.selectbox[0].options[1]).run()            # highlight one document
+    assert not at.exception and "en bleu" in at.caption[-1].value
+    at = run_view(api, "view_evaluation")
+    assert not at.exception and len(at.get("vega_lite_chart")) == 2
+
+
+def test_exploration_question_view_search_and_chat(api):
+    at = run_view(api, "view_question")                                 # no chat yet: new search
+    assert not at.exception and "sans appeler le LLM" in at.info[0].value
+    at.text_input[0].input("Comment choisir un mot de passe ?").run()
+    assert not at.exception and len(at.get("vega_lite_chart")) == 1
+    chat = ("st.session_state['tours'] = [{'question': 'Mot de passe ?', 'reponse': {'question': 'Mot de passe ?', "
+            "'refus': False, 'citations': [1], 'sources': [{'numero': 1, 'citee': True, 'score': 0.9, "
+            "'source': 'guide.pdf', 'document': 'Guide', 'localisation': 'page 3', 'texte': 'Un mot de passe long.'}, "
+            "{'numero': 2, 'citee': False, 'score': 0.8, 'source': 'rfc.txt', 'localisation': 'page 12', "
+            "'texte': 'DMARC'}]}}]")
+    at = run_view(api, "view_question", chat)                           # a question of the chat, with [n]
+    assert not at.exception and "cite [1]" in at.caption[0].value
+    assert len(at.get("vega_lite_chart")) == 1
+
+
+def test_exploration_shows_the_api_error(monkeypatch):
+    at = run_view(dead_url(), "view_corpus")
+    assert not at.exception and "ne répond pas" in at.error[0].value
+
+
+def test_charts_follow_the_colour_rules():
+    docs = pd.DataFrame([{"source": "a.pdf", "editeur": "ANSSI", "langue": "fr", "format": "pdf", "nb_passages": 5},
+                         {"source": "b.txt", "editeur": "IETF", "langue": "en", "format": "txt", "nb_passages": 9}])
+    spec = charts.passages_by_publisher(docs).to_dict()
+    assert spec["mark"]["type"] == "bar"                                # bars, not a pie
+    assert spec["encoding"]["color"]["scale"]["range"] == [charts.BLUE, charts.ORANGE]   # fr blue, en orange
+    assert len(charts.by_format(docs).to_dict()["hconcat"]) == 2        # two charts, never two y axes
+    points = pd.DataFrame([{"x": 0.1, "y": 0.2, "document": "Guide", "editeur": "ANSSI", "langue": "fr",
+                            "localisation": "page 1", "extrait": "…"}])
+    highlighted = charts.projection(points, "Guide").to_dict()["encoding"]["color"]
+    assert highlighted["condition"]["value"] == charts.BLUE and highlighted["value"] == charts.GREY
+    scores = pd.DataFrame([{"passage": "[1] Guide", "score": 0.87, "editeur": "", "statut": "cité [n]", "extrait": ""}])
+    spec = charts.question_scores(scores, True).to_dict()
+    assert spec["mark"]["type"] == "circle" and spec["encoding"]["x"]["scale"]["zero"] is False
 
 
 # --------------------------------------------------------------------------- #
