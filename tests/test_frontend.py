@@ -32,7 +32,7 @@ import charts  # noqa: E402
 import pandas as pd  # noqa: E402
 from api_client import ApiClient, ApiError, error_for_status  # noqa: E402
 from formatting import (answer_markdown, document_link, escape_markdown, plain_block,  # noqa: E402
-                        source_label, timing_caption)
+                        reformulation_markdown, source_label, timing_caption)
 from phishrag.api import Services, create_app, describe  # noqa: E402
 from phishrag.embeddings import save_index  # noqa: E402
 from phishrag.vectorstore import VectorStore, index_from_chunks  # noqa: E402
@@ -182,6 +182,39 @@ def test_interface_shows_answer_sources_and_time(monkeypatch, api):
     # history: a second question keeps the first answer on the page
     at.chat_input[0].set_value("Comment signaler un message ?").run()
     assert len(at.chat_message) == 4 and len(at.expander) == 6
+
+
+def test_reformulation_texts():
+    used = {"utilisee": True, "recherche": "consignes pour détecter un phishing", "consigne": "répondre en liste",
+            "repli": None, "duree_s": 7.3}
+    assert reformulation_markdown(used) == ("**Question reformulée :** consignes pour détecter un phishing  \n"
+                                            "**Consigne :** répondre en liste")
+    assert "**Consigne :** aucune" in reformulation_markdown({**used, "consigne": ""})
+    fallback = reformulation_markdown({**used, "utilisee": False, "repli": "réponse non JSON"})
+    assert "non utilisée" in fallback and "non JSON" in fallback and "question d'origine" in fallback
+    r = {"duree_totale_s": 27.0, "duree_recherche_ms": 100.0, "duree_llm_s": 19.0, "modele_llm": "gemma4:e4b"}
+    assert timing_caption({**r, "reformulation": used}).startswith("Réponse en 27,0 s (reformulation 7,3 s · ")
+    assert "reformulation" not in timing_caption({**r, "reformulation": None})
+
+
+def test_interface_reformulation_switch(monkeypatch, tmp_path):
+    from test_rag import GOOD_JSON, NOISY, ScriptedLLM
+
+    server, thread, url = start_api(tmp_path, ScriptedLLM(GOOD_JSON, ANSWER))
+    try:
+        at = run_app(monkeypatch, url)
+        assert at.sidebar.toggle[0].value is False                      # off by default
+        at.chat_input[0].set_value(NOISY).run()
+        assert not any("Question reformulée" in i.value for i in at.info)
+        at.sidebar.toggle[0].set_value(True).run()
+        at.chat_input[0].set_value(NOISY).run()
+        infos = [i.value for i in at.info]
+        assert any("**Question reformulée :** consignes pour choisir un mot de passe" in i
+                   and "répondre sous forme de liste" in i for i in infos)
+        assert any("reformulation" in c.value for c in at.caption if c.value.startswith("Réponse en "))
+    finally:
+        server.should_exit = True
+        thread.join()
 
 
 def test_interface_api_stopped(monkeypatch):

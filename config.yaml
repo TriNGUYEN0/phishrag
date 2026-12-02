@@ -116,6 +116,20 @@ retrieval:
   voisins: 1                # nombre de passages voisins de chaque côté
   contexte_max_caracteres: 900   # longueur maximale d'un passage élargi (300 + 2 voisins - chevauchements ≈ 780)
 
+# --- Étape complémentaire (25/11) : reformulation de la question, AVANT la recherche ---
+# Le même LLM (llm ci-dessous, gemma4:e4b) sépare la question en JSON {"recherche", "consigne"}.
+# « recherche » sert à la recherche et devient la question lue par le LLM ; « consigne » (liste, tableau…)
+# est donnée seulement au LLM final. En cas d'échec (JSON invalide, champ vide, délai), la question d'origine
+# est utilisée. Choix et mesures : docs/CHOIX.md, scripts/compare_reformulation.py.
+reformulation:
+  active_par_defaut: false  # POST /ask : champ "reformulation" ; interface : interrupteur dans la barre latérale
+  temperature: 0            # même question -> même reformulation (pas de créativité utile ici)
+  seed: 42
+  max_tokens: 200           # un objet JSON court suffit (mesuré : ~30 tokens)
+  delai_s: 60               # au-delà, repli sur la question d'origine (1re question : chargement du modèle inclus)
+  ajout_max_caracteres: 20  # « recherche » plus longue que la question + 20 car. -> refusée (ajout d'idées possible)
+  consigne_max_caracteres: 200   # la consigne va dans le prompt final : longueur limitée
+
 llm:
   # Serveur par défaut : Ollama (open source, proposé par les consignes officielles).
   # LM Studio reste possible : changer cette seule ligne (ollama | lmstudio),

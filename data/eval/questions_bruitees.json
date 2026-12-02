@@ -1,0 +1,30 @@
+{
+ "description": "Questions bruitées pour évaluer la reformulation de la question (étape complémentaire avant l'étape 8). Chaque question réécrit une question de data/eval/questions.json (champ « origine ») avec du bruit : demande de forme (liste, tableau, réponse courte), fautes d'orthographe, langage oral, question longue. La réponse et la source attendues sont celles de la question d'origine. Écrites le 25/11 AVANT le prompt de reformulation. Les questions de test finales (questions_test.md) ne sont pas utilisées.",
+ "date": "2026-11-25",
+ "questions": [
+  {"id": "B01", "origine": "Q10", "bruit": ["fautes", "consigne"],
+   "question": "c'est quoi le numero pour signaler un hameconage a info escroquerie et les horraires ?? repond en une phrase stp"},
+  {"id": "B02", "origine": "Q02", "bruit": ["longue"],
+   "question": "Bonjour, je suis étudiant et je prépare un exposé pour mon cours de droit sur la cybercriminalité. Mon professeur nous a parlé de l'article 226-18 du code pénal. Pouvez-vous me dire quelle peine risque l'auteur d'un hameçonnage qui collecte des données personnelles de façon frauduleuse ? Merci beaucoup d'avance pour votre aide."},
+  {"id": "B03", "origine": "Q03", "bruit": ["fautes", "oral", "consigne"],
+   "question": "politique dmarc recommander par l'anssi au debut et pk ? fais moi un tableau"},
+  {"id": "B04", "origine": "Q04", "bruit": ["fautes", "oral", "consigne"],
+   "question": "SPF limite de requete DNS combien max et si on depasse ça fait quoi, reponse en liste a puces"},
+  {"id": "B05", "origine": "Q08", "bruit": ["oral", "fautes", "consigne"],
+   "question": "jveux comprendre pourquoi le spf suffit pas tout seul contre l'usurpation de domaine, et dmarc il ajoute quoi?? explique simplement en 3 points"},
+  {"id": "B06", "origine": "Q09", "bruit": ["consigne"],
+   "question": "définition ingénierie sociale en sécu de l'info, réponse courte s'il te plaît"},
+  {"id": "B07", "origine": "Q16", "bruit": ["oral", "fautes", "consigne"],
+   "question": "selon la cnil je fais quoi si je recois un mail douteux sur ma messagerie pro ? donne les étapes numérotées"},
+  {"id": "B08", "origine": "Q12", "bruit": ["longue", "fautes", "consigne"],
+   "question": "Notre comptable vient de se faire avoir par une arnaque au faux ordre de virement, le virement est deja parti hier soir et on panique un peu. Qu'est ce qu'on doit faire avec notre banque maintenant ? Réponds sous forme de liste d'actions."},
+  {"id": "B09", "origine": "Q20", "bruit": ["anglais", "fautes", "consigne"],
+   "question": "what is spearphising acording to mitre att&ck ? answer in two sentences"},
+  {"id": "B10", "origine": "Q15", "bruit": ["oral", "consigne"],
+   "question": "victime de phishing je veux porter plainte, quelle asso peut m'aider gratuitement et c'est quel numéro, juste le nom et le numéro"},
+  {"id": "B11", "origine": "Q17", "bruit": ["fautes", "oral"],
+   "question": "ki a inventé le mot hameçonnage et en quelle anné"},
+  {"id": "B12", "origine": "Q11", "bruit": ["fautes", "oral", "consigne"],
+   "question": "dans le rapport cost of a data breach d'IBM c'est combien le cout moyen d'une fuite de donées quand ça commence par du phishing ? en tableau"}
+ ]
+}

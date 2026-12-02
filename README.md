@@ -23,6 +23,7 @@ Projet réalisé dans le cadre du cours Hypermédia (M1), en 8 étapes répartie
 | 5 | Moteur de recherche et RAG | S3 | ✅ terminée — `POST /ask` (Ollama, gemma4:e4b), 2 tours de comparaison de LLM sur 22 questions, test final |
 | 6 | Front-end (chat + sources) | S4 | ✅ terminée — interface Streamlit (chat, sources sous chaque réponse), appelle seulement l'API ; page Exploration réservée à l'étape 7 |
 | 7 | Dataviz et analyse exploratoire | S4 | ✅ terminée — page Exploration (mode analytique) : corpus, vecteurs en 2D, évaluation, analyse d'une question ; routes `GET /analyse/...` ; fonctionne sans Internet |
+| 7b | Reformulation de la question (complémentaire) | — | ✅ terminée — option de `POST /ask` et de l'interface (désactivée par défaut) : le LLM corrige la question et sépare la demande de forme |
 | 8 | Finalisation, tests, évaluation, démo | S5 | ⏳ à faire |
 
 ## Le corpus (Étape 1)
@@ -131,7 +132,7 @@ Un jeu de questions de test écrit par l'auteur n'a servi qu'une fois, après le
 ollama pull gemma4:e4b                          # le LLM retenu (6,6 Go) ; llama3.2:3b, qwen3.5:4b, mistral pour comparer
 python scripts/serve.py                         # Ollama doit être lancé
 curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" \
-     -d '{"question": "Que faire après un hameçonnage ?"}'
+     -d '{"question": "Que faire après un hameçonnage ?"}'   # option : "reformulation": true (étape 7b)
 python scripts/compare_rag.py                   # 1er tour : 2 LLM x 2 découpages (~45 min sur CPU)
 python scripts/compare_rag.py --tour 2          # 2e tour : prompt v2, contexte élargi, qwen3.5 / gemma4 (~35 min)
 ```
@@ -179,6 +180,35 @@ pas le code du RAG) :
 
 **Sans Internet.** Le modèle d'embedding est chargé depuis le disque (il n'est téléchargé que la première fois),
 et l'interface n'utilise aucune ressource en ligne. Vérification : [`data/audit/verification_hors_ligne.json`](data/audit/verification_hors_ligne.json).
+
+## Reformulation de la question (étape complémentaire 7b)
+
+Une question écrite vite (« liste moi les conisgnes pour détecter un phishing, je veux la réponse est sous forme
+liste - ») recevait « Je ne sais pas. ». Le diagnostic ([`data/audit/diagnostic_reformulation.json`](data/audit/diagnostic_reformulation.json))
+montre deux causes : surtout la **recherche** (les fautes de la question ressemblent aux fautes des exemples de faux
+messages, la bonne section n'est pas trouvée), et le **prompt** (il impose 2 à 5 phrases, la demande de liste n'a
+pas de place).
+
+Option **désactivée par défaut** : le même LLM (gemma4:e4b, aucun modèle en plus) sépare d'abord la question en
+JSON `{"recherche": …, "consigne": …}`. « recherche » (fautes corrigées, même langue, rien d'ajouté) sert à la
+recherche ; « consigne » (liste, tableau, court…) est donnée seulement au LLM final, avec un rappel : elle change
+la forme, pas les règles (citations [n] obligatoires, « Je ne sais pas » si le corpus ne contient pas la réponse).
+Si le JSON est invalide, vide, trop long ou trop lent (60 s), la question d'origine est utilisée.
+
+```bash
+curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" \
+     -d '{"question": "liste moi les conisgnes pour détecter un phishing, en liste", "reformulation": true}'
+# Interface : interrupteur « Reformuler la question » dans la barre latérale ; la question reformulée,
+# la consigne et le temps de la reformulation s'affichent au-dessus de la réponse.
+python scripts/diagnostic_question.py          # diagnostic : recherche ou LLM ? (~2 min)
+python scripts/compare_reformulation.py        # mesures avec / sans (~11 min sur CPU ; --petit-modele llama3.2:1b : ~16 min)
+```
+
+Mesures ([`data/eval/reponses_reformulation.md`](data/eval/reponses_reformulation.md), 12 questions bruitées dans
+[`data/eval/questions_bruitees.json`](data/eval/questions_bruitees.json)) : sur les questions bruitées, hit@1
+0,45 → 0,64 ; sur les 21 questions propres, hit@5 1,00 → 0,90 (deux questions sur les RFC perdues) ; ~9 s de plus
+par question ; les questions hors corpus restent refusées. D'où le choix « désactivé par défaut ». Un modèle de
+1 B (llama3.2:1b) a été mesuré : plus rapide, mais il invente des faits dans la consigne.
 
 ## Installation
 

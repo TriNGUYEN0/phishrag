@@ -20,6 +20,7 @@ Where the content is written:
     report_etape5.py     Étape 5 report, Vietnamese version, aide-mémoire, LLM comparison chart
     report_etape6.py     Étape 6 report, Vietnamese version, aide-mémoire, screenshots of the interface
     report_etape7.py     Étape 7 report, Vietnamese version, aide-mémoire, screenshots of the Exploration page
+    report_etape7b.py    extra step 7b (reformulation of the question): report, Vietnamese version, aide-mémoire
     report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
@@ -680,6 +681,9 @@ ETAPE_VI = {
     7: "Bước 7 — Dataviz và chế độ phân tích: trang Exploration (4 phần: corpus, vector 2D, đánh giá, một câu hỏi), "
        "biểu đồ Altair (so sánh với Plotly / Matplotlib), 3 route GET /analyse; API chạy không cần Internet "
        "(sửa việc gọi Hugging Face).",
+    "7b": "Bước phụ 7b (trước bước 8) — Viết lại câu hỏi (reformulation) bằng chính gemma4:e4b: tách « recherche » "
+          "(sửa lỗi chính tả) và « consigne » (liste, tableau…); công tắc trong POST /ask và giao diện, mặc định TẮT; "
+          "chẩn đoán, đo hit@K trên câu hỏi sạch và câu hỏi nhiễu, so sánh nhanh với model 1B.",
 }
 FILE_VI = {
     "1_": "báo cáo cho giảng viên (tiếng Pháp B1)",
@@ -721,6 +725,8 @@ FIGURE_VI = {
     "rapport_vecteurs.png": "cắt gọn: đám mây điểm ACP",
     "rapport_evaluation.png": "cắt gọn: hai biểu đồ đánh giá",
     "rapport_question.png": "cắt gọn: phân tích câu hỏi Q15",
+    "reformulation_hit_k.png": "biểu đồ: hit@1 / hit@5 có và không có reformulation, câu sạch và câu nhiễu",
+    "code_etape7b_flux.png": "sơ đồ luồng dữ liệu của code bước 7b",
 }
 
 
@@ -731,11 +737,12 @@ def write_muc_luc() -> Path:
          "- `00_consignes/` — các PDF của giảng viên (fiche các bước, fiche ví dụ, fiche giải thích).",
          "- `CHOIX.md` — nhật ký các lựa chọn kỹ thuật (tiếng Pháp), mỗi bước một mục « ## Étape N ».",
          "- `archive/` — các phiên bản cũ.", "- `MUC_LUC.md` — file mục lục này.", ""]
-    for n in sorted(ETAPE_VI):
+    for n in ETAPE_VI:   # written in reading order (1 ... 7, then 7b)
         folder = etape_dir(n)
         if not folder.exists():
             continue
-        L += [f"## Étape {n} — `etape{n}/`", ETAPE_VI[n], ""]
+        title = "Étape 7b (complémentaire)" if n == "7b" else f"Étape {n}"
+        L += [f"## {title} — `etape{n}/`", ETAPE_VI[n], ""]
         for f in sorted(folder.glob("*.pdf")):
             L.append(f"- `{f.name}` — {FILE_VI.get(f.name[:2], '')}")
         mds = sorted(folder.glob("*.md"))
@@ -761,15 +768,19 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--etape", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6, 7], help="étapes (défaut : toutes)")
+    parser.add_argument("--etape", nargs="*", default=[str(n) for n in ETAPE_VI],
+                        help="étapes : 1 à 7, ou 7b (reformulation, étape complémentaire) ; défaut : toutes")
     parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
     args = parser.parse_args()
     kinds = set(args.doc)
     sys.path.insert(0, str(Path(__file__).resolve().parent))  # report_*.py modules live next to this file
 
     docs = []
-    for etape in args.etape:
-        if etape == 1:
+    for etape in (int(e) if str(e).isdigit() else e for e in args.etape):
+        if etape == "7b":   # extra step before Étape 8: reformulation of the question (docs/etape7b/)
+            from report_etape7b import etape7b_docs
+            docs += etape7b_docs(kinds)
+        elif etape == 1:
             docs += etape1_docs(kinds)
         elif etape == 2:
             from report_etape2 import etape2_docs

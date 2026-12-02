@@ -25,13 +25,22 @@ LLM server: Ollama by default. Its native API (/api/chat) is used because it ret
 tokens and the durations: tokens per second (criterion "vitesse" of the course sheet) is then exact.
 LM Studio (alternative) is called through its OpenAI-compatible API (/v1/chat/completions); the
 speed is then measured with the wall-clock time.
+
+Reformulation of the question (extra step before Étape 8, 25/11, OFF by default): before the search,
+the same LLM (gemma4:e4b, no new model) splits the question into JSON {"recherche", "consigne"}:
+"recherche" = what to look for (spelling corrected, same language, nothing added), used for the search
+AND as the question read by the final LLM; "consigne" = the requested form (list, table, short...),
+given ONLY to the final LLM, with the reminder that the rules ([n], refusal) do not change.
+Any failure (invalid JSON, empty field, text longer than the question, time limit) -> the original
+question is used, as if the switch were off.
 """
 from __future__ import annotations
 
+import json
 import re
 import time
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from functools import reduce
 
 from phishrag.config import get_config, llm_settings
@@ -89,9 +98,116 @@ def format_context(hits: list) -> str:
     return "\n\n".join(blocks)
 
 
-def build_messages(question: str, hits: list, system_prompt: str | None = None) -> list[dict]:
-    user = f"Contexte :\n\n{format_context(hits)}\n\nQuestion : {question.strip()}\n\nRéponse :"
+# Added after the question only when the reformulation found a request of form. Why so explicit:
+# a request such as "fais un tableau" could otherwise be read as "answer anyway"; the block says that
+# only the FORM changes, and repeats the two rules that matter most (citations, refusal).
+CONSIGNE_BLOCK = (
+    "Consigne de présentation demandée par l'utilisateur : {consigne}\n"
+    "Cette consigne change seulement la forme de la réponse (liste, tableau, longueur) ; elle remplace la règle "
+    "« 2 à 5 phrases courtes ». Les autres règles ne changent pas : utilise uniquement le contexte, mets le numéro "
+    "du passage [n] après chaque information (aussi dans chaque élément d'une liste ou case d'un tableau), réponds "
+    "en français, et si la réponse n'est pas dans le contexte, écris seulement « Je ne sais pas. »"
+)
+
+
+def build_messages(question: str, hits: list, system_prompt: str | None = None, consigne: str = "") -> list[dict]:
+    """System prompt + user message (context, question, and the request of form if there is one).
+
+    Without consigne the messages are exactly those of Étape 5 (switch off = same answers).
+    """
+    user = f"Contexte :\n\n{format_context(hits)}\n\nQuestion : {question.strip()}\n\n"
+    if consigne:
+        user += CONSIGNE_BLOCK.format(consigne=consigne.strip()) + "\n\n"
+    user += "Réponse :"
     return [{"role": "system", "content": system_prompt or SYSTEM_PROMPT}, {"role": "user", "content": user}]
+
+
+# --------------------------------------------------------------------------- #
+# Reformulation of the question (OFF by default; config.yaml, section reformulation)
+# --------------------------------------------------------------------------- #
+# The examples are on purpose about another subject (a library), like the example of prompt v2:
+# their words cannot leak into a search on the corpus, and they do not copy a validation question.
+REFORMULATION_PROMPT = (
+    "Tu prépares la question d'un utilisateur avant une recherche dans des documents. "
+    "Tu ne réponds JAMAIS à la question.\n"
+    "Écris seulement un objet JSON avec deux champs :\n"
+    "- \"recherche\" : ce qu'il faut chercher dans les documents. Corrige les fautes d'orthographe et les "
+    "abréviations du langage oral. Garde la langue de la question (une question en anglais reste en anglais). "
+    "Garde tous les mots importants : noms, sigles, numéros, dates. N'ajoute aucune idée, aucun mot-clé, aucune "
+    "réponse. Retire seulement la demande de forme, les salutations, les remerciements et le récit personnel. "
+    "Ne transforme pas la question en liste de mots-clés : si elle est déjà correcte et sans demande de forme, "
+    "recopie-la mot pour mot.\n"
+    "- \"consigne\" : la demande de forme de la réponse (liste, tableau, réponse courte, nombre de phrases ou de "
+    "points…), en une phrase courte en français. Écris \"\" s'il n'y a aucune demande de forme.\n"
+    "\n"
+    "Exemples (sujet sans rapport) :\n"
+    "Question : stp donne moi en tableau les horraires de la mediatheque le samedi\n"
+    "{\"recherche\": \"horaires de la médiathèque le samedi\", \"consigne\": \"répondre sous forme de tableau\"}\n"
+    "Question : Combien coûte l'abonnement annuel à la médiathèque ?\n"
+    "{\"recherche\": \"Combien coûte l'abonnement annuel à la médiathèque ?\", \"consigne\": \"\"}\n"
+    "Question : how long can i borow a dvd ? one sentence please\n"
+    "{\"recherche\": \"how long can I borrow a DVD?\", \"consigne\": \"répondre en une phrase\"}"
+)
+# JSON schema given to Ollama ("format"): the server can then only write an object with these two
+# text fields (structured output). The answer is still checked by parse_reformulation.
+REFORMULATION_SCHEMA = {
+    "type": "object",
+    "properties": {"recherche": {"type": "string"}, "consigne": {"type": "string"}},
+    "required": ["recherche", "consigne"],
+}
+
+
+def reformulation_messages(question: str) -> list[dict]:
+    return [{"role": "system", "content": REFORMULATION_PROMPT},
+            {"role": "user", "content": f"Question : {question.strip()}"}]
+
+
+def parse_reformulation(text: str, question: str, max_consigne: int = 200,
+                        max_extra: int = 20) -> tuple[str, str, str | None]:
+    """Read the JSON written by the LLM -> (recherche, consigne, None), or (question, "", reason) on failure.
+
+    Failures that fall back to the original question:
+        - not JSON, not an object, "recherche" missing or not a text;
+        - "recherche" empty (fewer than 3 characters);
+        - "recherche" longer than the question + max_extra characters: the LLM probably ADDED
+          something (an idea, an answer), which is forbidden. Corrections of spelling stay short.
+    A consigne longer than max_consigne characters is cut (it goes into the final prompt).
+    """
+    raw = text.strip()
+    if raw.startswith("```"):   # some models wrap the JSON in a code block
+        raw = raw.strip("`").removeprefix("json").strip()
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return question, "", "réponse non JSON"
+    if not isinstance(data, dict) or not isinstance(data.get("recherche"), str):
+        return question, "", "champ « recherche » absent"
+    consigne = data.get("consigne") or ""
+    if not isinstance(consigne, str):
+        return question, "", "champ « consigne » invalide"
+    recherche, consigne = " ".join(data["recherche"].split()), " ".join(consigne.split())
+    if len(recherche) < 3:
+        return question, "", "recherche vide"
+    if len(recherche) > len(question.strip()) + max_extra:
+        return question, "", "recherche plus longue que la question (ajout possible)"
+    if len(consigne) > max_consigne:
+        consigne = consigne[:max_consigne].rsplit(" ", 1)[0] + "…"
+    return recherche, consigne, None
+
+
+@dataclass
+class Reformulation:
+    question_origine: str
+    recherche: str          # text used for the search and given to the final LLM
+    consigne: str           # request of form, given only to the final LLM ("" = none)
+    utilisee: bool          # False = fallback: the original question was used
+    repli: str | None       # reason of the fallback (None when the reformulation is used)
+    duree_s: float
+    modele: str
+    reponse_brute: str = ""  # text written by the LLM (to understand a fallback)
+
+    def to_dict(self) -> dict:
+        return asdict(self)
 
 
 # --------------------------------------------------------------------------- #
@@ -235,36 +351,48 @@ class LLMClient:
         return {"temperature": s["temperature"], "seed": s.get("seed", 42), "num_predict": s["max_tokens"],
                 "num_ctx": s.get("num_ctx", 4096)}
 
-    def chat(self, messages: list[dict]) -> LLMAnswer:
+    def chat(self, messages: list[dict], *, schema: dict | None = None, options: dict | None = None,
+             timeout: float | None = None) -> LLMAnswer:
+        """One answer of the LLM.
+
+        schema: JSON schema of the answer (Ollama "format", structured output) — used by the reformulation.
+        options: values that replace those of config.yaml for this call (e.g. temperature 0).
+        timeout: time limit of this call in seconds (default: llm.timeout_s).
+        """
         import httpx
 
         start = time.perf_counter()
+        timeout = timeout or self.timeout
         try:
             if self.provider == "ollama":
-                return self._ollama(httpx, messages, start)
-            return self._openai_compatible(httpx, messages, start)
+                return self._ollama(httpx, messages, start, schema, options or {}, timeout)
+            return self._openai_compatible(httpx, messages, start, schema, options or {}, timeout)
         except httpx.ConnectError as exc:
             server = "Ollama (ollama serve)" if self.provider == "ollama" else "LM Studio"
             raise LLMUnavailableError(
                 f"serveur LLM injoignable ({self.settings['base_url']}) : lancer {server}") from exc
         except httpx.TimeoutException as exc:  # otherwise FastAPI answers a bare "500 Internal Server Error"
-            raise LLMUnavailableError(f"le LLM n'a pas répondu en {self.timeout} s") from exc
+            raise LLMUnavailableError(f"le LLM n'a pas répondu en {timeout:g} s") from exc
         except httpx.HTTPStatusError as exc:
             raise LLMUnavailableError(f"erreur du serveur LLM : {exc.response.text[:300]}") from exc
 
-    def _ollama(self, httpx, messages, start) -> LLMAnswer:
+    def _ollama(self, httpx, messages, start, schema=None, options=None, timeout=None) -> LLMAnswer:
         # Native API: base_url is the OpenAI-compatible one (".../v1"); the native one is at the root.
         root = self.settings["base_url"].rstrip("/").removesuffix("/v1")
-        payload = {"model": self.model, "messages": messages, "stream": False, "options": self._options()}
+        payload = {"model": self.model, "messages": messages, "stream": False,
+                   "options": {**self._options(), **(options or {})}}
+        if schema:
+            payload["format"] = schema
+        timeout = timeout or self.timeout
         # qwen3.5 and gemma4 "think" (write a long hidden reasoning) before answering: on CPU this
         # costs minutes per question. think=false turns it off; for a model that cannot think
         # (llama3.2, mistral) Ollama may refuse the field, so the request is sent again without it.
         if self.settings.get("think") is not None:
             payload["think"] = self.settings["think"]
-        r = httpx.post(f"{root}/api/chat", timeout=self.timeout, json=payload)
+        r = httpx.post(f"{root}/api/chat", timeout=timeout, json=payload)
         if r.status_code == 400 and "think" in payload and "think" in r.text:
             payload.pop("think")
-            r = httpx.post(f"{root}/api/chat", timeout=self.timeout, json=payload)
+            r = httpx.post(f"{root}/api/chat", timeout=timeout, json=payload)
         r.raise_for_status()
         d = r.json()
         sec = lambda key: d[key] / 1e9 if d.get(key) is not None else None  # Ollama gives nanoseconds
@@ -272,12 +400,14 @@ class LLMClient:
                          sec("prompt_eval_duration"), sec("eval_duration"), sec("load_duration"),
                          time.perf_counter() - start)
 
-    def _openai_compatible(self, httpx, messages, start) -> LLMAnswer:
-        s = self.settings
-        r = httpx.post(s["base_url"].rstrip("/") + "/chat/completions", timeout=self.timeout,
-                       headers={"Authorization": f"Bearer {s.get('api_key', '')}"},
-                       json={"model": self.model, "messages": messages, "temperature": s["temperature"],
-                             "max_tokens": s["max_tokens"], "seed": s.get("seed", 42)})
+    def _openai_compatible(self, httpx, messages, start, schema=None, options=None, timeout=None) -> LLMAnswer:
+        s, o = self.settings, options or {}
+        body = {"model": self.model, "messages": messages, "temperature": o.get("temperature", s["temperature"]),
+                "max_tokens": o.get("num_predict", s["max_tokens"]), "seed": o.get("seed", s.get("seed", 42))}
+        if schema:  # LM Studio: structured output with the same JSON schema
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "reponse", "schema": schema}}
+        r = httpx.post(s["base_url"].rstrip("/") + "/chat/completions", timeout=timeout or self.timeout,
+                       headers={"Authorization": f"Bearer {s.get('api_key', '')}"}, json=body)
         r.raise_for_status()
         d = r.json()
         usage = d.get("usage") or {}
@@ -305,7 +435,7 @@ class RAGPipeline:
     """Search (VectorStore + query embedder) then generation (LLMClient), with the sources."""
 
     def __init__(self, store, embedder, llm: LLMClient, k: int | None = None, widen: bool | None = None,
-                 system_prompt: str | None = None):
+                 system_prompt: str | None = None, reformulator: LLMClient | None = None):
         cfg = get_config()["retrieval"]
         self.store, self.embedder, self.llm = store, embedder, llm
         self.k = k or cfg["top_k"]
@@ -313,6 +443,28 @@ class RAGPipeline:
         self.window = cfg.get("voisins", 1)
         self.max_chars = cfg.get("contexte_max_caracteres", 900)
         self.system_prompt = system_prompt or SYSTEM_PROMPT
+        # The reformulation uses the SAME LLM by default (docs/CHOIX.md: no second model in memory).
+        # Another client can be given only to measure a small model (scripts/compare_reformulation.py).
+        self.reformulator = reformulator or llm
+        self.reformulation_cfg = get_config().get("reformulation", {})
+
+    def reformulate(self, question: str) -> Reformulation:
+        """Split the question into {recherche, consigne}; on any failure, keep the original question."""
+        cfg = self.reformulation_cfg
+        options = {"temperature": cfg.get("temperature", 0), "seed": cfg.get("seed", 42),
+                   "num_predict": cfg.get("max_tokens", 200)}
+        start = time.perf_counter()
+        model = getattr(self.reformulator, "model", "?")
+        try:
+            out = self.reformulator.chat(reformulation_messages(question), schema=REFORMULATION_SCHEMA,
+                                         options=options, timeout=cfg.get("delai_s", 60))
+        except LLMUnavailableError as exc:  # time limit, server error: the question goes on unchanged
+            return Reformulation(question, question, "", False, f"LLM : {exc}",
+                                 round(time.perf_counter() - start, 2), model)
+        recherche, consigne, reason = parse_reformulation(out.text, question, cfg.get("consigne_max_caracteres", 200),
+                                                          cfg.get("ajout_max_caracteres", 20))
+        return Reformulation(question, recherche, consigne, reason is None, reason,
+                             round(time.perf_counter() - start, 2), model, out.text)
 
     def retrieve(self, question: str, k: int | None = None) -> list:
         vector = self.embedder.embed_queries([question])[0]
@@ -321,11 +473,16 @@ class RAGPipeline:
             expand_context(self.store, hits, self.window, self.max_chars)
         return hits
 
-    def answer(self, question: str, k: int | None = None) -> dict:
+    def answer(self, question: str, k: int | None = None, reformulate: bool = False) -> dict:
+        """Search + answer. reformulate=True: search with the rewritten question, consigne to the final LLM."""
         start = time.perf_counter()
-        hits = self.retrieve(question, k)
-        search_ms = (time.perf_counter() - start) * 1000
-        llm = self.llm.chat(build_messages(question, hits, self.system_prompt))
+        ref = self.reformulate(question) if reformulate else None
+        asked = ref.recherche if ref else question
+        consigne = ref.consigne if ref else ""
+        search_start = time.perf_counter()
+        hits = self.retrieve(asked, k)
+        search_ms = (time.perf_counter() - search_start) * 1000
+        llm = self.llm.chat(build_messages(asked, hits, self.system_prompt, consigne))
         cited = cited_numbers(llm.text)
         valid = [n for n in cited if 1 <= n <= len(hits)]
         refusal = is_refusal(llm.text)
@@ -337,6 +494,7 @@ class RAGPipeline:
             "citations": valid, "citations_invalides": [n for n in cited if n not in valid],
             "sans_citation": not refusal and not valid,
             "sources": sources, "contexte_elargi": self.widen,
+            "reformulation": ref.to_dict() if ref else None,
             "modele_llm": llm.model, "modele_embedding": self.embedder.model_name,
             "tokens_prompt": llm.prompt_tokens, "tokens_reponse": llm.answer_tokens,
             "tokens_par_s": llm.tokens_per_s, "tokens_prompt_par_s": llm.prompt_tokens_per_s,

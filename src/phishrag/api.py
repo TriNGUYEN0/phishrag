@@ -4,7 +4,8 @@ Routes (same names as the course example, Étape 4, plus the chat route of Étap
     POST /index    data/chunks/ (Étape 3) -> Chroma; returns the number of indexed passages
     GET  /stats    number of passages and documents, split by format, embedding model
     POST /search   {"question": str, "k": int} -> the K closest passages + source, page, titre, score
-    POST /ask      {"question": str, "k": int} -> answer of the local LLM + numbered sources (Étape 5)
+    POST /ask      {"question": str, "k": int, "reformulation": bool} -> answer of the local LLM + numbered
+                   sources (Étape 5); reformulation (25/11, off by default): the question is rewritten first
     GET  /analyse/corpus      documents (publisher, format, language), passage lengths, keywords (Étape 7)
     GET  /analyse/projection  every passage vector seen in 2 dimensions (PCA) (Étape 7)
     GET  /analyse/evaluation  results of the comparisons of Étapes 3 and 5 (Étape 7)
@@ -41,6 +42,7 @@ from phishrag.vectorstore import EmptyIndexError, ModelMismatchError, VectorStor
 
 TOP_K = get_config()["retrieval"]["top_k"]
 MAX_K = get_config()["retrieval"].get("max_k", 20)
+REFORMULATION_DEFAULT = get_config().get("reformulation", {}).get("active_par_defaut", False)
 
 
 # --------------------------------------------------------------------------- #
@@ -86,7 +88,21 @@ class IndexResponse(BaseModel):
 
 
 class AskRequest(SearchRequest):
-    """Same fields as /search: the question and the number of passages given to the LLM."""
+    """Same fields as /search (the question, the number of passages given to the LLM) + the switch."""
+    reformulation: bool = Field(REFORMULATION_DEFAULT, description=(
+        "reformuler la question avec le LLM avant la recherche (fautes corrigées, consigne de forme séparée) ; "
+        "désactivé par défaut"))
+
+
+class ReformulationInfo(BaseModel):
+    question_origine: str
+    recherche: str = Field(..., description="texte utilisé pour la recherche et lu par le LLM")
+    consigne: str = Field(..., description="demande de forme (liste, tableau…), donnée seulement au LLM final")
+    utilisee: bool = Field(..., description="faux = repli sur la question d'origine")
+    repli: str | None = Field(None, description="raison du repli (JSON invalide, délai…)")
+    duree_s: float
+    modele: str
+    reponse_brute: str = ""
 
 
 class Source(Passage):
@@ -103,6 +119,7 @@ class AskResponse(BaseModel):
     citations_invalides: list[int] = Field(..., description="numéros cités qui ne sont pas dans le contexte")
     sans_citation: bool
     sources: list[Source]
+    reformulation: ReformulationInfo | None = Field(None, description="null si l'interrupteur est désactivé")
     modele_llm: str
     modele_embedding: str
     tokens_prompt: int | None = None
@@ -230,7 +247,7 @@ def create_app(services: Services | None = None, preload: bool | None = None) ->
             services.embedder.embed_queries(["préchargement du modèle"])
         yield
 
-    app = FastAPI(title="PhishRAG API", version="0.7.0", lifespan=lifespan,
+    app = FastAPI(title="PhishRAG API", version="0.8.0", lifespan=lifespan,
                   description="Recherche et réponses avec sources sur un corpus consacré à l'hameçonnage "
                               "(étapes 4 et 5). Le front-end de l'étape 6 n'utilise que cette API.")
     app.state.services = services
@@ -290,7 +307,7 @@ def create_app(services: Services | None = None, preload: bool | None = None) ->
     @app.post("/ask", response_model=AskResponse, summary="Réponse du LLM local, avec ses sources")
     def ask(req: AskRequest) -> AskResponse:
         try:
-            result = services.rag.answer(req.question, req.k)
+            result = services.rag.answer(req.question, req.k, reformulate=req.reformulation)
             result["sources"] = [describe(s) for s in result["sources"]]
             return AskResponse(**result)
         except (EmptyIndexError, ModelMismatchError) as exc:

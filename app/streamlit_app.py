@@ -64,6 +64,7 @@ def main() -> None:
     client = ApiClient(api_url(cfg), front["delai_stats_s"], front["delai_reponse_s"], front["delai_analyse_s"])
     st.session_state["client"] = client
     st.session_state.setdefault("top_k", cfg["retrieval"]["top_k"])
+    st.session_state.setdefault("reformulation_defaut", cfg.get("reformulation", {}).get("active_par_defaut", False))
 
     page = st.navigation([
         st.Page(chat_page.show, title="Chat", icon=":material/chat:", url_path="chat", default=True),

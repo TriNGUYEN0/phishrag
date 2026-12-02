@@ -38,12 +38,21 @@ class FakeLLM:
 
     def __init__(self, text: str = "Il faut un mot de passe long [1].", fail: bool = False):
         self.text, self.fail, self.messages = text, fail, None
+        self.calls: list[tuple[list, dict]] = []   # (messages, keyword arguments) of every call
 
-    def chat(self, messages):
+    def chat(self, messages, **kwargs):
         if self.fail:
             raise LLMUnavailableError("serveur LLM injoignable")
+        self.calls.append((messages, kwargs))
+        if kwargs.get("schema"):   # a reformulation call (JSON asked)
+            return LLMAnswer(self.reformulation_text(messages), self.model, 50, 10, 0.5, 1.0, 0.0, 1.5)
         self.messages = messages
         return LLMAnswer(self.text, self.model, 120, 30, 2.0, 3.0, 0.0, 5.2)
+
+    def reformulation_text(self, messages) -> str:
+        """Default: the question copied, no request of form (subclasses give other answers)."""
+        question = messages[-1]["content"].removeprefix("Question : ")
+        return json.dumps({"recherche": question, "consigne": ""})
 
 
 def hit(n: int, source="guide.pdf", page=3, section=None, texte="Choisir un mot de passe long de 12 caractères."):
@@ -299,3 +308,129 @@ def test_ask_errors(tmp_path):
     client.post("/index")
     r = client.post("/ask", json={"question": "Mot de passe ?"})
     assert r.status_code == 503 and "injoignable" in r.json()["detail"]
+
+
+# --------------------------------------------------------------------------- #
+# Reformulation of the question (extra step before Étape 8, 25/11)
+# --------------------------------------------------------------------------- #
+NOISY = "liste moi les conisgnes pour choisir un mot de pase, je veux la réponse est sous forme liste -"
+
+
+class ScriptedLLM(FakeLLM):
+    """A fake LLM whose reformulation is a fixed text (valid JSON or not)."""
+
+    def __init__(self, reformulation: str, text: str = "Un mot de passe long [1].", fail_reformulation=False):
+        super().__init__(text)
+        self.reformulation, self.fail_reformulation = reformulation, fail_reformulation
+
+    def reformulation_text(self, messages) -> str:
+        if self.fail_reformulation:
+            raise LLMUnavailableError("le LLM n'a pas répondu en 60 s")
+        return self.reformulation
+
+
+class RecordingEmbedder(FakeEmbedder):
+    """Keeps the texts that were really searched."""
+
+    def __init__(self):
+        super().__init__()
+        self.searched: list[str] = []
+
+    def embed_queries(self, questions):
+        self.searched += questions
+        return super().embed_queries(questions)
+
+
+GOOD_JSON = json.dumps({"recherche": "consignes pour choisir un mot de passe",
+                        "consigne": "répondre sous forme de liste"}, ensure_ascii=False)
+
+
+@pytest.mark.parametrize("text, expected", [
+    (GOOD_JSON, ("consignes pour choisir un mot de passe", "répondre sous forme de liste", None)),
+    ("```json\n" + GOOD_JSON + "\n```", ("consignes pour choisir un mot de passe", "répondre sous forme de liste", None)),
+    ('{"recherche": "  mot   de passe ", "consigne": null}', ("mot de passe", "", None)),
+    ("Voici la question reformulée : mot de passe", (NOISY, "", "réponse non JSON")),
+    ('["mot de passe"]', (NOISY, "", "champ « recherche » absent")),
+    ('{"consigne": "liste"}', (NOISY, "", "champ « recherche » absent")),
+    ('{"recherche": "", "consigne": "liste"}', (NOISY, "", "recherche vide")),
+    ('{"recherche": "mot de passe", "consigne": 3}', (NOISY, "", "champ « consigne » invalide")),
+    (json.dumps({"recherche": NOISY + " et aussi la double authentification, les gestionnaires", "consigne": ""}),
+     (NOISY, "", "recherche plus longue que la question (ajout possible)")),
+])
+def test_parse_reformulation_falls_back_to_the_question(text, expected):
+    from phishrag.rag import parse_reformulation
+
+    assert parse_reformulation(text, NOISY) == expected
+
+
+def test_long_consigne_is_cut():
+    from phishrag.rag import parse_reformulation
+
+    _, consigne, reason = parse_reformulation(json.dumps({"recherche": "mot de passe", "consigne": "mot " * 100}),
+                                              NOISY, max_consigne=50)
+    assert reason is None and len(consigne) <= 51 and consigne.endswith("…")
+
+
+def test_switch_off_gives_exactly_the_messages_of_etape_5(store):
+    llm = FakeLLM("Choisissez un mot de passe long [1].")
+    res = RAGPipeline(store, FakeEmbedder(), llm, k=3, widen=False).answer(NOISY)   # default: off
+    assert len(llm.calls) == 1 and llm.calls[0][1] == {}           # one call, no JSON, no special option
+    hits = RAGPipeline(store, FakeEmbedder(), FakeLLM(), k=3, widen=False).retrieve(NOISY)
+    assert llm.messages == build_messages(NOISY, hits)               # same prompt as before the switch existed
+    assert llm.messages[1]["content"].endswith(f"Question : {NOISY}\n\nRéponse :")
+    assert res["reformulation"] is None and res["question"] == NOISY
+
+
+def test_reformulation_searches_the_rewritten_text_and_gives_the_consigne_to_the_llm(store):
+    from phishrag.rag import REFORMULATION_SCHEMA
+
+    llm, emb = ScriptedLLM(GOOD_JSON), RecordingEmbedder()
+    res = RAGPipeline(store, emb, llm, k=2, widen=False).answer(NOISY, reformulate=True)
+    (ref_msgs, ref_kwargs), (final_msgs, final_kwargs) = llm.calls
+    assert ref_kwargs["schema"] == REFORMULATION_SCHEMA                  # Ollama JSON format
+    assert ref_kwargs["options"]["temperature"] == 0 and ref_kwargs["options"]["seed"] == 42
+    assert ref_msgs[-1]["content"] == f"Question : {NOISY}"
+    assert emb.searched == ["consignes pour choisir un mot de passe"]    # the search uses "recherche" only
+    user = final_msgs[1]["content"]
+    assert "Question : consignes pour choisir un mot de passe" in user
+    assert "Consigne de présentation demandée par l'utilisateur : répondre sous forme de liste" in user
+    # the consigne changes only the form: citations and refusal are still required
+    assert "seulement la forme" in user and "[n]" in user and "« Je ne sais pas. »" in user
+    assert final_msgs[0]["content"] == SYSTEM_PROMPT                     # the system prompt does not change
+    ref = res["reformulation"]
+    assert ref["utilisee"] and ref["repli"] is None and ref["consigne"] == "répondre sous forme de liste"
+    assert ref["duree_s"] >= 0 and res["question"] == NOISY              # the user's question is kept as typed
+
+
+@pytest.mark.parametrize("llm, reason", [
+    (ScriptedLLM("je ne comprends pas la demande"), "réponse non JSON"),
+    (ScriptedLLM('{"recherche": "", "consigne": ""}'), "recherche vide"),
+    (ScriptedLLM("", fail_reformulation=True), "n'a pas répondu"),
+])
+def test_reformulation_failure_uses_the_original_question(store, llm, reason):
+    emb = RecordingEmbedder()
+    res = RAGPipeline(store, emb, llm, k=2, widen=False).answer(NOISY, reformulate=True)
+    assert emb.searched == [NOISY]                                       # fallback: the question as typed
+    assert "Consigne de présentation" not in llm.messages[1]["content"]
+    assert llm.messages[1]["content"].endswith(f"Question : {NOISY}\n\nRéponse :")
+    assert not res["reformulation"]["utilisee"] and reason in res["reformulation"]["repli"]
+    assert res["reponse"] == "Un mot de passe long [1]."                 # the answer is still given
+
+
+def test_ask_route_switch(tmp_path):
+    client = make_client(tmp_path, ScriptedLLM(GOOD_JSON, "Choisissez un mot de passe long [1]."))
+    client.post("/index")
+    off = client.post("/ask", json={"question": NOISY, "k": 2}).json()   # default: off
+    assert off["reformulation"] is None
+    on = client.post("/ask", json={"question": NOISY, "k": 2, "reformulation": True}).json()
+    assert on["reformulation"]["recherche"] == "consignes pour choisir un mot de passe"
+    assert on["reformulation"]["consigne"] == "répondre sous forme de liste" and on["question"] == NOISY
+    # the fake embedding model only recognises "mot de passe": the typo "mot de pase" hides it,
+    # the corrected text finds the password passage (guide.pdf, page 3) first
+    assert on["sources"][0]["localisation"] == "page 3" and on["sources"][0]["source"] == "guide.pdf"
+    assert on["citations"] == [1]
+
+
+def test_reformulation_is_off_by_default_in_config():
+    assert get_config()["reformulation"]["active_par_defaut"] is False
+    assert get_config()["reformulation"]["temperature"] == 0

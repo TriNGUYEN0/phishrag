@@ -147,6 +147,9 @@ def view_question() -> None:
         r = asked[options.index(choice)]["reponse"]
         sources, with_citations = r["sources"], True
         st.markdown(f"**Question :** {r['question']}")
+        ref = r.get("reformulation")
+        if ref and ref.get("utilisee"):  # the passages were found with the rewritten question
+            st.markdown(f"**Texte cherché (reformulé) :** {ref['recherche']}")
         st.caption("Réponse : " + ("refus (« Je ne sais pas »)" if r["refus"] else
                                    f"cite {', '.join(f'[{n}]' for n in r['citations']) or 'aucun passage'}"))
     else:

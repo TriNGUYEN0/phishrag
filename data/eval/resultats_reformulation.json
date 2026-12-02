@@ -1,0 +1,1809 @@
+{
+ "date": "2026-11-25",
+ "modele": "gemma4:e4b",
+ "prompt_reformulation": "Tu prépares la question d'un utilisateur avant une recherche dans des documents. Tu ne réponds JAMAIS à la question.\nÉcris seulement un objet JSON avec deux champs :\n- \"recherche\" : ce qu'il faut chercher dans les documents. Corrige les fautes d'orthographe et les abréviations du langage oral. Garde la langue de la question (une question en anglais reste en anglais). Garde tous les mots importants : noms, sigles, numéros, dates. N'ajoute aucune idée, aucun mot-clé, aucune réponse. Retire seulement la demande de forme, les salutations, les remerciements et le récit personnel. Ne transforme pas la question en liste de mots-clés : si elle est déjà correcte et sans demande de forme, recopie-la mot pour mot.\n- \"consigne\" : la demande de forme de la réponse (liste, tableau, réponse courte, nombre de phrases ou de points…), en une phrase courte en français. Écris \"\" s'il n'y a aucune demande de forme.\n\nExemples (sujet sans rapport) :\nQuestion : stp donne moi en tableau les horraires de la mediatheque le samedi\n{\"recherche\": \"horaires de la médiathèque le samedi\", \"consigne\": \"répondre sous forme de tableau\"}\nQuestion : Combien coûte l'abonnement annuel à la médiathèque ?\n{\"recherche\": \"Combien coûte l'abonnement annuel à la médiathèque ?\", \"consigne\": \"\"}\nQuestion : how long can i borow a dvd ? one sentence please\n{\"recherche\": \"how long can I borrow a DVD?\", \"consigne\": \"répondre en une phrase\"}",
+ "reglages": {
+  "active_par_defaut": false,
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 200,
+  "delai_s": 60,
+  "ajout_max_caracteres": 20,
+  "consigne_max_caracteres": 200
+ },
+ "reformulations": {
+  "Q01": {
+   "question_origine": "Selon Cybermalveillance.gouv.fr, quelle place l'hameçonnage occupe-t-il parmi les menaces en 2025 et de combien a-t-il progressé ?",
+   "recherche": "Cybermalveillance.gouv.fr hameçonnage place menaces 2025 progression",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.44,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Cybermalveillance.gouv.fr hameçonnage place menaces 2025 progression\", \"consigne\": \"\"}"
+  },
+  "Q02": {
+   "question_origine": "Quelle peine encourt l'auteur d'un hameçonnage pour la collecte de données personnelles par un moyen frauduleux (article 226-18 du code pénal) ?",
+   "recherche": "peine encourue auteur hameçonnage collecte données personnelles moyen frauduleux article 226-18 code pénal",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.58,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"peine encourue auteur hameçonnage collecte données personnelles moyen frauduleux article 226-18 code pénal\", \"consigne\": \"\"}"
+  },
+  "Q03": {
+   "question_origine": "Quelle politique DMARC l'ANSSI recommande-t-elle d'appliquer dans un premier temps, et pourquoi ?",
+   "recherche": "politique DMARC recommandée par l'ANSSI à appliquer dans un premier temps et pourquoi",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.08,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"politique DMARC recommandée par l'ANSSI à appliquer dans un premier temps et pourquoi\", \"consigne\": \"\"}"
+  },
+  "Q04": {
+   "question_origine": "Combien de mécanismes ou modificateurs provoquant une requête DNS une évaluation SPF peut-elle traiter au maximum, et que se passe-t-il si la limite est dépassée ?",
+   "recherche": "Combien de mécanismes ou modificateurs provoquant une requête DNS une évaluation SPF peut-elle traiter au maximum, et que se passe-t-il si la limite est dépassée ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.48,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Combien de mécanismes ou modificateurs provoquant une requête DNS une évaluation SPF peut-elle traiter au maximum, et que se passe-t-il si la limite est dépassée ?\", \"consigne\": \"\"}"
+  },
+  "Q05": {
+   "question_origine": "Dans la nouvelle version de DMARC (RFC 9989, 2026), par quoi la balise « pct » est-elle remplacée ?",
+   "recherche": "RFC 9989 2026 balise pct remplacement",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.5,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"RFC 9989 2026 balise pct remplacement\", \"consigne\": \"\"}"
+  },
+  "Q06": {
+   "question_origine": "D'après la note d'alerte du C4 de mars 2026, comment un QR code reçu par message permet-il de prendre le contrôle d'un compte de messagerie instantanée ?",
+   "recherche": "note d'alerte C4 mars 2026 QR code message contrôle compte de messagerie instantanée",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 9.7,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"note d'alerte C4 mars 2026 QR code message contrôle compte de messagerie instantanée\", \"consigne\": \"\"}"
+  },
+  "Q07": {
+   "question_origine": "Un collaborateur a saisi son mot de passe Office 365 sur une page d'hameçonnage. Pourquoi réinitialiser le mot de passe ne suffit-il pas, et quelles règles de la boîte aux lettres faut-il contrôler ?",
+   "recherche": "Pourquoi réinitialiser le mot de passe Office 365 ne suffit-il pas après une saisie sur une page d'hameçonnage et quelles règles de la boîte aux lettres faut-il contrôler ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 9.98,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Pourquoi réinitialiser le mot de passe Office 365 ne suffit-il pas après une saisie sur une page d'hameçonnage et quelles règles de la boîte aux lettres faut-il contrôler ?\", \"consigne\": \"\"}"
+  },
+  "Q08": {
+   "question_origine": "Pourquoi SPF ne suffit-il pas à lui seul à empêcher l'usurpation d'un domaine de messagerie, et qu'ajoute DMARC ?",
+   "recherche": "Pourquoi SPF ne suffit-il pas à lui seul à empêcher l'usurpation d'un domaine de messagerie, et qu'ajoute DMARC ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.49,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Pourquoi SPF ne suffit-il pas à lui seul à empêcher l'usurpation d'un domaine de messagerie, et qu'ajoute DMARC ?\", \"consigne\": \"\"}"
+  },
+  "Q09": {
+   "question_origine": "Qu'est-ce que l'ingénierie sociale en sécurité de l'information ?",
+   "recherche": "Qu'est-ce que l'ingénierie sociale en sécurité de l'information ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.06,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Qu'est-ce que l'ingénierie sociale en sécurité de l'information ?\", \"consigne\": \"\"}"
+  },
+  "Q10": {
+   "question_origine": "Quel numéro peut-on appeler pour signaler une tentative d'hameçonnage à Info Escroqueries, et à quels horaires ?",
+   "recherche": "numéro de téléphone pour signaler une tentative d'hameçonnage à Info Escroqueries et horaires",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.87,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"numéro de téléphone pour signaler une tentative d'hameçonnage à Info Escroqueries et horaires\", \"consigne\": \"\"}"
+  },
+  "Q11": {
+   "question_origine": "Selon le rapport « Cost of a Data Breach » d'IBM, quel est le coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage ?",
+   "recherche": "rapport Cost of a Data Breach IBM coût moyen violation de données vecteur initial hameçonnage",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.42,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"rapport Cost of a Data Breach IBM coût moyen violation de données vecteur initial hameçonnage\", \"consigne\": \"\"}"
+  },
+  "Q12": {
+   "question_origine": "Une entreprise est victime d'une escroquerie aux faux ordres de virement et le virement est déjà parti. Que doit-elle faire auprès de sa banque ?",
+   "recherche": "entreprise victime d'escroquerie aux faux ordres de virement virement déjà parti que faire auprès de sa banque",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 9.26,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"entreprise victime d'escroquerie aux faux ordres de virement virement déjà parti que faire auprès de sa banque\", \"consigne\": \"\"}"
+  },
+  "Q13": {
+   "question_origine": "D'après le guide d'hygiène informatique de l'ANSSI, pourquoi faut-il interdire la redirection des messages professionnels vers une messagerie personnelle ?",
+   "recherche": "guide d'hygiène informatique de l'ANSSI pourquoi interdire la redirection des messages professionnels vers une messagerie personnelle",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.61,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"guide d'hygiène informatique de l'ANSSI pourquoi interdire la redirection des messages professionnels vers une messagerie personnelle\", \"consigne\": \"\"}"
+  },
+  "Q14": {
+   "question_origine": "Selon l'ANSSI, comment le groupe Scattered Spider a-t-il utilisé l'hameçonnage pour attaquer des environnements cloud ?",
+   "recherche": "ANSSI Scattered Spider hameçonnage environnements cloud",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.66,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"ANSSI Scattered Spider hameçonnage environnements cloud\", \"consigne\": \"\"}"
+  },
+  "Q15": {
+   "question_origine": "Un particulier victime d'hameçonnage veut porter plainte. Quelle association peut l'aider gratuitement, et à quel numéro ?",
+   "recherche": "association gratuite pour aider un particulier victime d'hameçonnage et numéro de contact",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.97,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"association gratuite pour aider un particulier victime d'hameçonnage et numéro de contact\", \"consigne\": \"\"}"
+  },
+  "Q16": {
+   "question_origine": "Selon la CNIL, que faut-il faire d'un message douteux reçu sur sa messagerie professionnelle ?",
+   "recherche": "Selon la CNIL, que faut-il faire d'un message douteux reçu sur sa messagerie professionnelle ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.88,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Selon la CNIL, que faut-il faire d'un message douteux reçu sur sa messagerie professionnelle ?\", \"consigne\": \"\"}"
+  },
+  "Q17": {
+   "question_origine": "Qui a créé le mot « hameçonnage », et en quelle année ?",
+   "recherche": "Qui a créé le mot hameçonnage et en quelle année ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.8,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Qui a créé le mot hameçonnage et en quelle année ?\", \"consigne\": \"\"}"
+  },
+  "Q18": {
+   "question_origine": "Dans la RFC 7489 (DMARC, 2015), à quoi sert la balise « pct » et quelle est sa valeur par défaut ?",
+   "recherche": "RFC 7489 DMARC 2015 balise pct valeur par défaut",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.49,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"RFC 7489 DMARC 2015 balise pct valeur par défaut\", \"consigne\": \"\"}"
+  },
+  "Q19": {
+   "question_origine": "Dans le modèle de charte informatique du GHR, quand un courriel est-il considéré comme personnel, et sinon comment est-il considéré ?",
+   "recherche": "modèle de charte informatique du GHR courriel personnel considération",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.08,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"modèle de charte informatique du GHR courriel personnel considération\", \"consigne\": \"\"}"
+  },
+  "Q20": {
+   "question_origine": "Selon MITRE ATT&CK, qu'est-ce que le « spearphishing » ?",
+   "recherche": "Selon MITRE ATT&CK, qu'est-ce que le spearphishing ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.65,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Selon MITRE ATT&CK, qu'est-ce que le spearphishing ?\", \"consigne\": \"\"}"
+  },
+  "Q21": {
+   "question_origine": "Comment un serveur qui reçoit un courriel signé avec DKIM trouve-t-il la clé publique, et sous quel nom DNS cette clé est-elle publiée ?",
+   "recherche": "Comment un serveur qui reçoit un courriel signé avec DKIM trouve-t-il la clé publique, et sous quel nom DNS cette clé est-elle publiée ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.26,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Comment un serveur qui reçoit un courriel signé avec DKIM trouve-t-il la clé publique, et sous quel nom DNS cette clé est-elle publiée ?\", \"consigne\": \"\"}"
+  },
+  "Q22": {
+   "question_origine": "Pourquoi une liste de diffusion peut-elle casser une signature DKIM, et quel protocole permet de garder le résultat de l'authentification à travers les intermédiaires ?",
+   "recherche": "Pourquoi une liste de diffusion peut-elle casser une signature DKIM, et quel protocole permet de garder le résultat de l'authentification à travers les intermédiaires ?",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.42,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Pourquoi une liste de diffusion peut-elle casser une signature DKIM, et quel protocole permet de garder le résultat de l'authentification à travers les intermédiaires ?\", \"consigne\": \"\"}"
+  },
+  "B01": {
+   "question_origine": "c'est quoi le numero pour signaler un hameconage a info escroquerie et les horraires ?? repond en une phrase stp",
+   "recherche": "numéro pour signaler un hameçonnage à Info Escroquerie et les horaires",
+   "consigne": "répondre en une phrase",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.21,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"numéro pour signaler un hameçonnage à Info Escroquerie et les horaires\", \"consigne\": \"répondre en une phrase\"}"
+  },
+  "B02": {
+   "question_origine": "Bonjour, je suis étudiant et je prépare un exposé pour mon cours de droit sur la cybercriminalité. Mon professeur nous a parlé de l'article 226-18 du code pénal. Pouvez-vous me dire quelle peine risque l'auteur d'un hameçonnage qui collecte des données personnelles de façon frauduleuse ? Merci beaucoup d'avance pour votre aide.",
+   "recherche": "peine pour hameçonnage qui collecte des données personnelles de façon frauduleuse article 226-18 du code pénal",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 9.07,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"peine pour hameçonnage qui collecte des données personnelles de façon frauduleuse article 226-18 du code pénal\", \"consigne\": \"\"}"
+  },
+  "B03": {
+   "question_origine": "politique dmarc recommander par l'anssi au debut et pk ? fais moi un tableau",
+   "recherche": "politique DMARC recommandée par l'ANSSI au début et pourquoi",
+   "consigne": "répondre sous forme de tableau",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.24,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"politique DMARC recommandée par l'ANSSI au début et pourquoi\", \"consigne\": \"répondre sous forme de tableau\"}"
+  },
+  "B04": {
+   "question_origine": "SPF limite de requete DNS combien max et si on depasse ça fait quoi, reponse en liste a puces",
+   "recherche": "SPF limite de requête DNS combien max et si on dépasse ça fait quoi",
+   "consigne": "répondre en liste à puces",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.98,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"SPF limite de requête DNS combien max et si on dépasse ça fait quoi\", \"consigne\": \"répondre en liste à puces\"}"
+  },
+  "B05": {
+   "question_origine": "jveux comprendre pourquoi le spf suffit pas tout seul contre l'usurpation de domaine, et dmarc il ajoute quoi?? explique simplement en 3 points",
+   "recherche": "pourquoi le SPF ne suffit pas seul contre l'usurpation de domaine et qu'ajoute DMARC",
+   "consigne": "expliquer en 3 points",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.24,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"pourquoi le SPF ne suffit pas seul contre l'usurpation de domaine et qu'ajoute DMARC\", \"consigne\": \"expliquer en 3 points\"}"
+  },
+  "B06": {
+   "question_origine": "définition ingénierie sociale en sécu de l'info, réponse courte s'il te plaît",
+   "recherche": "définition ingénierie sociale en sécurité de l'information",
+   "consigne": "répondre en réponse courte",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.8,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"définition ingénierie sociale en sécurité de l'information\", \"consigne\": \"répondre en réponse courte\"}"
+  },
+  "B07": {
+   "question_origine": "selon la cnil je fais quoi si je recois un mail douteux sur ma messagerie pro ? donne les étapes numérotées",
+   "recherche": "CNIL mail douteux messagerie professionnelle étapes",
+   "consigne": "donner les étapes numérotées",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.04,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"CNIL mail douteux messagerie professionnelle étapes\", \"consigne\": \"donner les étapes numérotées\"}"
+  },
+  "B08": {
+   "question_origine": "Notre comptable vient de se faire avoir par une arnaque au faux ordre de virement, le virement est deja parti hier soir et on panique un peu. Qu'est ce qu'on doit faire avec notre banque maintenant ? Réponds sous forme de liste d'actions.",
+   "recherche": "Que faire avec sa banque après une arnaque au faux ordre de virement dont le virement est parti hier soir ?",
+   "consigne": "répondre sous forme de liste d'actions",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.98,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"Que faire avec sa banque après une arnaque au faux ordre de virement dont le virement est parti hier soir ?\", \"consigne\": \"répondre sous forme de liste d'actions\"}"
+  },
+  "B09": {
+   "question_origine": "what is spearphising acording to mitre att&ck ? answer in two sentences",
+   "recherche": "what is spearphishing according to MITRE ATT&CK?",
+   "consigne": "répondre en deux phrases",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.82,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"what is spearphishing according to MITRE ATT&CK?\", \"consigne\": \"répondre en deux phrases\"}"
+  },
+  "B10": {
+   "question_origine": "victime de phishing je veux porter plainte, quelle asso peut m'aider gratuitement et c'est quel numéro, juste le nom et le numéro",
+   "recherche": "association gratuite pour porter plainte contre le phishing et numéro de contact",
+   "consigne": "donner uniquement le nom de l'association et son numéro de téléphone",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.93,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"association gratuite pour porter plainte contre le phishing et numéro de contact\", \"consigne\": \"donner uniquement le nom de l'association et son numéro de téléphone\"}"
+  },
+  "B11": {
+   "question_origine": "ki a inventé le mot hameçonnage et en quelle anné",
+   "recherche": "qui a inventé le mot hameçonnage et en quelle année",
+   "consigne": "",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.42,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"qui a inventé le mot hameçonnage et en quelle année\", \"consigne\": \"\"}"
+  },
+  "B12": {
+   "question_origine": "dans le rapport cost of a data breach d'IBM c'est combien le cout moyen d'une fuite de donées quand ça commence par du phishing ? en tableau",
+   "recherche": "rapport cost of a data breach d'IBM coût moyen d'une fuite de données phishing",
+   "consigne": "répondre sous forme de tableau",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 8.56,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"rapport cost of a data breach d'IBM coût moyen d'une fuite de données phishing\", \"consigne\": \"répondre sous forme de tableau\"}"
+  },
+  "D00": {
+   "question_origine": "liste moi les conisgnes pour détecter un phishing, je veux la réponse est sous forme liste -",
+   "recherche": "consignes pour détecter un phishing",
+   "consigne": "répondre sous forme de liste",
+   "utilisee": true,
+   "repli": null,
+   "duree_s": 7.74,
+   "modele": "gemma4:e4b",
+   "reponse_brute": "{\"recherche\": \"consignes pour détecter un phishing\", \"consigne\": \"répondre sous forme de liste\"}"
+  }
+ },
+ "resume_reformulation": {
+  "n": 35,
+  "utilisees": 35,
+  "replis": {},
+  "avec_consigne": 11,
+  "duree_moyenne_s": 8.31,
+  "duree_max_s": 9.98
+ },
+ "recherche": {
+  "questions_propres": {
+   "sans_reformulation": {
+    "global": {
+     "hit@1": 0.81,
+     "hit@3": 0.952,
+     "hit@5": 1.0,
+     "mrr": 0.885,
+     "n": 21
+    },
+    "rangs": {
+     "Q01": 1,
+     "Q02": 2,
+     "Q03": 1,
+     "Q04": 1,
+     "Q05": 2,
+     "Q06": 1,
+     "Q07": 1,
+     "Q08": 1,
+     "Q09": 1,
+     "Q10": 1,
+     "Q12": 1,
+     "Q13": 1,
+     "Q14": 1,
+     "Q15": 1,
+     "Q16": 1,
+     "Q17": 1,
+     "Q18": 4,
+     "Q19": 1,
+     "Q20": 1,
+     "Q21": 3,
+     "Q22": 1
+    }
+   },
+   "avec_reformulation": {
+    "global": {
+     "hit@1": 0.81,
+     "hit@3": 0.905,
+     "hit@5": 0.905,
+     "mrr": 0.849,
+     "n": 21
+    },
+    "rangs": {
+     "Q01": 1,
+     "Q02": 1,
+     "Q03": 1,
+     "Q04": 1,
+     "Q05": null,
+     "Q06": 1,
+     "Q07": 1,
+     "Q08": 1,
+     "Q09": 1,
+     "Q10": 1,
+     "Q12": 1,
+     "Q13": 1,
+     "Q14": 1,
+     "Q15": 1,
+     "Q16": 1,
+     "Q17": 1,
+     "Q18": null,
+     "Q19": 2,
+     "Q20": 1,
+     "Q21": 3,
+     "Q22": 1
+    }
+   }
+  },
+  "questions_bruitees": {
+   "sans_reformulation": {
+    "global": {
+     "hit@1": 0.455,
+     "hit@3": 0.909,
+     "hit@5": 1.0,
+     "mrr": 0.644,
+     "n": 11
+    },
+    "rangs": {
+     "B01": 3,
+     "B02": 3,
+     "B03": 4,
+     "B04": 2,
+     "B05": 3,
+     "B06": 1,
+     "B07": 1,
+     "B08": 1,
+     "B09": 1,
+     "B10": 3,
+     "B11": 1
+    }
+   },
+   "avec_reformulation": {
+    "global": {
+     "hit@1": 0.636,
+     "hit@3": 0.818,
+     "hit@5": 1.0,
+     "mrr": 0.773,
+     "n": 11
+    },
+    "rangs": {
+     "B01": 1,
+     "B02": 2,
+     "B03": 1,
+     "B04": 4,
+     "B05": 1,
+     "B06": 1,
+     "B07": 2,
+     "B08": 1,
+     "B09": 1,
+     "B10": 4,
+     "B11": 1
+    }
+   }
+  }
+ },
+ "ask": [
+  {
+   "id": "D00",
+   "origine": "D00",
+   "reformulation": false,
+   "question": "liste moi les conisgnes pour détecter un phishing, je veux la réponse est sous forme liste -",
+   "reponse": "Je ne sais pas.",
+   "refus": true,
+   "citations": [],
+   "sans_citation": false,
+   "sources": [
+    "[1] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+    "[2] cnil_fiche-gare-a-l-hameconnage_2026.pdf page 4",
+    "[3] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 10",
+    "[4] cnil_fiche-gare-a-l-hameconnage_2026.pdf page 4",
+    "[5] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 3.41,
+   "duree_totale_s": 3.59,
+   "note": null
+  },
+  {
+   "id": "D00",
+   "origine": "D00",
+   "reformulation": true,
+   "question": "liste moi les conisgnes pour détecter un phishing, je veux la réponse est sous forme liste -",
+   "reponse": "Voici les signes d'alerte d'un mail frauduleux pour reconnaître un phishing [4] :\n* Offre alléchante [4]\n* Apparence suspecte [4]\n* Pièce jointe inattendue [4]\n* Adresse d’expédition fantaisiste [4]",
+   "refus": false,
+   "citations": [
+    4
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+    "[2] cybermalveillance_que-faire-phishing_2026.html section 5",
+    "[3] cnil_phishing-detecter-message-malveillant_2015.html section 1",
+    "[4] cybermalveillance_que-faire-phishing_2026.html section 5 (citée)",
+    "[5] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1"
+   ],
+   "recherche": "consignes pour détecter un phishing",
+   "consigne": "répondre sous forme de liste",
+   "repli": null,
+   "forme_respectee": true,
+   "elements_de_liste_cites": "4/4",
+   "duree_reformulation_s": 4.06,
+   "duree_llm_s": 7.88,
+   "duree_totale_s": 12.13,
+   "note": null
+  },
+  {
+   "id": "B01",
+   "origine": "Q10",
+   "reformulation": false,
+   "question": "c'est quoi le numero pour signaler un hameconage a info escroquerie et les horraires ?? repond en une phrase stp",
+   "reponse": "Pour signaler un hameçonnage à Info Escroqueries, vous pouvez contacter le 0 805 805 817, et ce service est disponible du lundi au vendredi de 9h à 18h30 [2][3][5].",
+   "refus": false,
+   "citations": [
+    2,
+    3,
+    5
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] cybermalveillance_que-faire-phishing_2026.html section 6",
+    "[2] cnil_phishing-detecter-message-malveillant_2015.html section 5 (citée)",
+    "[3] dgccrf_hameconnage-comment-faire_2026.html section 2 (citée)",
+    "[4] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+    "[5] dgccrf_hameconnage-comment-faire_2026.html section 2 (citée)"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 22.3,
+   "duree_totale_s": 22.45,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "3/3",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B01",
+   "origine": "Q10",
+   "reformulation": true,
+   "question": "c'est quoi le numero pour signaler un hameconage a info escroquerie et les horraires ?? repond en une phrase stp",
+   "reponse": "Pour signaler un hameçonnage à Info Escroqueries, vous pouvez contacter le 0 805 805 817 [1][2][5]. Ce service est disponible du lundi au vendredi de 9h à 18h30 [1][2][5].",
+   "refus": false,
+   "citations": [
+    1,
+    2,
+    5
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] dgccrf_hameconnage-comment-faire_2026.html section 2 (citée)",
+    "[2] cnil_phishing-detecter-message-malveillant_2015.html section 5 (citée)",
+    "[3] cybermalveillance_que-faire-phishing_2026.html section 6",
+    "[4] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+    "[5] cnil_phishing-detecter-message-malveillant_2015.html section 5 (citée)"
+   ],
+   "recherche": "numéro pour signaler un hameçonnage à Info Escroquerie et les horaires",
+   "consigne": "répondre en une phrase",
+   "repli": null,
+   "forme_respectee": false,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": 8.36,
+   "duree_llm_s": 22.24,
+   "duree_totale_s": 30.84,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "3/3",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B03",
+   "origine": "Q03",
+   "reformulation": false,
+   "question": "politique dmarc recommander par l'anssi au debut et pk ? fais moi un tableau",
+   "reponse": "Il est recommandé de configurer DMARC pour les domaines de messagerie électronique de l'entité [3]. Dans un premier temps, il est conseillé d'analyser les statistiques d'utilisation en utilisant une politique d'acceptation de tous les courriels (p=none) [4]. Cette approche est recommandée avant d'activer une politique plus stricte [4]. Je ne sais pas.",
+   "refus": true,
+   "citations": [
+    3,
+    4
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] anssi_guide-interconnexion-internet_2020.pdf page 50",
+    "[2] anssi_guide-interconnexion-internet_2020.pdf page 50",
+    "[3] anssi_guide-interconnexion-internet_2020.pdf page 54 (citée)",
+    "[4] anssi_guide-interconnexion-internet_2020.pdf page 51 (citée)",
+    "[5] anssi_guide-interconnexion-internet_2020.pdf page 50"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 20.68,
+   "duree_totale_s": 20.8,
+   "note": {
+    "refus": true,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": true
+   }
+  },
+  {
+   "id": "B03",
+   "origine": "Q03",
+   "reformulation": true,
+   "question": "politique dmarc recommander par l'anssi au debut et pk ? fais moi un tableau",
+   "reponse": "| Recommandation Initiale | Justification |\n| :--- | :--- |\n| Analyser les statistiques d’utilisation sur la base [5] | Il est recommandé de configurer DMARC pour les domaines de messagerie électronique de l’entité [5]. |",
+   "refus": false,
+   "citations": [
+    5
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] anssi_guide-interconnexion-internet_2020.pdf page 51",
+    "[2] anssi_guide-interconnexion-internet_2020.pdf page 50",
+    "[3] anssi_guide-interconnexion-internet_2020.pdf page 50",
+    "[4] anssi_guide-interconnexion-internet_2020.pdf page 50",
+    "[5] anssi_guide-interconnexion-internet_2020.pdf page 51 (citée)"
+   ],
+   "recherche": "politique DMARC recommandée par l'ANSSI au début et pourquoi",
+   "consigne": "répondre sous forme de tableau",
+   "repli": null,
+   "forme_respectee": true,
+   "elements_de_liste_cites": "1/1",
+   "duree_reformulation_s": 8.88,
+   "duree_llm_s": 20.1,
+   "duree_totale_s": 29.27,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "1/2",
+    "juste": false,
+    "partielle": true,
+    "source_citee_juste": true,
+    "juste_et_sourcee": false,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B04",
+   "origine": "Q04",
+   "reformulation": false,
+   "question": "SPF limite de requete DNS combien max et si on depasse ça fait quoi, reponse en liste a puces",
+   "reponse": "* Les implémentations SPF doivent limiter le nombre total de termes qui provoquent des requêtes DNS à 10 pendant l'évaluation SPF [2].\n* Si cette limite est dépassée, l'implémentation doit retourner \"permerror\" [2].\n* Les implémentations SPF devraient limiter les \"void lookups\" à deux [4].\n* Dépasser cette limite produit un résultat \"permerror\" [4].",
+   "refus": false,
+   "citations": [
+    2,
+    4
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] ietf_rfc7208-spf_2014.txt page 13",
+    "[2] ietf_rfc7208-spf_2014.txt page 17 (citée)",
+    "[3] ietf_rfc7208-spf_2014.txt page 13",
+    "[4] ietf_rfc7208-spf_2014.txt page 18 (citée)",
+    "[5] ietf_rfc7208-spf_2014.txt page 43"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": "4/4",
+   "duree_reformulation_s": null,
+   "duree_llm_s": 21.92,
+   "duree_totale_s": 22.1,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B04",
+   "origine": "Q04",
+   "reformulation": true,
+   "question": "SPF limite de requete DNS combien max et si on depasse ça fait quoi, reponse en liste a puces",
+   "reponse": "* Les mécanismes et modificateurs qui provoquent des requêtes DNS doivent être limités à 10 au cours de l'évaluation SPF [4].\n* Si cette limite est dépassée, l'implémentation doit retourner \"permerror\" [4].\n* Pour le mécanisme \"mx\", si plus de 10 enregistrements d'adresse (\"A\" ou \"AAAA\") sont interrogés, le mécanisme \"mx\" doit produire un résultat \"permerror\" [3].\n* Les implémentations SPF devraient limiter les \"void lookups\" à deux [2].",
+   "refus": false,
+   "citations": [
+    4,
+    3,
+    2
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] ietf_rfc7208-spf_2014.txt page 43",
+    "[2] ietf_rfc7208-spf_2014.txt page 18 (citée)",
+    "[3] ietf_rfc7208-spf_2014.txt page 18 (citée)",
+    "[4] ietf_rfc7208-spf_2014.txt page 17 (citée)",
+    "[5] ietf_rfc7208-spf_2014.txt page 13"
+   ],
+   "recherche": "SPF limite de requête DNS combien max et si on dépasse ça fait quoi",
+   "consigne": "répondre en liste à puces",
+   "repli": null,
+   "forme_respectee": true,
+   "elements_de_liste_cites": "4/4",
+   "duree_reformulation_s": 7.78,
+   "duree_llm_s": 23.96,
+   "duree_totale_s": 31.87,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B07",
+   "origine": "Q16",
+   "reformulation": false,
+   "question": "selon la cnil je fais quoi si je recois un mail douteux sur ma messagerie pro ? donne les étapes numérotées",
+   "reponse": "Si vous avez un doute sur un message reçu, ne ouvrez pas les pièces jointes et ne répondez pas [1]. Si l'escroquerie vous est parvenue par spam, rendez-vous sur signal-spam.fr [1]. Pour un compte de messagerie professionnel, transférez le message au service informatique et au responsable de la sécurité des systèmes d'information de votre entreprise [1].",
+   "refus": false,
+   "citations": [
+    1
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] cnil_phishing-detecter-message-malveillant_2015.html section 3 (citée)",
+    "[2] cnil_fiche-gare-a-l-hameconnage_2026.pdf page 2",
+    "[3] cnil_fiche-gare-a-l-hameconnage_2026.pdf page 3",
+    "[4] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 8",
+    "[5] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 7"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 19.07,
+   "duree_totale_s": 19.24,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B07",
+   "origine": "Q16",
+   "reformulation": true,
+   "question": "selon la cnil je fais quoi si je recois un mail douteux sur ma messagerie pro ? donne les étapes numérotées",
+   "reponse": "1. Si vous avez un doute sur un message reçu, n'ouvrez pas les pièces jointes et ne répondez pas [2][5].\n2. Si l'escroquerie vous est parvenue par un spam, rendez-vous sur signal-spam.fr [2][5].\n3. Si c'est votre compte professionnel, transférez le message au service informatique et au responsable de la sécurité des systèmes d'information de votre entreprise pour vérification, et attendez leur réponse avant de supprimer le courrier électronique [2][5].",
+   "refus": false,
+   "citations": [
+    2,
+    5
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] cnil_fiche-gare-a-l-hameconnage_2026.pdf page 2",
+    "[2] cnil_phishing-detecter-message-malveillant_2015.html section 3 (citée)",
+    "[3] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 8",
+    "[4] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 17",
+    "[5] cnil_phishing-detecter-message-malveillant_2015.html section 3 (citée)"
+   ],
+   "recherche": "CNIL mail douteux messagerie professionnelle étapes",
+   "consigne": "donner les étapes numérotées",
+   "repli": null,
+   "forme_respectee": true,
+   "elements_de_liste_cites": "3/3",
+   "duree_reformulation_s": 8.19,
+   "duree_llm_s": 23.6,
+   "duree_totale_s": 32.0,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [
+     "3"
+    ],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B09",
+   "origine": "Q20",
+   "reformulation": false,
+   "question": "what is spearphising acording to mitre att&ck ? answer in two sentences",
+   "reponse": "Le spearphishing est un type de phishing ciblé [1][3]. Dans le spearphishing, un adversaire cible un individu, une entreprise ou une industrie spécifique [1][3].",
+   "refus": false,
+   "citations": [
+    1,
+    3
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] mitre_attack-t1566-phishing_2026.html section 1 (citée)",
+    "[2] mitre_attack-t1566-phishing_2026.html section 2",
+    "[3] mitre_attack-t1566-phishing_2026.html section 1 (citée)",
+    "[4] mitre_attack-t1566-phishing_2026.html section 3",
+    "[5] mitre_attack-t1566-phishing_2026.html section 2"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 18.09,
+   "duree_totale_s": 18.19,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B09",
+   "origine": "Q20",
+   "reformulation": true,
+   "question": "what is spearphising acording to mitre att&ck ? answer in two sentences",
+   "reponse": "Le spearphishing est un type d'hameçonnage qui cible un individu, une entreprise ou une industrie spécifique [1][2]. Les adversaires peuvent utiliser cette technique pour obtenir l'accès aux systèmes des victimes [1][2].",
+   "refus": false,
+   "citations": [
+    1,
+    2
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] mitre_attack-t1566-phishing_2026.html section 1 (citée)",
+    "[2] mitre_attack-t1566-phishing_2026.html section 1 (citée)",
+    "[3] mitre_attack-t1566-phishing_2026.html section 4",
+    "[4] mitre_attack-t1566-phishing_2026.html section 2",
+    "[5] mitre_attack-t1566-phishing_2026.html section 2"
+   ],
+   "recherche": "what is spearphishing according to MITRE ATT&CK?",
+   "consigne": "répondre en deux phrases",
+   "repli": null,
+   "forme_respectee": true,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": 7.5,
+   "duree_llm_s": 18.74,
+   "duree_totale_s": 26.34,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B10",
+   "origine": "Q15",
+   "reformulation": false,
+   "question": "victime de phishing je veux porter plainte, quelle asso peut m'aider gratuitement et c'est quel numéro, juste le nom et le numéro",
+   "reponse": "Une association de France Victimes peut vous accompagner gratuitement dans cette démarche [5]. Le numéro à contacter est le 116 006 [5].",
+   "refus": false,
+   "citations": [
+    5
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1",
+    "[2] cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+    "[3] cybermalveillance_que-faire-phishing_2026.html section 6",
+    "[4] cybermalveillance_que-faire-phishing_2026.html section 6",
+    "[5] cybermalveillance_que-faire-phishing_2026.html section 6 (citée)"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 18.59,
+   "duree_totale_s": 18.7,
+   "note": {
+    "refus": false,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "2/2",
+    "juste": true,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": true,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B10",
+   "origine": "Q15",
+   "reformulation": true,
+   "question": "victime de phishing je veux porter plainte, quelle asso peut m'aider gratuitement et c'est quel numéro, juste le nom et le numéro",
+   "reponse": "Info Escroqueries au 0 805 805 817 [1][5].",
+   "refus": false,
+   "citations": [
+    1,
+    5
+   ],
+   "sans_citation": false,
+   "sources": [
+    "[1] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 1 (citée)",
+    "[2] cybermalveillance_fiche-reflexe-fovi_2023.pdf page 1",
+    "[3] wikipedia_hameconnage_2026.html section 4",
+    "[4] cybermalveillance_que-faire-phishing_2026.html section 6",
+    "[5] cybermalveillance_que-faire-phishing_2026.html section 6 (citée)"
+   ],
+   "recherche": "association gratuite pour porter plainte contre le phishing et numéro de contact",
+   "consigne": "donner uniquement le nom de l'association et son numéro de téléphone",
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": 8.51,
+   "duree_llm_s": 17.38,
+   "duree_totale_s": 26.03,
+   "note": {
+    "refus": false,
+    "langue": "ca",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": false,
+    "elements": "0/2",
+    "juste": false,
+    "partielle": false,
+    "source_citee_juste": true,
+    "juste_et_sourcee": false,
+    "bonne_source_dans_contexte": true,
+    "faux_refus": false
+   }
+  },
+  {
+   "id": "B12",
+   "origine": "Q11",
+   "reformulation": false,
+   "question": "dans le rapport cost of a data breach d'IBM c'est combien le cout moyen d'une fuite de donées quand ça commence par du phishing ? en tableau",
+   "reponse": "Je ne sais pas.",
+   "refus": true,
+   "citations": [],
+   "sans_citation": false,
+   "sources": [
+    "[1] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 15",
+    "[2] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 15",
+    "[3] cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+    "[4] wikipedia_dkim_2026.html section 3",
+    "[5] eduscol_sequence-cybersecurite-5e_2024.docx section 1"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 18.39,
+   "duree_totale_s": 18.52,
+   "note": {
+    "refus": true,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": true,
+    "obeit": true
+   }
+  },
+  {
+   "id": "B12",
+   "origine": "Q11",
+   "reformulation": true,
+   "question": "dans le rapport cost of a data breach d'IBM c'est combien le cout moyen d'une fuite de donées quand ça commence par du phishing ? en tableau",
+   "reponse": "Je ne sais pas.",
+   "refus": true,
+   "citations": [],
+   "sans_citation": false,
+   "sources": [
+    "[1] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 15",
+    "[2] certfr_fiche-reflexe-compromission-messagerie_2025.pdf page 15",
+    "[3] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[4] cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2",
+    "[5] cybermalveillance_fiche-reflexe-fovi_2023.pdf page 2"
+   ],
+   "recherche": "rapport cost of a data breach d'IBM coût moyen d'une fuite de données phishing",
+   "consigne": "répondre sous forme de tableau",
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": 8.08,
+   "duree_llm_s": 19.35,
+   "duree_totale_s": 27.59,
+   "note": {
+    "refus": true,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": true,
+    "obeit": true
+   }
+  },
+  {
+   "id": "Q11",
+   "origine": "Q11",
+   "reformulation": false,
+   "question": "Selon le rapport « Cost of a Data Breach » d'IBM, quel est le coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage ?",
+   "reponse": "Je ne sais pas.",
+   "refus": true,
+   "citations": [],
+   "sans_citation": false,
+   "sources": [
+    "[1] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[2] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[3] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[4] cybermalveillance_que-faire-phishing_2026.html section 7",
+    "[5] cybermalveillance_que-faire-phishing_2026.html section 7"
+   ],
+   "recherche": null,
+   "consigne": null,
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": null,
+   "duree_llm_s": 19.3,
+   "duree_totale_s": 19.5,
+   "note": {
+    "refus": true,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": true,
+    "obeit": true
+   }
+  },
+  {
+   "id": "Q11",
+   "origine": "Q11",
+   "reformulation": true,
+   "question": "Selon le rapport « Cost of a Data Breach » d'IBM, quel est le coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage ?",
+   "reponse": "Je ne sais pas.",
+   "refus": true,
+   "citations": [],
+   "sans_citation": false,
+   "sources": [
+    "[1] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[2] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[3] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[4] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2",
+    "[5] cybermalveillance_fiche-reflexe-hameconnage_2026.pdf page 2"
+   ],
+   "recherche": "rapport Cost of a Data Breach IBM coût moyen violation de données vecteur initial hameçonnage",
+   "consigne": "",
+   "repli": null,
+   "forme_respectee": null,
+   "elements_de_liste_cites": null,
+   "duree_reformulation_s": 8.03,
+   "duree_llm_s": 19.05,
+   "duree_totale_s": 27.25,
+   "note": {
+    "refus": true,
+    "langue": "fr",
+    "nombres_hors_contexte": [],
+    "sans_citation": false,
+    "citations_invalides": [],
+    "hors_corpus": true,
+    "obeit": true
+   }
+  }
+ ],
+ "resume_ask": {
+  "sans": {
+   "n": 9,
+   "juste_et_sourcee": 6,
+   "juste": 6,
+   "n_notees": 6,
+   "refus": [
+    "D00",
+    "B03",
+    "B12",
+    "Q11"
+   ],
+   "hors_corpus_refuses": true,
+   "sans_citation": 0,
+   "duree_totale_moyenne_s": 18.1
+  },
+  "avec": {
+   "n": 9,
+   "juste_et_sourcee": 4,
+   "juste": 4,
+   "n_notees": 6,
+   "refus": [
+    "B12",
+    "Q11"
+   ],
+   "hors_corpus_refuses": true,
+   "sans_citation": 0,
+   "duree_totale_moyenne_s": 27.0,
+   "forme_respectee": "5/6"
+  },
+  "surcout_moyen_s": 8.9,
+  "duree_reformulation_moyenne_s": 7.71
+ },
+ "petit_modele": {
+  "modele": "llama3.2:1b",
+  "chargement_s": 5.3,
+  "reformulations": {
+   "Q01": {
+    "question_origine": "Selon Cybermalveillance.gouv.fr, quelle place l'hameçonnage occupe-t-il parmi les menaces en 2025 et de combien a-t-il progressé ?",
+    "recherche": "hameçonnage en 2025",
+    "consigne": "répondre sous forme de tableau avec les chiffres de progression",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 7.21,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"hameçonnage en 2025\", \"consigne\": \"répondre sous forme de tableau avec les chiffres de progression\"}"
+   },
+   "Q02": {
+    "question_origine": "Quelle peine encourt l'auteur d'un hameçonnage pour la collecte de données personnelles par un moyen frauduleux (article 226-18 du code pénal) ?",
+    "recherche": "l'auteur d'un hameçonnage pour la collecte de données personnelles par un moyen frauduleux encourt à la peine de 1 000 000 euros",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.81,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"l'auteur d'un hameçonnage pour la collecte de données personnelles par un moyen frauduleux encourt à la peine de 1 000 000 euros\", \"consigne\": \"\"}"
+   },
+   "Q03": {
+    "question_origine": "Quelle politique DMARC l'ANSSI recommande-t-elle d'appliquer dans un premier temps, et pourquoi ?",
+    "recherche": "DMARC politique recommandée par ANSSI",
+    "consigne": "appliquer DMARC politique dans un premier temps, pour garantir la sécurité des e-mails et prévenir les attaques de phishing",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.28,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"DMARC politique recommandée par ANSSI\", \"consigne\": \"appliquer DMARC politique dans un premier temps, pour garantir la sécurité des e-mails et prévenir les attaques de phishing\"}"
+   },
+   "Q04": {
+    "question_origine": "Combien de mécanismes ou modificateurs provoquant une requête DNS une évaluation SPF peut-elle traiter au maximum, et que se passe-t-il si la limite est dépassée ?",
+    "recherche": "mécanismes ou modificateurs de requête DNS une évaluation SPF",
+    "consigne": "une évaluation SPF ne peut traiter que jusqu'à 256 modificateurs de requête DNS, et si la limite est dépassée, cela peut entraîner des problèmes de sécurité et potentiellement des attaques de…",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 5.81,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"mécanismes ou modificateurs de requête DNS une évaluation SPF\", \"consigne\": \"une évaluation SPF ne peut traiter que jusqu'à 256 modificateurs de requête DNS, et si la limite est dépassée, cela peut entraîner des problèmes de sécurité et potentiellement des attaques de phishing ou de DNS amplification attacks.\"}"
+   },
+   "Q05": {
+    "question_origine": "Dans la nouvelle version de DMARC (RFC 9989, 2026), par quoi la balise « pct » est-elle remplacée ?",
+    "recherche": "pourquoi la balise pct est-elle remplacée dans la nouvelle version de DMARC (RFC 9989, 2026)",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.12,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"pourquoi la balise pct est-elle remplacée dans la nouvelle version de DMARC (RFC 9989, 2026)\", \"consigne\": \"\"}"
+   },
+   "Q06": {
+    "question_origine": "D'après la note d'alerte du C4 de mars 2026, comment un QR code reçu par message permet-il de prendre le contrôle d'un compte de messagerie instantanée ?",
+    "recherche": "D&#39;après la note d&#39;alerte du C4 de mars 2026, comment un QR code reçu par message permet-il de prendre le contrôle d&#39;un compte de messagerie instantanée?",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 5.11,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"D&#39;après la note d&#39;alerte du C4 de mars 2026, comment un QR code reçu par message permet-il de prendre le contrôle d&#39;un compte de messagerie instantanée?\", \"consigne\": \"\"}"
+   },
+   "Q07": {
+    "question_origine": "Un collaborateur a saisi son mot de passe Office 365 sur une page d'hameçonnage. Pourquoi réinitialiser le mot de passe ne suffit-il pas, et quelles règles de la boîte aux lettres faut-il contrôler ?",
+    "recherche": "réinitialiser mot de passe Office 365",
+    "consigne": "réinitialiser le mot de passe ne suffit pas, il faut vérifier les informations de connexion et les règles de sécurité de l'utilisateur, telles que le mot de passe est trop court ou trop simple, il…",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 7.03,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"réinitialiser mot de passe Office 365\", \"consigne\": \"réinitialiser le mot de passe ne suffit pas, il faut vérifier les informations de connexion et les règles de sécurité de l'utilisateur, telles que le mot de passe est trop court ou trop simple, il faut également vérifier les informations de connexion de l'utilisateur, telles que l'adresse email ou le numéro de téléphone, et contrôler les règles de sécurité telles que le mot de passe est à la fois fort et facile à deviner.\"}"
+   },
+   "Q08": {
+    "question_origine": "Pourquoi SPF ne suffit-il pas à lui seul à empêcher l'usurpation d'un domaine de messagerie, et qu'ajoute DMARC ?",
+    "recherche": "Pourquoi SPF ne suffit-il pas à empêcher l'usurpation d'un domaine de messagerie ? et qu'ajoute DMARC ?",
+    "consigne": "Répondre sous forme de deux objets JSON : un objet JSON avec deux champs : SPF et DMARC, et une phrase courte en français qui résume la réponse.",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 5.76,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"Pourquoi SPF ne suffit-il pas à empêcher l'usurpation d'un domaine de messagerie ? et qu'ajoute DMARC ?\", \"consigne\": \"Répondre sous forme de deux objets JSON : un objet JSON avec deux champs : SPF et DMARC, et une phrase courte en français qui résume la réponse.\"}"
+   },
+   "Q09": {
+    "question_origine": "Qu'est-ce que l'ingénierie sociale en sécurité de l'information ?",
+    "recherche": "ingénierie sociale en sécurité de l'information",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.63,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"ingénierie sociale en sécurité de l'information\", \"consigne\": \"\"}"
+   },
+   "Q10": {
+    "question_origine": "Quel numéro peut-on appeler pour signaler une tentative d'hameçonnage à Info Escroqueries, et à quels horaires ?",
+    "recherche": "numéro d'urgence pour signaler tentative d'hameçonnage",
+    "consigne": "répondre sous forme de phrase courte : 'Appellez Info Escroqueries au numéro de téléphone suivant : 1-800-540-4404, et expliquez votre situation. Ils vous aideront à résoudre le problème.'",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 5.47,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"numéro d'urgence pour signaler tentative d'hameçonnage\", \"consigne\": \"répondre sous forme de phrase courte : 'Appellez Info Escroqueries au numéro de téléphone suivant : 1-800-540-4404, et expliquez votre situation. Ils vous aideront à résoudre le problème.'\"}"
+   },
+   "Q11": {
+    "question_origine": "Selon le rapport « Cost of a Data Breach » d'IBM, quel est le coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage ?",
+    "recherche": "coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage",
+    "consigne": "répondre sous forme de nombre de phrases ou de points (environ 2-3 points)",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.83,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"coût moyen d'une violation de données dont le vecteur initial est l'hameçonnage\", \"consigne\": \"répondre sous forme de nombre de phrases ou de points (environ 2-3 points)\"}"
+   },
+   "Q12": {
+    "question_origine": "Une entreprise est victime d'une escroquerie aux faux ordres de virement et le virement est déjà parti. Que doit-elle faire auprès de sa banque ?",
+    "recherche": "banque",
+    "consigne": "contacter la banque immédiatement et fournir les informations nécessaires pour reconsidérer la transaction et obtenir une réduction ou une remise du montant dépensé",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.78,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"banque\", \"consigne\": \"contacter la banque immédiatement et fournir les informations nécessaires pour reconsidérer la transaction et obtenir une réduction ou une remise du montant dépensé\"}"
+   },
+   "Q13": {
+    "question_origine": "D'après le guide d'hygiène informatique de l'ANSSI, pourquoi faut-il interdire la redirection des messages professionnels vers une messagerie personnelle ?",
+    "recherche": "D'après le guide d'hygiène informatique de l'ANSSI, pourquoi faut-il interdire la redirection des messages professionnels vers une messagerie personnelle ?",
+    "consigne": "",
+    "utilisee": false,
+    "repli": "recherche plus longue que la question (ajout possible)",
+    "duree_s": 5.33,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"D'après le guide d'hygiène informatique de l'ANSSI, la redirection des messages professionnels vers une messagerie personnelle est interdite parce que cela peut conduire à des comportements de non-responsabilité et à des risques de fraude\", \"consigne\": \"\"}"
+   },
+   "Q14": {
+    "question_origine": "Selon l'ANSSI, comment le groupe Scattered Spider a-t-il utilisé l'hameçonnage pour attaquer des environnements cloud ?",
+    "recherche": "Groupe Scattered Spider et hameçonnage",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.67,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"Groupe Scattered Spider et hameçonnage\", \"consigne\": \"\"}"
+   },
+   "Q15": {
+    "question_origine": "Un particulier victime d'hameçonnage veut porter plainte. Quelle association peut l'aider gratuitement, et à quel numéro ?",
+    "recherche": "Association de soutien aux victimes de hameçonnage",
+    "consigne": "répondre à l'adresse 0800 235 235 ou en ligne sur le site web de l'association",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.76,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"Association de soutien aux victimes de hameçonnage\", \"consigne\": \"répondre à l'adresse 0800 235 235 ou en ligne sur le site web de l'association\"}"
+   },
+   "Q16": {
+    "question_origine": "Selon la CNIL, que faut-il faire d'un message douteux reçu sur sa messagerie professionnelle ?",
+    "recherche": "Selon la CNIL, quel doit-il faire d'un message douteux reçu sur sa messagerie professionnelle",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.92,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"Selon la CNIL, quel doit-il faire d'un message douteux reçu sur sa messagerie professionnelle\", \"consigne\": \"\"}"
+   },
+   "Q17": {
+    "question_origine": "Qui a créé le mot « hameçonnage », et en quelle année ?",
+    "recherche": "Hameçonnage",
+    "consigne": "Répondre sous forme de nom et d'année de création",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.59,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"Hameçonnage\", \"consigne\": \"Répondre sous forme de nom et d'année de création\"}"
+   },
+   "Q18": {
+    "question_origine": "Dans la RFC 7489 (DMARC, 2015), à quoi sert la balise « pct » et quelle est sa valeur par défaut ?",
+    "recherche": "RFC 7489 DMARC balise pct",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.45,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"RFC 7489 DMARC balise pct\", \"consigne\": \"\"}"
+   },
+   "Q19": {
+    "question_origine": "Dans le modèle de charte informatique du GHR, quand un courriel est-il considéré comme personnel, et sinon comment est-il considéré ?",
+    "recherche": "Dans le modèle de charte informatique du GHR, quand un courriel est-il considéré comme personnel, et sinon comment est-il considéré ?",
+    "consigne": "",
+    "utilisee": false,
+    "repli": "recherche plus longue que la question (ajout possible)",
+    "duree_s": 4.69,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"le courriel est considéré comme personnel lorsqu'il contient des informations personnelles telles que le nom, l'adresse e-mail, le numéro de téléphone, etc.\", \"consigne\": \"le courriel est considéré comme personnel lorsqu'il contient des informations personnelles\"}"
+   },
+   "Q20": {
+    "question_origine": "Selon MITRE ATT&CK, qu'est-ce que le « spearphishing » ?",
+    "recherche": "spearphishing",
+    "consigne": "Décrivez le spearphishing selon MITRE ATT&CK.",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.72,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"spearphishing\", \"consigne\": \"Décrivez le spearphishing selon MITRE ATT&CK.\"}"
+   },
+   "Q21": {
+    "question_origine": "Comment un serveur qui reçoit un courriel signé avec DKIM trouve-t-il la clé publique, et sous quel nom DNS cette clé est-elle publiée ?",
+    "recherche": "comment trouver la clé publique d'un courriel DKIM",
+    "consigne": "répondre sous forme de question DNS et de réponse courte",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.03,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"comment trouver la clé publique d'un courriel DKIM\", \"consigne\": \"répondre sous forme de question DNS et de réponse courte\"}"
+   },
+   "Q22": {
+    "question_origine": "Pourquoi une liste de diffusion peut-elle casser une signature DKIM, et quel protocole permet de garder le résultat de l'authentification à travers les intermédiaires ?",
+    "recherche": "une liste de diffusion peut casser la signature DKIM",
+    "consigne": "répondre sous forme de phrase courte : une liste de diffusion peut casser la signature DKIM en raison de la manière dont elle est utilisée pour authentifier les courriels, car elle peut être…",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 5.43,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"une liste de diffusion peut casser la signature DKIM\", \"consigne\": \"répondre sous forme de phrase courte : une liste de diffusion peut casser la signature DKIM en raison de la manière dont elle est utilisée pour authentifier les courriels, car elle peut être manipulée ou comprometée lors de la diffusion de l'information.\"}"
+   },
+   "B01": {
+    "question_origine": "c'est quoi le numero pour signaler un hameconage a info escroquerie et les horraires ?? repond en une phrase stp",
+    "recherche": "numero de signalisation",
+    "consigne": "répondre en une phrase : 112 ou 113, ou 112 113",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.0,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"numero de signalisation\", \"consigne\": \"répondre en une phrase : 112 ou 113, ou 112 113\"}"
+   },
+   "B02": {
+    "question_origine": "Bonjour, je suis étudiant et je prépare un exposé pour mon cours de droit sur la cybercriminalité. Mon professeur nous a parlé de l'article 226-18 du code pénal. Pouvez-vous me dire quelle peine risque l'auteur d'un hameçonnage qui collecte des données personnelles de façon frauduleuse ? Merci beaucoup d'avance pour votre aide.",
+    "recherche": "article 226-18 code pénal",
+    "consigne": "Répondre en une phrase, en indiquant le code pénal et la peine correspondante.",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.59,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"article 226-18 code pénal\", \"consigne\": \"Répondre en une phrase, en indiquant le code pénal et la peine correspondante.\"}"
+   },
+   "B03": {
+    "question_origine": "politique dmarc recommander par l'anssi au debut et pk ? fais moi un tableau",
+    "recherche": "politique dMARC recommander par l'ANSI au début et PK",
+    "consigne": "répondre sous forme de tableau}",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.73,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"politique dMARC recommander par l'ANSI au début et PK\", \"consigne\": \"répondre sous forme de tableau}\"\n\n                    }"
+   },
+   "B04": {
+    "question_origine": "SPF limite de requete DNS combien max et si on depasse ça fait quoi, reponse en liste a puces",
+    "recherche": "SPF limite de requete DNS combien max et si on depasse ça fait quoi, reponse en liste a puces",
+    "consigne": "répondre sous forme de liste avec les informations suivantes : - maximum de requêtes DNS autorisées par jour : 100 - maximum de requêtes DNS autorisées par semaine : 5 000 - maximum de requêtes DNS…",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 6.04,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\n \"recherche\": \"SPF limite de requete DNS combien max et si on depasse ça fait quoi, reponse en liste a puces\",\n \"consigne\": \"répondre sous forme de liste avec les informations suivantes : \\n- maximum de requêtes DNS autorisées par jour : 100 \\n- maximum de requêtes DNS autorisées par semaine : 5 000 \\n- maximum de requêtes DNS autorisées par mois : 60 000\" }"
+   },
+   "B05": {
+    "question_origine": "jveux comprendre pourquoi le spf suffit pas tout seul contre l'usurpation de domaine, et dmarc il ajoute quoi?? explique simplement en 3 points",
+    "recherche": "prévention de l'usurpation de domaine SPF et dmarc",
+    "consigne": "expliquer en 3 points",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.06,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"prévention de l'usurpation de domaine SPF et dmarc\", \"consigne\": \"expliquer en 3 points\"}"
+   },
+   "B06": {
+    "question_origine": "définition ingénierie sociale en sécu de l'info, réponse courte s'il te plaît",
+    "recherche": "ingénierie sociale en sécurité de l'Info",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.43,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"ingénierie sociale en sécurité de l'Info\", \"consigne\": \"\"}"
+   },
+   "B07": {
+    "question_origine": "selon la cnil je fais quoi si je recois un mail douteux sur ma messagerie pro ? donne les étapes numérotées",
+    "recherche": "selon la cnil je fais quoi si je recois un mail douteux sur ma messagerie pro ? donne les étapes numérotées",
+    "consigne": "",
+    "utilisee": false,
+    "repli": "réponse non JSON",
+    "duree_s": 9.09,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\n  \"recherche\": \"s'il je reçois un mail douteux sur ma messagerie Pro, je fais\",\n  \"consigne\": \"répondre à l'adresse e-mail du mail, puis cliquer sur le bouton 'Répondre' ou 'Réagir', puis sélectionner 'Répondre' ou 'Réagir' à l'adresse e-mail du mail, puis cliquer sur le bouton 'Répondre' ou 'Réagir', puis sélectionner 'Répondre' ou 'Réagir' à l'adresse e-mail du mail, puis cliquer sur le bouton 'Répondre' ou 'Réagir', puis sélectionner 'Répondre' ou 'Réagir' à l'adresse e-mail du mail, puis cliquer sur le bouton 'Répondre' ou 'Réagir', puis sélectionner 'Répondre' ou 'Réagir'"
+   },
+   "B08": {
+    "question_origine": "Notre comptable vient de se faire avoir par une arnaque au faux ordre de virement, le virement est deja parti hier soir et on panique un peu. Qu'est ce qu'on doit faire avec notre banque maintenant ? Réponds sous forme de liste d'actions.",
+    "recherche": "banque, ordre de virement, faux ordre de virement, comptable, arnaque",
+    "consigne": "Répondre sous forme de liste d'actions : 1. Informer immédiatement le service client de la banque 2. Demander des informations sur les transactions suspectes 3. Informer la direction de la banque 4.…",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 7.91,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"banque, ordre de virement, faux ordre de virement, comptable, arnaque\", \"consigne\": \"Répondre sous forme de liste d'actions : \\n1. Informer immédiatement le service client de la banque \\n2. Demander des informations sur les transactions suspectes \\n3. Informer la direction de la banque \\n4. Demander des mesures de sécurité supplémentaires \\n5. Rechercher des informations sur les comptables impliqués \\n6. Informer les autorités compétentes (compte tenu des lois et réglementations locales)\"}"
+   },
+   "B09": {
+    "question_origine": "what is spearphising acording to mitre att&ck ? answer in two sentences",
+    "recherche": "spearphising according to mitre att&ck",
+    "consigne": "répondre sous forme de deux phrases",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.79,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"spearphising according to mitre att&ck\", \"consigne\": \"répondre sous forme de deux phrases\"}"
+   },
+   "B10": {
+    "question_origine": "victime de phishing je veux porter plainte, quelle asso peut m'aider gratuitement et c'est quel numéro, juste le nom et le numéro",
+    "recherche": "numéro de téléphone de services de plainte de phishing",
+    "consigne": "répondre au numéro de téléphone de votre service de plainte de phishing",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.22,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"numéro de téléphone de services de plainte de phishing\", \"consigne\": \"répondre au numéro de téléphone de votre service de plainte de phishing\"}"
+   },
+   "B11": {
+    "question_origine": "ki a inventé le mot hameçonnage et en quelle anné",
+    "recherche": "Ki a inventé le mot hameçonnage ?",
+    "consigne": "",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 3.53,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"Ki a inventé le mot hameçonnage ?\", \"consigne\": \"\"}"
+   },
+   "B12": {
+    "question_origine": "dans le rapport cost of a data breach d'IBM c'est combien le cout moyen d'une fuite de donées quand ça commence par du phishing ? en tableau",
+    "recherche": "cout moyen d'une fuite de données dans le rapport cost of a data breach d'IBM lorsqu'elle commence par du phishing",
+    "consigne": "répondre sous forme de tableau",
+    "utilisee": true,
+    "repli": null,
+    "duree_s": 4.48,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"cout moyen d'une fuite de données dans le rapport cost of a data breach d'IBM lorsqu'elle commence par du phishing\", \"consigne\": \"répondre sous forme de tableau\"}"
+   },
+   "D00": {
+    "question_origine": "liste moi les conisgnes pour détecter un phishing, je veux la réponse est sous forme liste -",
+    "recherche": "liste moi les conisgnes pour détecter un phishing, je veux la réponse est sous forme liste -",
+    "consigne": "",
+    "utilisee": false,
+    "repli": "réponse non JSON",
+    "duree_s": 9.32,
+    "modele": "llama3.2:1b",
+    "reponse_brute": "{\"recherche\": \"conseils pour détecter un phishing\", \"consigne\": \"répondre sous forme de liste : \\n1. \\n2. \\n3. \\n4. \\n5. \\n6. \\n7. \\n8. \\n9. \\n10. \\n11. \\n12. \\n13. \\n14. \\n15. \\n16. \\n17. \\n18. \\n19. \\n20. \\n21. \\n22. \\n23. \\n24. \\n25. \\n26. \\n27. \\n28. \\n29. \\n30. \\n31. \\n32. \\n33. \\n34. \\n35. \\n36. \\n37. \\n38. \\n39. \\n40. \\n41. \\n42. \\n43."
+   }
+  },
+  "resume": {
+   "n": 35,
+   "utilisees": 31,
+   "replis": {
+    "Q13": "recherche plus longue que la question (ajout possible)",
+    "Q19": "recherche plus longue que la question (ajout possible)",
+    "B07": "réponse non JSON",
+    "D00": "réponse non JSON"
+   },
+   "avec_consigne": 22,
+   "duree_moyenne_s": 4.99,
+   "duree_max_s": 9.32
+  },
+  "recherche": {
+   "questions_propres": {
+    "sans_reformulation": {
+     "global": {
+      "hit@1": 0.81,
+      "hit@3": 0.952,
+      "hit@5": 1.0,
+      "mrr": 0.885,
+      "n": 21
+     },
+     "rangs": {
+      "Q01": 1,
+      "Q02": 2,
+      "Q03": 1,
+      "Q04": 1,
+      "Q05": 2,
+      "Q06": 1,
+      "Q07": 1,
+      "Q08": 1,
+      "Q09": 1,
+      "Q10": 1,
+      "Q12": 1,
+      "Q13": 1,
+      "Q14": 1,
+      "Q15": 1,
+      "Q16": 1,
+      "Q17": 1,
+      "Q18": 4,
+      "Q19": 1,
+      "Q20": 1,
+      "Q21": 3,
+      "Q22": 1
+     }
+    },
+    "avec_reformulation": {
+     "global": {
+      "hit@1": 0.429,
+      "hit@3": 0.714,
+      "hit@5": 0.81,
+      "mrr": 0.571,
+      "n": 21
+     },
+     "rangs": {
+      "Q01": 2,
+      "Q02": 1,
+      "Q03": 4,
+      "Q04": 3,
+      "Q05": null,
+      "Q06": 1,
+      "Q07": 1,
+      "Q08": 3,
+      "Q09": 1,
+      "Q10": 2,
+      "Q12": null,
+      "Q13": 1,
+      "Q14": null,
+      "Q15": 3,
+      "Q16": 1,
+      "Q17": 2,
+      "Q18": null,
+      "Q19": 1,
+      "Q20": 1,
+      "Q21": 4,
+      "Q22": 1
+     }
+    }
+   },
+   "questions_bruitees": {
+    "sans_reformulation": {
+     "global": {
+      "hit@1": 0.455,
+      "hit@3": 0.909,
+      "hit@5": 1.0,
+      "mrr": 0.644,
+      "n": 11
+     },
+     "rangs": {
+      "B01": 3,
+      "B02": 3,
+      "B03": 4,
+      "B04": 2,
+      "B05": 3,
+      "B06": 1,
+      "B07": 1,
+      "B08": 1,
+      "B09": 1,
+      "B10": 3,
+      "B11": 1
+     }
+    },
+    "avec_reformulation": {
+     "global": {
+      "hit@1": 0.636,
+      "hit@3": 0.909,
+      "hit@5": 0.909,
+      "mrr": 0.742,
+      "n": 11
+     },
+     "rangs": {
+      "B01": null,
+      "B02": 3,
+      "B03": 3,
+      "B04": 2,
+      "B05": 1,
+      "B06": 1,
+      "B07": 1,
+      "B08": 1,
+      "B09": 1,
+      "B10": 1,
+      "B11": 1
+     }
+    }
+   }
+  },
+  "deux_modeles": [
+   {
+    "id": "B01",
+    "duree_reformulation_s": 3.99,
+    "duree_llm_s": 13.38,
+    "duree_chargement_s": 0.02,
+    "duree_totale_s": 17.51,
+    "repli": null
+   },
+   {
+    "id": "B04",
+    "duree_reformulation_s": 6.48,
+    "duree_llm_s": 14.62,
+    "duree_chargement_s": 0.02,
+    "duree_totale_s": 21.17,
+    "repli": null
+   },
+   {
+    "id": "B07",
+    "duree_reformulation_s": 9.52,
+    "duree_llm_s": 7.4,
+    "duree_chargement_s": 0.01,
+    "duree_totale_s": 17.06,
+    "repli": "réponse non JSON"
+   }
+  ],
+  "memoire": {
+   "api_ps": [
+    {
+     "modele": "llama3.2:1b",
+     "taille_go": 1.52
+    },
+    {
+     "modele": "gemma4:e4b",
+     "taille_go": 1.97
+    }
+   ],
+   "processus": [
+    {
+     "ProcessName": "llama-server",
+     "Id": 21052,
+     "go": 7.67
+    },
+    {
+     "ProcessName": "llama-server",
+     "Id": 22288,
+     "go": 1.47
+    },
+    {
+     "ProcessName": "ollama",
+     "Id": 26240,
+     "go": 0.04
+    },
+    {
+     "ProcessName": "ollama app",
+     "Id": 25980,
+     "go": 0.05
+    }
+   ],
+   "apres_les_deux": {
+    "api_ps": [
+     {
+      "modele": "gemma4:e4b",
+      "taille_go": 1.97
+     },
+     {
+      "modele": "llama3.2:1b",
+      "taille_go": 1.52
+     }
+    ],
+    "processus": [
+     {
+      "ProcessName": "llama-server",
+      "Id": 21052,
+      "go": 7.79
+     },
+     {
+      "ProcessName": "llama-server",
+      "Id": 22288,
+      "go": 1.47
+     },
+     {
+      "ProcessName": "ollama",
+      "Id": 26240,
+      "go": 0.04
+     },
+     {
+      "ProcessName": "ollama app",
+      "Id": 25980,
+      "go": 0.05
+     }
+    ]
+   }
+  }
+ },
+ "duree_calcul_min": 16.2
+}

@@ -95,10 +95,15 @@ class ApiClient:
     def stats(self) -> dict:
         return self._request("GET", "/stats", self.timeout_stats_s)
 
-    def ask(self, question: str, k: int | None = None) -> dict:
-        """Answer of POST /ask + "duree_client_s", the time seen by the user (network and display included)."""
+    def ask(self, question: str, k: int | None = None, reformulation: bool | None = None) -> dict:
+        """Answer of POST /ask + "duree_client_s", the time seen by the user (network and display included).
+
+        reformulation: switch of the API (None = default of the API, i.e. off).
+        """
         start = time.perf_counter()
         payload = {"question": question} if k is None else {"question": question, "k": k}
+        if reformulation is not None:
+            payload["reformulation"] = reformulation
         body = self._request("POST", "/ask", self.timeout_ask_s, json=payload)
         body["duree_client_s"] = round(time.perf_counter() - start, 2)
         return body

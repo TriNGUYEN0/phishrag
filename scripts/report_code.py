@@ -1124,3 +1124,108 @@ def code_etape7() -> str:
         ]),
     ]
     return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 7b (extra step before Étape 8): reformulation of the question
+# --------------------------------------------------------------------------- #
+def code_etape7b() -> str:
+    fig = flow_diagram([
+        [("Câu hỏi của người dùng", "giao diện (công tắc) hoặc POST /ask {\"reformulation\": true}", "data")],
+        [("RAGPipeline.reformulate", "gemma4:e4b, format JSON (schema), temperature 0, seed 42, tối đa 60 s", "module")],
+        [("parse_reformulation", "JSON hợp lệ? « recherche » không rỗng, không dài hơn câu hỏi + 20 ký tự?", "module")],
+        [("« recherche »", "để tìm kiếm (retrieve) + câu hỏi cho LLM", "data"),
+         ("« consigne »", "chỉ cho LLM cuối (CONSIGNE_BLOCK)", "data")],
+        [("build_messages → gemma4:e4b", "SYSTEM_PROMPT không đổi + khối consigne: vẫn [n], vẫn « Je ne sais pas »", "module")],
+        [("Câu trả lời + nguồn + reformulation", "giao diện hiện câu đã viết lại, consigne, thời gian riêng", "data")],
+    ], "code_etape7b_flux", etape="7b",
+        labels=["câu hỏi gốc", "văn bản JSON", "lỗi → dùng câu hỏi gốc", "5 đoạn + consigne", "JSON của API"])
+    L = [
+        "# Cấu trúc code — Bước phụ 7b: viết lại câu hỏi (reformulation)",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Trước khi tìm kiếm, chính LLM `gemma4:e4b` (không thêm model mới) tách câu hỏi thành JSON "
+        "`{\"recherche\": ..., \"consigne\": ...}`. « recherche » là nội dung cần tìm, đã sửa lỗi chính tả, giữ ngôn ngữ; "
+        "nó được dùng để tìm 5 đoạn và làm câu hỏi cho LLM cuối. « consigne » là yêu cầu trình bày (liste, tableau, "
+        "court…), chỉ gửi cho LLM cuối. Nếu JSON lỗi, rỗng, quá dài hoặc quá thời gian → dùng câu hỏi gốc. "
+        "Công tắc **mặc định TẮT** (`config.yaml`, `POST /ask`, giao diện).\n",
+        "**Đầu vào → đầu ra:** câu hỏi gốc → (recherche, consigne) → câu trả lời có [n] + nguồn + thông tin "
+        "reformulation (câu đã viết lại, consigne, thời gian, lý do dùng câu gốc nếu có).\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+
+        "## 3. Cây thư mục (file tạo hoặc sửa)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["src/phishrag/rag.py (sửa)", "REFORMULATION_PROMPT, parse_reformulation, Reformulation, CONSIGNE_BLOCK; "
+                                          "LLMClient.chat(schema, options, timeout); RAGPipeline.reformulate, answer(reformulate)"],
+            ["src/phishrag/api.py (sửa)", "AskRequest.reformulation (mặc định False), ReformulationInfo trong AskResponse; API 0.8.0"],
+            ["config.yaml (sửa)", "mục reformulation: active_par_defaut false, temperature 0, seed 42, delai_s 60…"],
+            ["app/chat_page.py, api_client.py, formatting.py (sửa)", "công tắc « Reformuler la question », hộp câu đã viết lại + consigne, thời gian riêng"],
+            ["app/streamlit_app.py, exploration_page.py (sửa)", "giá trị mặc định của công tắc; hiện « texte cherché »"],
+            ["data/eval/questions_bruitees.json (mới)", "12 câu hỏi nhiễu viết lại từ Q01–Q22 (B12 = Q11 ngoài corpus)"],
+            ["scripts/diagnostic_question.py (mới)", "chẩn đoán 2 × 2: lỗi do tìm kiếm hay do LLM → data/audit/diagnostic_reformulation.json"],
+            ["scripts/compare_reformulation.py (mới)", "đo hit@K có / không reformulation, POST /ask, thời gian, model 1B"],
+            ["data/eval/resultats_reformulation.json, reponses_reformulation.md (mới)", "kết quả đo"],
+            ["tests/test_rag.py, test_frontend.py (sửa)", "đường lui JSON lỗi, công tắc tắt = như cũ, route, giao diện"],
+            ["scripts/report_etape7b.py (mới), report_code.py, build_report.py (sửa)", "4 PDF của bước 7b"],
+        ], [44, 56], small=True),
+
+        "## 4. Từng phần chính (rag.py)",
+        methods_table([
+            ("reformulation_messages(question)", "câu hỏi", "messages", "REFORMULATION_PROMPT (3 ví dụ về thư viện) + câu hỏi"),
+            ("LLMClient.chat(messages, schema=, options=, timeout=)", "messages", "LLMAnswer",
+             "schema → trường « format » của Ollama (JSON bắt buộc); options thay temperature…; timeout riêng"),
+            ("parse_reformulation(text, question)", "văn bản LLM", "(recherche, consigne, lý do)",
+             "đọc JSON; lỗi → (câu gốc, \"\", lý do); cắt consigne quá dài"),
+            ("RAGPipeline.reformulate(question)", "câu hỏi", "Reformulation",
+             "gọi LLM, đo thời gian; LLMUnavailableError (quá 60 s) → dùng câu gốc"),
+            ("RAGPipeline.answer(question, k, reformulate)", "câu hỏi", "dict",
+             "reformulate=False: y hệt bước 5; True: tìm bằng recherche, consigne vào build_messages"),
+        ]),
+        "**Reformulation** (dataclass): question_origine, recherche, consigne, utilisee (False = dùng câu gốc), repli "
+        "(lý do), duree_s, modele, reponse_brute. **Được gọi bởi:** `POST /ask` (api.py), compare_reformulation.py. "
+        "**Gọi đến:** Ollama `/api/chat`.\n",
+        "**build_messages(question, hits, system_prompt, consigne)**: khi consigne rỗng, prompt **giống hệt bước 5** "
+        "(test kiểm tra). Khi có consigne, thêm `CONSIGNE_BLOCK` sau câu hỏi: consigne chỉ đổi hình thức; vẫn phải trích "
+        "[n] ở mỗi ý (cả trong danh sách, bảng); vẫn trả lời « Je ne sais pas. » nếu context không có.\n",
+
+        "## 5. Cách chạy",
+        pre(
+            "python scripts/serve.py                         # API (terminal 1), Ollama đang chạy\n"
+            "streamlit run app/streamlit_app.py              # giao diện: bật « Reformuler la question » ở thanh bên\n"
+            "curl -X POST http://127.0.0.1:8000/ask -H \"Content-Type: application/json\" \\\n"
+            "     -d '{\"question\": \"...\", \"reformulation\": true}'\n"
+            "python scripts/diagnostic_question.py           # chẩn đoán câu hỏi ví dụ (~2 phút)\n"
+            "python scripts/compare_reformulation.py         # đo đầy đủ (~11 phút CPU, ~16 phút với 1B)\n"
+            "python scripts/compare_reformulation.py --petit-modele llama3.2:1b   # + so sánh model 1B\n"
+            "python -m pytest -q tests/test_rag.py tests/test_frontend.py         # không cần Ollama\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        "- Chọn **dùng lại gemma4:e4b** vì đáng tin hơn (model 1B bịa dữ kiện trong consigne, làm mất 4/35 câu), "
+        "không thêm RAM (+1,5 Go với 1B); máy ít RAM sẽ phải nạp model qua lại trên CPU (lập luận, máy 32 Go giữ được cả hai).",
+        "- Chọn **format JSON có schema của Ollama** vì server buộc model chỉ viết đúng hai trường.",
+        "- Chọn **temperature 0, seed 42** vì cùng câu hỏi phải cho cùng câu viết lại.",
+        "- Chọn **đường lui về câu hỏi gốc** vì reformulation lỗi không được làm hỏng câu trả lời.",
+        "- Chọn **mặc định TẮT** vì tốn thêm ~9 s mỗi câu và làm mất 2/21 câu hỏi sạch ở top 5.",
+        "- Chọn **consigne chỉ cho LLM cuối** vì « en tableau » không có nghĩa gì khi tìm kiếm, chỉ làm nhiễu vector.\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Pourquoi ne pas utiliser un petit modèle pour reformuler ?",
+             "Je l'ai mesuré : un modèle de 1 B est plus rapide, mais il invente des faits dans la consigne. Il ajoute "
+             "aussi 1,5 Go de mémoire. gemma4 est déjà chargé.",
+             "Sao không dùng model nhỏ để viết lại? — Tôi đã đo: model 1 B nhanh hơn nhưng bịa dữ kiện trong consigne, "
+             "và thêm 1,5 Go RAM. gemma4 đã được nạp sẵn."),
+            ("Que se passe-t-il si le JSON est faux ?",
+             "Le programme garde la question d'origine. La réponse est la même que sans reformulation.",
+             "Nếu JSON sai thì sao? — Chương trình giữ câu hỏi gốc. Câu trả lời giống như khi tắt reformulation."),
+            ("La consigne peut-elle faire oublier les règles ?",
+             "Le prompt dit que la consigne change seulement la forme. Les citations [n] et le refus restent "
+             "obligatoires ; je l'ai vérifié avec Q11.",
+             "Consigne có làm LLM quên quy tắc không? — Prompt nói consigne chỉ đổi hình thức. [n] và việc từ chối vẫn bắt "
+             "buộc; đã kiểm tra với Q11."),
+        ]),
+    ]
+    return "\n".join(L)

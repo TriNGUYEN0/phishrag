@@ -11,9 +11,11 @@ from dataclasses import asdict
 import streamlit as st
 
 from api_client import ApiError
-from formatting import answer_markdown, document_link, frn, plain_block, source_label, timing_caption
+from formatting import (answer_markdown, document_link, frn, plain_block, reformulation_markdown, source_label,
+                        timing_caption)
 
 WAIT_MESSAGE = "Réponse en cours… (recherche des passages, puis rédaction par le LLM, ~20 s sur CPU)"
+WAIT_REFORMULATION = "Réponse en cours… (reformulation de la question, recherche, puis rédaction, ~30 s sur CPU)"
 
 
 def render_error(err: dict) -> None:
@@ -43,6 +45,8 @@ def render_source(src: dict) -> None:
 
 
 def render_answer(r: dict) -> None:
+    if r.get("reformulation"):
+        st.info(reformulation_markdown(r["reformulation"]), icon=":material/edit_note:")
     if r["refus"]:
         st.info("**Pas de réponse dans le corpus.** L'assistant dit qu'il ne sait pas au lieu d'inventer.",
                 icon=":material/help:")
@@ -75,13 +79,13 @@ def render_turn(turn: dict, last: bool) -> None:
             st.caption("Réponse interrompue : une autre question a été envoyée pendant l'attente.")
 
 
-def ask(turn: dict, k: int) -> None:
+def ask(turn: dict, k: int, reformulation: bool) -> None:
     """Send the question, show the waiting message, then keep the answer (or the error) in the turn."""
     client = st.session_state["client"]
     with st.chat_message("assistant"):
-        with st.spinner(WAIT_MESSAGE, show_time=True):
+        with st.spinner(WAIT_REFORMULATION if reformulation else WAIT_MESSAGE, show_time=True):
             try:
-                turn["reponse"] = client.ask(turn["question"], k)
+                turn["reponse"] = client.ask(turn["question"], k, reformulation)
             except ApiError as err:
                 turn["erreur"] = asdict(err)
         if turn.get("reponse"):
@@ -95,6 +99,10 @@ def show() -> None:
     with st.sidebar:
         k = st.slider("Passages donnés au LLM (K)", 1, 10, st.session_state.get("top_k", 5),
                       help="Le système cherche les K passages les plus proches de la question.")
+        reformulation = st.toggle(
+            "Reformuler la question", value=st.session_state.get("reformulation_defaut", False),
+            help="Avant la recherche, le LLM corrige les fautes et sépare la demande de forme (liste, tableau…). "
+                 "Utile pour une question écrite vite ; ajoute ~8 s par question sur CPU.")
         if st.button("Nouvelle conversation", icon=":material/delete:", disabled=not tours):
             tours.clear()
             st.rerun()
@@ -114,4 +122,4 @@ def show() -> None:
         turn = {"question": question.strip()}
         tours.append(turn)
         render_turn(turn, last=True)
-        ask(turn, k)
+        ask(turn, k, reformulation)

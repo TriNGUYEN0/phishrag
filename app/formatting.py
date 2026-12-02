@@ -48,11 +48,24 @@ def timing_caption(r: dict) -> str:
     """One line under the answer: total time seen by the user, then search and LLM times."""
     total = r.get("duree_client_s", r["duree_totale_s"])
     parts = [f"recherche {frn(r['duree_recherche_ms'] / 1000, 2)} s", f"LLM {frn(r['duree_llm_s'])} s"]
+    if r.get("reformulation"):   # measured apart: it is the extra cost of the switch
+        parts.insert(0, f"reformulation {frn(r['reformulation']['duree_s'])} s")
     if (r.get("duree_chargement_s") or 0) > 1:  # first question: Ollama loads the model in memory
         parts[-1] += f" dont chargement du modèle {frn(r['duree_chargement_s'])} s"
     if r.get("tokens_par_s"):
         parts.append(f"{frn(r['tokens_par_s'])} tokens/s")
     return f"Réponse en {frn(total)} s ({' · '.join(parts)}) — {r['modele_llm']}"
+
+
+def reformulation_markdown(ref: dict) -> str:
+    """What the reformulation did: the text searched, the request of form, or why it was not used."""
+    if not ref["utilisee"]:
+        return (f"**Reformulation non utilisée** ({escape_markdown(ref.get('repli') or '?')}) : "
+                "la question d'origine a servi à la recherche.")
+    lines = [f"**Question reformulée :** {escape_markdown(ref['recherche'])}"]
+    lines.append(f"**Consigne :** {escape_markdown(ref['consigne'])}" if ref["consigne"]
+                 else "**Consigne :** aucune")
+    return "  \n".join(lines)
 
 
 def document_link(src: dict) -> str:

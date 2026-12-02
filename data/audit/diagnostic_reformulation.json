@@ -1,0 +1,122 @@
+{
+ "date": "2026-11-25",
+ "modele_llm": "gemma4:e4b",
+ "question_bruitee": "liste moi les conisgnes pour détecter un phishing, je veux la réponse est sous forme liste -",
+ "question_propre": "consignes pour détecter un phishing",
+ "base": {
+  "modele": "intfloat/multilingual-e5-base",
+  "taille": 300,
+  "prefixe_passage": "passage: ",
+  "dimension": 768,
+  "prefixe_question": "query: ",
+  "chevauchement": 60,
+  "strategie": "taille_fixe",
+  "date_indexation": "2026-11-15T21:12:43"
+ },
+ "recherche_bruitee": [
+  {
+   "rang": 1,
+   "score": 0.861,
+   "source": "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf",
+   "localisation": "page 1",
+   "texte": "À PHISHING INITIATIVE (PHISHING- INITIATIVE.FR) qui en fera fermer l’accès.\n\nEn fonction du préjudice subi (débits frauduleux, usurpation d’identité…) DÉPOSEZ PLAINTE au commissariat de police ou à la gendarmerie ou écrivez au procureur de la République dont vous dépendez en fournissant toutes les"
+  },
+  {
+   "rang": 2,
+   "score": 0.85,
+   "source": "cnil_fiche-gare-a-l-hameconnage_2026.pdf",
+   "localisation": "page 4",
+   "texte": "Veuillé vérifier votre meau de passe immédiateman en cliquant ici: http://ent-verifyehdnozelhcnikzljndcalrbnlkjesbd.exemple\n\nMessagerie - jeu vidéo\n\nLouna_2015\n\nSamuel_60111 started a chat. FELICITATIONS! Tu as gagné un smartphone ! Confirme ton adresse ici pour recevoir le colis :"
+  },
+  {
+   "rang": 3,
+   "score": 0.849,
+   "source": "certfr_fiche-reflexe-compromission-messagerie_2025.pdf",
+   "localisation": "page 10",
+   "texte": "etc.)?\n\n□ L’accès initial peut-il être détecté (un mail de hameçonnage, une attaque de type force brute, ou un code malveillant de type infostealer ciblant le poste de l’utilisateur)?"
+  },
+  {
+   "rang": 4,
+   "score": 0.848,
+   "source": "cnil_fiche-gare-a-l-hameconnage_2026.pdf",
+   "localisation": "page 4",
+   "texte": "! Confirme ton adresse ici pour recevoir le colis :\n\nhtt://azfutbjvckniklerfvn.gmaii\n\nMessage Indices prouvant que le message est suspect\n\nMessagerie ENT\n\nBoîte de réception MAIL\n\nMessagerie - jeu vidéo"
+  },
+  {
+   "rang": 5,
+   "score": 0.848,
+   "source": "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf",
+   "localisation": "page 1",
+   "texte": "de passe).\n\nCONSERVEZ LES PREUVES et, en particulier, le message d’hameçonnage reçu.\n\nSi vous avez reçu un message douteux sans y répondre, SIGNALEZ-LE À SIGNAL SPAM (SIGNAL-SPAM.FR).\n\nVous pouvez également SIGNALER UNE ADRESSE DE SITE D’HAMEÇONNAGE À PHISHING INITIATIVE (PHISHING- INITIATIVE.FR)"
+  }
+ ],
+ "recherche_propre": [
+  {
+   "rang": 1,
+   "score": 0.877,
+   "source": "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf",
+   "localisation": "page 1",
+   "texte": "de passe).\n\nCONSERVEZ LES PREUVES et, en particulier, le message d’hameçonnage reçu.\n\nSi vous avez reçu un message douteux sans y répondre, SIGNALEZ-LE À SIGNAL SPAM (SIGNAL-SPAM.FR).\n\nVous pouvez également SIGNALER UNE ADRESSE DE SITE D’HAMEÇONNAGE À PHISHING INITIATIVE (PHISHING- INITIATIVE.FR)"
+  },
+  {
+   "rang": 2,
+   "score": 0.875,
+   "source": "cybermalveillance_que-faire-phishing_2026.html",
+   "localisation": "section 5",
+   "texte": "sécuriser vos accès.\n\nComment reconnaître un mail de phishing ?\n\nSi les tentatives d’hameçonnage sont aujourd’hui de mieux en mieux réalisées, un mail frauduleux présente souvent des signes d’alerte qu’il est possible de déceler : offre alléchante, apparence suspecte, pièce jointe inattendue,"
+  },
+  {
+   "rang": 3,
+   "score": 0.875,
+   "source": "cnil_phishing-detecter-message-malveillant_2015.html",
+   "localisation": "section 1",
+   "texte": "(phishing) ou d’escroquerie de type fraude 419 (scam) ! Ces techniques d’attaque évoluent constamment. Les conseils suivants vous aideront à déterminer si un message est légitime ou non."
+  },
+  {
+   "rang": 4,
+   "score": 0.872,
+   "source": "cybermalveillance_que-faire-phishing_2026.html",
+   "localisation": "section 5",
+   "texte": "alléchante, apparence suspecte, pièce jointe inattendue, adresse d’expédition fantaisiste… Pour vous aider à reconnaître un mail de phishing ou d’hameçonnage, Cybermalveillance.gouv.fr vous donne les principaux signaux dont il faut se méfier."
+  },
+  {
+   "rang": 5,
+   "score": 0.872,
+   "source": "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf",
+   "localisation": "page 1",
+   "texte": "À PHISHING INITIATIVE (PHISHING- INITIATIVE.FR) qui en fera fermer l’accès.\n\nEn fonction du préjudice subi (débits frauduleux, usurpation d’identité…) DÉPOSEZ PLAINTE au commissariat de police ou à la gendarmerie ou écrivez au procureur de la République dont vous dépendez en fournissant toutes les"
+  }
+ ],
+ "passages_bruitee__question_llm_bruitee": {
+  "reponse": "Je ne sais pas.",
+  "refus": true,
+  "citations": [],
+  "duree_s": 14.3
+ },
+ "passages_bruitee__question_llm_propre": {
+  "reponse": "Les indices prouvant qu'un message est suspect incluent des demandes d'informations sensibles comme un mot de passe [2][4]. Un message peut être suspect s'il demande de vérifier un mot de passe en cliquant sur un lien [2][4]. De plus, il faut se méfier des messages qui promettent des gains, comme gagner un smartphone [2][4].",
+  "refus": false,
+  "citations": [
+   2,
+   4
+  ],
+  "duree_s": 7.7
+ },
+ "passages_propre__question_llm_bruitee": {
+  "reponse": "Un mail frauduleux présente souvent des signes d'alerte tels qu'une offre alléchante, une apparence suspecte, une pièce jointe inattendue, ou une adresse d'expédition fantaisiste [4]. Cybermalveillance.gouv.fr fournit les principaux signaux à surveiller pour reconnaître un mail de phishing ou d'hameçonnage [4].",
+  "refus": false,
+  "citations": [
+   4
+  ],
+  "duree_s": 7.2
+ },
+ "passages_propre__question_llm_propre": {
+  "reponse": "Un mail frauduleux peut présenter des signes d'alerte tels qu'une offre alléchante, une apparence suspecte, une pièce jointe inattendue ou une adresse d'expédition fantaisiste [4]. Cybermalveillance.gouv.fr fournit les principaux signaux à surveiller pour identifier un mail de phishing ou d'hameçonnage [4]. Les techniques d'attaque par hameçonnage évoluent constamment [3].",
+  "refus": false,
+  "citations": [
+   4,
+   3
+  ],
+  "duree_s": 7.8
+ }
+}
