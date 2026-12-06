@@ -30,10 +30,23 @@ sys.path.insert(0, str(ROOT / "src"))
 from phishrag.config import get_config, llm_settings, path  # noqa: E402
 from phishrag.embeddings import Embedder  # noqa: E402
 from phishrag.evaluation import answer_language, found_elements, numbers_outside_context  # noqa: E402
-from phishrag.rag import SYSTEM_PROMPT, LLMClient, RAGPipeline  # noqa: E402
+from phishrag.rag import PROMPTS, SYSTEM_PROMPT, LLMClient, RAGPipeline  # noqa: E402
 from phishrag.vectorstore import VectorStore  # noqa: E402
 
 EVAL = path("questions").parent
+
+
+def ollama_version() -> str | None:
+    """Recorded with the frozen configuration: Ollama updates itself, and a new version can change the text."""
+    import httpx
+
+    s = llm_settings()
+    if s["provider"] != "ollama":
+        return None
+    try:
+        return httpx.get(s["base_url"].rstrip("/").removesuffix("/v1") + "/api/version", timeout=5).json()["version"]
+    except (httpx.HTTPError, KeyError):
+        return None
 
 
 def parse_questions(md: str) -> list[dict]:
@@ -50,7 +63,9 @@ def parse_questions(md: str) -> list[dict]:
 
 def grade(res: dict, key: dict) -> dict:
     sources = res["sources"]
-    context = "\n".join(s["texte"] for s in sources)
+    # The text the LLM really read: the widened context since round 2 of Étape 5 (same fix as
+    # evaluation.grade_answer, 18/11): a number of a neighbour passage is not an invention.
+    context = "\n".join(s.get("contexte") or s["texte"] for s in sources)
     found = found_elements(res["reponse"], key["elements"])
     ok = lambda s: s["source"] == key["source"] and (not key["pages"] or s["page"] in key["pages"])
     juste = bool(found) and all(found)
@@ -85,7 +100,15 @@ def main() -> int:
     pipe = RAGPipeline(VectorStore(), Embedder(cfg["embeddings"]["model"], cache=False), llm)
     frozen = {"llm": llm.model, "embedding": cfg["embeddings"]["model"], "strategie": cfg["chunking"]["strategy"],
               "taille": cfg["chunking"]["chunk_size"], "k": cfg["retrieval"]["top_k"],
-              "temperature": llm_settings()["temperature"], "seed": llm_settings()["seed"]}
+              "temperature": llm_settings()["temperature"], "seed": llm_settings()["seed"],
+              # added at Étape 8: the settings chosen after the run of Étape 5
+              "contexte_elargi": pipe.widen, "prompt": "v2" if SYSTEM_PROMPT == PROMPTS["v2"] else "?",
+              "reformulation": cfg.get("reformulation", {}).get("active_par_defaut", False),
+              "version_ollama": ollama_version()}
+    if llm_settings()["provider"] == "ollama":   # Étape 8: start without Ollama's prompt cache (seen at Étape 6)
+        import httpx
+        httpx.post(llm_settings()["base_url"].rstrip("/").removesuffix("/v1") + "/api/generate",
+                   json={"model": llm.model, "keep_alive": 0}, timeout=60)
     print(f"Configuration figée : {frozen}\n{len(questions)} questions — exécution unique ({datetime.now():%H:%M})")
     rows = []
     for q in questions:

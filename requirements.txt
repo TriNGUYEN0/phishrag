@@ -34,5 +34,7 @@ altair>=5.0          # graphiques interactifs de la page Exploration (rendus dan
 pandas>=2.0          # tableaux de données des graphiques
 # requests (étape 1) sert au front-end pour appeler l'API
 
-# --- Étapes suivantes (décommenter au fur et à mesure) ---
-# ragas                  # Étape 8 (optionnel) : évaluation
+# --- Étape 8 : évaluation ---
+# Rien de plus : la grille d'éléments clés (src/phishrag/evaluation.py) note les réponses sans LLM juge.
+# Ragas (option de la fiche) n'est pas installé : 36 paquets en plus (LangChain, OpenAI...), statistiques
+# d'usage envoyées par défaut, et le seul juge local serait gemma4 lui-même (voir README, « Justification des choix »).

@@ -21,6 +21,7 @@ Where the content is written:
     report_etape6.py     Étape 6 report, Vietnamese version, aide-mémoire, screenshots of the interface
     report_etape7.py     Étape 7 report, Vietnamese version, aide-mémoire, screenshots of the Exploration page
     report_etape7b.py    extra step 7b (reformulation of the question): report, Vietnamese version, aide-mémoire
+    report_etape8.py     Étape 8 report (whole-chain evaluation, final test), Vietnamese version, aide-mémoire + demo
     report_code.py       "code structure" documents of every step (and their flow diagrams)
 
 Pipeline (open source, pure Python, works on Windows without GTK):
@@ -684,6 +685,9 @@ ETAPE_VI = {
     "7b": "Bước phụ 7b (trước bước 8) — Viết lại câu hỏi (reformulation) bằng chính gemma4:e4b: tách « recherche » "
           "(sửa lỗi chính tả) và « consigne » (liste, tableau…); công tắc trong POST /ask và giao diện, mặc định TẮT; "
           "chẩn đoán, đo hit@K trên câu hỏi sạch và câu hỏi nhiễu, so sánh nhanh với model 1B.",
+    8: "Bước 8 — Hoàn thiện: chạy 22 câu hỏi trên toàn chuỗi qua API (đúng? nguồn đúng?), test cuối bằng "
+       "questions_test.md (lần 2 và lần cuối), test đầu-cuối thật, README đầy đủ (cài đặt, demo, lý do các lựa chọn), "
+       "không dùng Ragas (có lý do).",
 }
 FILE_VI = {
     "1_": "báo cáo cho giảng viên (tiếng Pháp B1)",
@@ -727,6 +731,8 @@ FIGURE_VI = {
     "rapport_question.png": "cắt gọn: phân tích câu hỏi Q15",
     "reformulation_hit_k.png": "biểu đồ: hit@1 / hit@5 có và không có reformulation, câu sạch và câu nhiễu",
     "code_etape7b_flux.png": "sơ đồ luồng dữ liệu của code bước 7b",
+    "test_final_5_8.png": "biểu đồ: test cuối (câu hỏi của tác giả) ở bước 5 (llama3.2:3b) và bước 8 (gemma4:e4b)",
+    "code_etape8_flux.png": "sơ đồ luồng dữ liệu của code bước 8",
 }
 
 
@@ -737,7 +743,7 @@ def write_muc_luc() -> Path:
          "- `00_consignes/` — các PDF của giảng viên (fiche các bước, fiche ví dụ, fiche giải thích).",
          "- `CHOIX.md` — nhật ký các lựa chọn kỹ thuật (tiếng Pháp), mỗi bước một mục « ## Étape N ».",
          "- `archive/` — các phiên bản cũ.", "- `MUC_LUC.md` — file mục lục này.", ""]
-    for n in ETAPE_VI:   # written in reading order (1 ... 7, then 7b)
+    for n in ETAPE_VI:   # written in reading order (1 ... 7, 7b, 8)
         folder = etape_dir(n)
         if not folder.exists():
             continue
@@ -769,7 +775,7 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--etape", nargs="*", default=[str(n) for n in ETAPE_VI],
-                        help="étapes : 1 à 7, ou 7b (reformulation, étape complémentaire) ; défaut : toutes")
+                        help="étapes : 1 à 8, ou 7b (reformulation, étape complémentaire) ; défaut : toutes")
     parser.add_argument("--doc", nargs="*", choices=DOC_KINDS, default=list(DOC_KINDS), help="documents")
     args = parser.parse_args()
     kinds = set(args.doc)
@@ -800,6 +806,9 @@ def main() -> int:
         elif etape == 7:
             from report_etape7 import etape7_docs
             docs += etape7_docs(kinds)
+        elif etape == 8:
+            from report_etape8 import etape8_docs
+            docs += etape8_docs(kinds)
         else:
             print(f"Étape {etape} : pas encore de documents")
     for name, md_text, footer, chars, max_pages in docs:

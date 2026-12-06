@@ -1229,3 +1229,103 @@ def code_etape7b() -> str:
         ]),
     ]
     return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- #
+# Étape 8
+# --------------------------------------------------------------------------- #
+def code_etape8() -> str:
+    fig = flow_diagram([
+        [("data/eval/questions.json", "Q01–Q22 (10 chính thức, Q11 ngoài corpus, 11 bổ sung)", "data"),
+         ("data/eval/questions_test.md", "câu hỏi của tác giả, chỉ chạy 1 lần ở bước 8", "data")],
+        [("scripts/evaluation_finale.py", "gỡ LLM khỏi RAM, gửi từng câu qua HTTP POST /ask", "script"),
+         ("scripts/test_final.py --etape 8", "gỡ LLM, gọi RAGPipeline.answer, từ chối chạy lần 2", "script")],
+        [("API → Chroma → e5 → gemma4:e4b", "cùng đường với giao diện (cấu hình cố định trong config.yaml)", "module")],
+        [("evaluation.grade_answer", "ý chính, nguồn trích [n] đúng file + trang, số bịa, từ chối Q11", "module")],
+        [("resultats_etape8.json + .md", "so sánh với vòng 2 bước 5", "data"),
+         ("resultats_test_final_etape8.json + .md", "so sánh với test cuối bước 5", "data")],
+    ], "code_etape8_flux", etape=8, labels=["câu hỏi", "JSON của /ask", "câu trả lời + nguồn", "điểm"])
+    L = [
+        "# Cấu trúc code — Bước 8: hoàn thiện, đánh giá, README, test",
+        "*Tài liệu cho tác giả, bằng tiếng Việt. Giữ nguyên tên file, class, hàm và thuật ngữ kỹ thuật.*\n",
+
+        "## 1. Bước này làm gì",
+        "Bước 8 không thêm chức năng mới cho RAG. Nó **đo toàn bộ chuỗi** với cấu hình đã cố định: mỗi câu hỏi đi qua "
+        "API HTTP như người dùng, được chấm bằng bảng chấm của bước 5 (đúng? nguồn đúng file và trang?). Sau đó chạy "
+        "**một lần duy nhất** bộ câu hỏi test của tác giả. Thêm test đầu-cuối thật (`tests/test_e2e.py`), viết README "
+        "đầy đủ (cài đặt từ đầu đến demo, lý do các lựa chọn) và quyết định không dùng Ragas.\n",
+        "**Đầu vào → đầu ra:** `questions.json` + `questions_test.md` → API → `data/eval/resultats_etape8.json`, "
+        "`reponses_etape8.md`, `resultats_test_final_etape8.json`, `reponses_test_final_etape8.md`.\n",
+
+        "## 2. Sơ đồ luồng dữ liệu",
+        img(fig), LEGEND,
+
+        "## 3. Cây thư mục (file tạo hoặc sửa)",
+        table(["File", "Vai trò (1 dòng)"], [
+            ["scripts/evaluation_finale.py (mới)", "22 câu hỏi qua POST /ask; chấm điểm; so với vòng 2 bước 5; ghi version Ollama"],
+            ["scripts/test_final.py (sửa)", "chấm số liệu trên ngữ cảnh mở rộng; ghi thêm cấu hình (prompt v2, ngữ cảnh mở rộng, "
+                                            "reformulation, version Ollama); gỡ LLM trước khi chạy"],
+            ["tests/test_e2e.py (mới)", "test đầu-cuối thật: AppTest Streamlit → Uvicorn → Chroma → gemma4 (Q10, Q11); "
+                                        "chỉ chạy khi PHISHRAG_E2E=1"],
+            ["data/eval/resultats_etape8.json, reponses_etape8.md (mới)", "kết quả 22 câu trên toàn chuỗi"],
+            ["data/eval/resultats_test_final_etape8.json, reponses_test_final_etape8.md (mới)", "kết quả test cuối, lần 2 và lần cuối"],
+            ["README.md (sửa)", "kiến trúc, cài đặt từng bước, demo, test, lý do các lựa chọn, kết quả, giấy phép model"],
+            ["scripts/report_etape8.py (mới), report_code.py, build_report.py (sửa)", "4 PDF của bước 8"],
+        ], [44, 56], small=True),
+
+        "## 4. Các hàm chính",
+        "**scripts/evaluation_finale.py**",
+        methods_table([
+            ("unload_llm()", "—", "—", "gửi keep_alive 0 cho Ollama: model ra khỏi RAM, mỗi lần chạy bắt đầu giống nhau"),
+            ("round2_answers()", "—", "{id: câu trả lời}", "đọc câu trả lời của gemma4 ở vòng 2 bước 5 để so từng chữ"),
+            ("citation_precision(result, question)", "JSON /ask, câu hỏi", "\"2/3\" hoặc None",
+             "bao nhiêu đoạn được trích [n] nằm đúng file + trang mong đợi"),
+            ("group_summary(rows)", "các câu đã chấm", "dict", "summarize_rag + trích dẫn đúng chỗ + số câu giống vòng 2"),
+            ("main()", "--api URL", "0 / 1", "kiểm tra API, POST /index nếu base rỗng, hỏi 22 câu, ghi JSON + Markdown"),
+        ]),
+        "**Gọi đến:** API (`GET /stats`, `POST /ask`), `evaluation.grade_answer`, `summarize_rag`, `is_good`. "
+        "**Ai gọi:** người dùng, bằng lệnh.\n",
+        "**tests/test_e2e.py**",
+        methods_table([
+            ("why_not_ready(services)", "Services", "lý do hoặc None", "Ollama có model chưa? base đã index chưa? → không thì skip"),
+            ("api_url (fixture)", "—", "URL", "chạy Uvicorn thật trong một thread, cổng trống, preload model"),
+            ("test_interface_answers_q10_…", "AppTest", "—", "gõ Q10 vào giao diện; câu trả lời đúng, nguồn DGCCRF được trích và hiện"),
+            ("test_api_refuses_…", "ApiClient", "—", "Q11 → refus, không trích dẫn, reformulation = None"),
+        ]),
+
+        "## 5. Cách chạy",
+        pre(
+            "python scripts/serve.py                         # API (terminal 1), Ollama đang chạy\n"
+            "python scripts/evaluation_finale.py             # 22 câu qua API (~8 phút CPU)\n"
+            "python scripts/evaluation_finale.py --api http://127.0.0.1:8100   # API ở cổng khác\n"
+            "python scripts/test_final.py --etape 8          # MỘT lần duy nhất (lần 2 bị từ chối)\n"
+            "python -m pytest -q                             # tất cả test nhanh, không cần Ollama\n"
+            "PHISHRAG_E2E=1 python -m pytest -q tests/test_e2e.py   # test đầu-cuối thật (~1,5 phút)\n"
+            "python scripts/build_report.py --etape 8        # 4 PDF của bước 8\n"),
+
+        "## 6. Các lựa chọn quan trọng",
+        "- Chọn **đánh giá qua API HTTP** vì phải đo đúng chuỗi người dùng đi qua, không chỉ code Python.",
+        "- Chọn **gỡ LLM trước khi chạy** vì cache của Ollama làm câu chữ khác chút ít (đã thấy ở bước 6).",
+        "- Chọn **ghi version Ollama** vì Ollama tự cập nhật (0.40.16 → 0.40.19) và làm câu chữ thay đổi.",
+        "- Chọn **không dùng Ragas** vì thêm 36 gói, gửi thống kê ra Internet, gemma4 sẽ tự chấm chính nó, và chậm "
+        "nhiều giờ trên CPU; bảng chấm ý chính + nguồn đã đủ.",
+        "- Chọn **test đầu-cuối chạy khi cần** (`PHISHRAG_E2E=1`) vì `pytest` thường phải nhanh và không cần Ollama.",
+        "- Chọn **chạy test cuối đúng 1 lần, sau khi cố định mọi thứ** vì đây là thước đo trung thực (như tập test).\n",
+
+        "## 7. Nếu giảng viên hỏi",
+        *qa_block([
+            ("Comment testez-vous toute la chaîne ?",
+             "Un script envoie chaque question à l'API HTTP, comme l'interface. Un test pytest lance aussi l'interface, "
+             "l'API et le vrai modèle.",
+             "Kiểm tra toàn chuỗi thế nào? — Script gửi từng câu đến API HTTP, giống giao diện. Một test pytest còn chạy "
+             "giao diện, API và model thật."),
+            ("Pourquoi vos tests normaux n'utilisent pas Ollama ?",
+             "Pour être rapides et répétables. Un faux LLM renvoie une réponse connue ; le vrai LLM est testé à part.",
+             "Sao test thường không dùng Ollama? — Để nhanh và lặp lại được. LLM giả trả câu biết trước; LLM thật được "
+             "test riêng."),
+            ("Pourquoi les réponses ne sont-elles pas identiques à l'étape 5 ?",
+             "Ollama s'est mis à jour. Les faits et les sources restent ; seul le texte change un peu.",
+             "Sao câu trả lời không giống bước 5? — Ollama đã cập nhật. Ý và nguồn giữ nguyên; chỉ câu chữ đổi chút."),
+        ]),
+    ]
+    return "\n".join(L)
