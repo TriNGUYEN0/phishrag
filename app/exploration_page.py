@@ -16,6 +16,7 @@ import pandas as pd
 import streamlit as st
 
 import charts
+import theme
 from api_client import ApiClient, ApiError
 from chat_page import render_error
 from formatting import frn
@@ -181,9 +182,10 @@ def view_question() -> None:
 
 
 def show() -> None:
-    st.title("Exploration du corpus")
-    st.caption("Mode analytique : la vue d'ensemble du corpus et de la base. Le mode conversationnel (questions "
-               "précises) est sur la page Chat.")
+    st.html(theme.masthead(
+        "Salle d'analyse · mode analytique", "Exploration <em>du corpus</em>",
+        "La vue d'ensemble du corpus et de la base de passages. Le mode conversationnel (questions précises) "
+        "est sur la page Chat."))
     view = st.segmented_control("Vue", VIEWS, default=VIEWS[0], label_visibility="collapsed") or VIEWS[0]
     {"Corpus": view_corpus, "Vecteurs (2D)": view_vectors, "Évaluation": view_evaluation,
      "Une question": view_question}[view]()

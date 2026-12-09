@@ -50,7 +50,7 @@ ANSWER = "Choisissez un mot de passe long [1]."
 # --------------------------------------------------------------------------- #
 def test_citations_are_highlighted_and_wrong_numbers_are_red():
     md = answer_markdown("Un mot de passe long [1]. Signalez-le [1, 2]. Voir [7].", valid=[1, 2])
-    assert md.count(":blue[") == 2 and ":red[**\\[7\\]**]" in md
+    assert md.count(":yellow-background[") == 2 and ":red-background[**\\[7\\]**]" in md
 
 
 def test_dollar_does_not_start_a_formula():
@@ -175,7 +175,7 @@ def test_interface_shows_answer_sources_and_time(monkeypatch, api):
     at.slider[0].set_value(3).run()
     at.chat_input[0].set_value("Comment choisir un mot de passe ?").run()
     texts = [m.value for m in at.markdown]
-    assert any("Choisissez un mot de passe long :blue[**\\[1\\]**]" in t for t in texts)
+    assert any("Choisissez un mot de passe long :yellow-background[**\\[1\\]**]" in t for t in texts)
     assert len(at.expander) == 3                      # one box per source (K = 3)
     assert "· :green[cité]" in at.expander[0].label and "page" in at.expander[0].label
     assert any(c.value.startswith("Réponse en ") for c in at.caption)
@@ -298,3 +298,49 @@ def test_front_end_never_imports_the_rag_code():
                 [node.module or ""] if isinstance(node, ast.ImportFrom) else []
             assert not any(n in forbidden or n.startswith(tuple(f + "." for f in forbidden)) for n in names), \
                 f"{file.name} importe {names}"
+
+
+# --------------------------------------------------------------------------- #
+# Look "dossier d'enquête" (app/theme.py, 09/12)
+# --------------------------------------------------------------------------- #
+def test_theme_downloads_nothing():
+    """100 % local: no web font, no remote image, no @import (same rule as the local favicon)."""
+    import base64
+    import re
+
+    import theme
+
+    html = (theme.CSS + theme.masthead("k", "T", "x", [("1", "doc")]) + theme.cover()
+            + theme.follow("question", 1) + theme.follow("answer", 1))
+    for data in re.findall(r"base64,([A-Za-z0-9+/=]+)", html):   # the logo: an SVG written here
+        html += base64.b64decode(data).decode("utf-8")
+    assert "@import" not in html and "url(" not in html
+    assert set(re.findall(r"https?://[^\s\"']+", html)) == {"http://www.w3.org/2000/svg"}   # XML namespace only
+
+
+def test_follow_script_is_hidden_unique_per_turn_and_checked():
+    """The scroll helper: no space in the page, one different script per turn (run once), two kinds only."""
+    import pytest
+
+    import theme
+
+    q, a = theme.follow("question", 4), theme.follow("answer", 4)
+    assert 'class="pr-follow"' in q and '"question"' in q and "__KIND__" not in q
+    assert '"answer"' in a and a != q and theme.follow("answer", 5) != a
+    assert '[data-testid="stElementContainer"]:has(.pr-follow) { display: none; }' in theme.CSS
+    assert "prefers-reduced-motion" in q   # instant jump instead of a glide
+    with pytest.raises(ValueError):
+        theme.follow("bas", 1)
+
+
+def test_theme_report_badges_and_texts_are_escaped():
+    import theme
+
+    r = {"refus": False, "sans_citation": False, "citations_invalides": []}
+    assert "sourcé" in theme.report_label(3, r) and "n° 03" in theme.report_label(3, r)
+    assert "à vérifier" in theme.report_label(1, {**r, "sans_citation": True})
+    assert "sans réponse" in theme.report_label(1, {**r, "refus": True})
+    assert "HORS DOSSIER" in theme.stamp(5) and "5 passages" in theme.stamp(5)
+    assert "<mark>[1]</mark> <mark>[3]</mark>" in theme.evidence_header(5, [1, 3])
+    assert "citées : aucune" in theme.evidence_header(5, [])
+    assert "&lt;script&gt;" in theme.question_html("<script>alert(1)</script>")   # text of the user

@@ -25,16 +25,17 @@ def plain_block(text: str) -> str:
 
 
 def answer_markdown(answer: str, valid: list[int]) -> str:
-    """The answer of the LLM, with its citations in bold blue (red if the number is not a source).
+    """The answer of the LLM, with its citations as highlighter marks (red if the number is not a source).
 
     Only "$" is escaped: the LLM may write a list or bold text, which Markdown should keep.
+    The yellow of the marks is set in .streamlit/config.toml (yellowBackgroundColor).
     """
     text = answer.replace("$", r"\$")
 
     def badge(match: re.Match) -> str:
         numbers = [int(n) for n in re.findall(r"\d+", match.group(1))]
-        colour = "blue" if all(n in valid for n in numbers) else "red"
-        return f":{colour}[**\\[{match.group(1)}\\]**]"
+        colour = "yellow" if all(n in valid for n in numbers) else "red"
+        return f":{colour}-background[**\\[{match.group(1)}\\]**]"
 
     return _CITATION.sub(badge, text)
 

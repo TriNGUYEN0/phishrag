@@ -9,3 +9,27 @@ gatherUsageStats = false   # par défaut, Streamlit envoie des statistiques d'us
 
 [client]
 toolbarMode = "minimal"    # cache le bouton « Deploy » (publication sur le cloud de Streamlit)
+
+# Style « dossier d'enquête » (09/12) : bureau sombre, feuille de papier quadrillé, chemise cartonnée (barre
+# latérale), fil rouge, surligneur. Polices du système seulement (rien n'est téléchargé). Le bureau, la feuille
+# et les animations sont dans app/theme.py ; ici, les couleurs des widgets de Streamlit (posés sur la feuille).
+[theme]
+base = "light"
+primaryColor = "#D62F2F"
+backgroundColor = "#F8F4EA"
+secondaryBackgroundColor = "#EDE6D6"
+textColor = "#141A26"
+borderColor = "#C9C1B1"
+font = "'Segoe UI', sans-serif"
+headingFont = "Georgia, serif"
+codeFont = "Consolas, monospace"
+baseRadius = "0.25rem"
+yellowBackgroundColor = "#FFE14D"   # citations [n] = marques de surligneur
+yellowTextColor = "#141A26"
+
+[theme.sidebar]
+backgroundColor = "#E4C68C"         # chemise cartonnée (manila) du dossier
+secondaryBackgroundColor = "#D7B475"
+textColor = "#141A26"
+primaryColor = "#B3261E"
+borderColor = "#B8924F"

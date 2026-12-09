@@ -27,6 +27,7 @@ from phishrag.config import get_config  # noqa: E402
 
 import chat_page  # noqa: E402  (app/ is on sys.path: Streamlit adds the folder of the script)
 import exploration_page  # noqa: E402
+import theme  # noqa: E402
 from api_client import ApiClient, ApiError, api_url  # noqa: E402
 
 
@@ -38,21 +39,27 @@ def cached_stats(base_url: str, timeout_s: float) -> dict:
 
 def sidebar_state(client: ApiClient) -> None:
     """State of the system: is the API running, is the base indexed, which models."""
-    st.sidebar.subheader("État du système")
+    st.sidebar.html(theme.cover())
+    st.sidebar.html(theme.side_label("État du système"))
+    st.session_state["stats"] = None
     try:
         s = cached_stats(client.base_url, client.timeout_stats_s)
     except ApiError as err:
         st.sidebar.error(f"**{err.titre}**  \n{err.conseil}", icon=":material/cloud_off:")
-        if st.sidebar.button("Vérifier à nouveau", icon=":material/refresh:"):
+        if st.sidebar.button("Vérifier à nouveau"):
             st.rerun()
         return
+    st.session_state["stats"] = s
     if not s["indexee"]:
         st.sidebar.warning(f"**API lancée, mais la base est vide.**  \ncurl -X POST {client.base_url}/index")
         return
     st.sidebar.success("API connectée", icon=":material/check_circle:")
-    llm = f"{s.get('modele_llm') or '?'} ({s.get('serveur_llm') or '?'})"
-    st.sidebar.caption(f"{s['nb_documents']} documents · {s['nb_passages']} passages  \n"
-                       f"Embedding : {s['modele']}  \nLLM : {llm}")
+    st.sidebar.html(theme.ledger([
+        ("corpus ·", f"{s['nb_documents']} documents"),
+        ("base   ·", f"{s['nb_passages']:,} passages".replace(",", " ")),
+        ("vecteur·", s["modele"].split("/")[-1]),
+        ("LLM    ·", f"{s.get('modele_llm') or '?'} ({s.get('serveur_llm') or '?'})"),
+    ]))
 
 
 def main() -> None:
@@ -66,11 +73,12 @@ def main() -> None:
     st.session_state.setdefault("top_k", cfg["retrieval"]["top_k"])
     st.session_state.setdefault("reformulation_defaut", cfg.get("reformulation", {}).get("active_par_defaut", False))
 
+    st.html(theme.CSS)   # the "dossier d'enquête" look (app/theme.py)
+    # Pages in the top bar (not in the sidebar): the sidebar stays the "file cover" with the state and settings.
     page = st.navigation([
-        st.Page(chat_page.show, title="Chat", icon=":material/chat:", url_path="chat", default=True),
-        st.Page(exploration_page.show, title="Exploration", icon=":material/bar_chart:",
-                url_path="exploration"),
-    ])
+        st.Page(chat_page.show, title="Chat", url_path="chat", default=True),
+        st.Page(exploration_page.show, title="Exploration", url_path="exploration"),
+    ], position="top")
     sidebar_state(client)
     page.run()
 
