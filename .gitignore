@@ -21,3 +21,17 @@ docs/
 
 # Journaux
 *.log
+
+# Fichiers temporaires et de sauvegarde
+*.tmp
+*.bak
+
+# Secrets : rien n'en a besoin (100 % local), mais ils ne doivent jamais entrer dans Git
+.env
+.streamlit/secrets.toml
+
+# Éditeurs et système
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
