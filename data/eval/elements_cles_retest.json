@@ -1,0 +1,33 @@
+{
+ "description": "Grille de notation des questions de « retest » (data/eval/questions_retest.md, écrites par l'étudiant le 09/12). Même méthode que elements_cles_test.json : éléments clés tirés de la « Réponse attendue », chaque élément = liste de variantes (expressions régulières sur le texte normalisé : minuscules, sans accents). Grille écrite le 09/12 AVANT la seule exécution, avec la configuration de l'étape 8 inchangée (gemma4:e4b, e5-base taille fixe 300, K = 5, contexte élargi, prompt v2). « pages » = page (PDF, TXT) attendue ; « sections » = section (HTML, DOCX) attendue ; les 14 extraits ont été retrouvés à cet endroit dans data/clean/.",
+ "questions": {
+  "Q1": {"source": "anssi_guide-hygiene-informatique_2017.pdf", "pages": [8],
+         "elements": [["verrouill"], ["session"]]},
+  "Q2": {"source": "anssi_guide-interconnexion-internet_2020.pdf", "pages": [32],
+         "elements": [["authentification"], ["controle d.?acces"], ["analyse (de |des )?contenu"], ["journalisation"]]},
+  "Q3": {"source": "certfr_alerte-messageries-instantanees_2026.pdf", "pages": [2],
+         "elements": [["anssi", "cert-fr"], ["dgsi"]]},
+  "Q4": {"source": "certfr_etat-menace-cloud_2025.pdf", "pages": [9],
+         "elements": [["cookie"], ["jetons? de session", "session tokens?"]]},
+  "Q5": {"source": "certfr_fiche-reflexe-compromission-messagerie_2025.pdf", "pages": [17],
+         "elements": [["numero de reference"]]},
+  "Q6": {"source": "certsante_fiche-campagne-hameconnage_2023.pdf", "pages": [1],
+         "elements": [["phishtank"], ["signal ?spam"], ["abuse"]]},
+  "Q7": {"source": "cnil_phishing-detecter-message-malveillant_2015.html", "pages": null, "sections": [2],
+         "elements": [["usurp"]]},
+  "Q8": {"source": "cybermalveillance_fiche-reflexe-fovi_2023.pdf", "pages": [1],
+         "elements": [["telephone"], ["messages"], ["ordres? de virement"], ["factures?"]]},
+  "Q9": {"source": "cybermalveillance_fiche-reflexe-hameconnage_2026.pdf", "pages": [1],
+         "elements": [["opposition"], ["bancaire", "banque", "financier"]]},
+  "Q10": {"source": "cybermalveillance_que-faire-phishing_2026.html", "pages": null, "sections": [5],
+          "elements": [["derniere connexion"], ["date", "heure"]]},
+  "Q11": {"source": "eduscol_sequence-cybersecurite-5e_2024.docx", "pages": null, "sections": [1],
+          "elements": [["gestionnaire de mots? de passe"], ["secur"]]},
+  "Q12": {"source": "ietf_rfc6376-dkim_2011.txt", "pages": [15],
+          "elements": [["simple"], ["en-?tetes?", "header"], ["corps", "body"]]},
+  "Q13": {"source": "ietf_rfc7208-spf_2014.txt", "pages": [10],
+          "elements": [["nom de domaine", "domain name", "domaine"], ["enregistrements?", "records?"]]},
+  "Q14": {"source": "ietf_rfc8617-arc_2019.txt", "pages": [9],
+          "elements": [["authentifi", "authentication"], ["arrivee", "arrive", "arrival", "reception"]]}
+ }
+}

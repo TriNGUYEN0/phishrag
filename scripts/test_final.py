@@ -67,7 +67,9 @@ def grade(res: dict, key: dict) -> dict:
     # evaluation.grade_answer, 18/11): a number of a neighbour passage is not an invention.
     context = "\n".join(s.get("contexte") or s["texte"] for s in sources)
     found = found_elements(res["reponse"], key["elements"])
-    ok = lambda s: s["source"] == key["source"] and (not key["pages"] or s["page"] in key["pages"])
+    # "sections" (HTML, DOCX) was added for the retest set (09/12); questions_test.md keys have none.
+    ok = lambda s: s["source"] == key["source"] and (not key["pages"] or s["page"] in key["pages"]) \
+        and (not key.get("sections") or s.get("section") in key["sections"])
     juste = bool(found) and all(found)
     cited_ok = any(ok(s) for s in sources if s["citee"])
     return {"elements": f"{sum(found)}/{len(found)}", "juste": juste, "partielle": any(found) and not juste,
@@ -82,19 +84,26 @@ def grade(res: dict, key: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--etape", type=int, default=5, choices=[5, 8])
+    # 09/12: a second set written by the author (questions_retest.md), also run once, same grading.
+    parser.add_argument("--jeu", choices=["test", "retest"], default="test")
     args = parser.parse_args()
-    out_json = EVAL / f"resultats_test_final_etape{args.etape}.json"
-    out_md = EVAL / f"reponses_test_final_etape{args.etape}.md"
+    if args.jeu == "retest":
+        out_json, out_md = EVAL / "resultats_retest.json", EVAL / "reponses_retest.md"
+        src, keys_file, title = EVAL / "questions_retest.md", EVAL / "elements_cles_retest.json", "Retest"
+    else:
+        out_json = EVAL / f"resultats_test_final_etape{args.etape}.json"
+        out_md = EVAL / f"reponses_test_final_etape{args.etape}.md"
+        src, keys_file = EVAL / "questions_test.md", EVAL / "elements_cles_test.json"
+        title = f"Test final, étape {args.etape}"
     if out_json.exists():
-        print(f"{out_json.name} existe déjà : le test final ne se lance qu'une fois par étape.")
+        print(f"{out_json.name} existe déjà : ce jeu de questions ne se lance qu'une fois.")
         return 1
-    src = EVAL / "questions_test.md"
     if not src.exists():
-        print("data/eval/questions_test.md absent : l'étudiant doit l'écrire (Claude ne l'écrit pas).")
+        print(f"data/eval/{src.name} absent : l'étudiant doit l'écrire (Claude ne l'écrit pas).")
         return 1
 
     questions = parse_questions(src.read_text(encoding="utf-8"))
-    keys = json.loads((EVAL / "elements_cles_test.json").read_text(encoding="utf-8"))["questions"]
+    keys = json.loads(keys_file.read_text(encoding="utf-8"))["questions"]
     cfg = get_config()
     llm = LLMClient()
     pipe = RAGPipeline(VectorStore(), Embedder(cfg["embeddings"]["model"], cache=False), llm)
@@ -126,13 +135,14 @@ def main() -> int:
              ("juste_et_sourcee", "juste", "partielle", "source_citee_juste", "bonne_source_dans_contexte", "refus")}
     total["avec_nombres_hors_contexte"] = sum(bool(r["note"]["nombres_hors_contexte"]) for r in rows)
     total["en_francais"] = sum(r["note"]["langue"] == "fr" for r in rows)
-    data = {"date": date.today().isoformat(), "heure": datetime.now().strftime("%H:%M"), "etape": args.etape,
+    data = {"date": date.today().isoformat(), "heure": datetime.now().strftime("%H:%M"),
+            "jeu": src.name, "etape": args.etape if args.jeu == "test" else None,
             "configuration_figee": frozen, "prompt_systeme": SYSTEM_PROMPT, "n_questions": n, "totaux": total,
             "reponses": rows}
     out_json.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    L = [f"# Test final, étape {args.etape} — exécution unique",
-         f"*{data['date']} {data['heure']}. Configuration figée : {frozen}. Questions : `data/eval/questions_test.md` "
+    L = [f"# {title} — exécution unique",
+         f"*{data['date']} {data['heure']}. Configuration figée : {frozen}. Questions : `data/eval/{src.name}` "
          "(écrites par l'étudiant). Résultats rapportés tels quels.*\n",
          f"**Totaux ({n} questions)** : justes et sourcées {total['juste_et_sourcee']} ; justes {total['juste']} ; "
          f"partielles {total['partielle']} ; refus {total['refus']} ; bonne source dans le contexte "
