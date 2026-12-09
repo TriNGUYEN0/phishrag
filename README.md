@@ -185,6 +185,27 @@ statistiques d'usage. Streamlit a été comparé à Gradio et à une page HTML/J
 corpus, API arrêtée, LLM arrêté) : [`data/audit/essais_interface.json`](data/audit/essais_interface.json)
 (`python scripts/check_front.py`, API lancée).
 
+**Style « dossier d'enquête » (09/12).** L'hameçonnage est une fraude, et une réponse RAG doit montrer ses preuves.
+L'interface ressemble donc à un bureau d'enquête : un bureau sombre éclairé par une lampe, une feuille de papier
+quadrillé posée dessus (fort contraste fond / contenu), une barre latérale couleur chemise cartonnée avec le tampon
+« CONFIDENTIEL ». Chaque question est un post-it numéroté, chaque réponse est un « rapport » avec un badge (sourcé,
+à vérifier, sans réponse), les citations [n] sont surlignées en jaune, les sources sont des « pièces du dossier »,
+et une question hors corpus reçoit un tampon rouge « HORS DOSSIER ». Sur la page vide, trois « dossiers » (Q10, Q08
+et la question piège Q11) se lancent en un clic. Des animations courtes montrent les étapes : cartes distribuées,
+ligne de lecture rouge et étapes chronométrées pendant l'attente (recherche, lecture, rédaction), rapport posé sur
+la feuille, surligneur qui passe sur les citations, tampon qui frappe. Seul le dernier échange est animé ; les
+animations sont coupées si le système demande « réduire les animations ». Le logo (un hameçon dans une loupe) et les
+avatars sont dessinés pour le projet. Tout reste local : polices du système (Georgia, Consolas, Segoe UI, Cambria),
+animations en CSS seul, aucune ressource en ligne (vérifié dans le navigateur et par un test). Le style est dans
+`app/theme.py` et `.streamlit/config.toml` ; le fonctionnement ne change pas.
+
+**Défilement du chat.** Par défaut, Streamlit garde la page collée en bas : après une longue réponse, on voyait
+seulement la liste des sources, et le texte de la réponse restait au-dessus de l'écran. Un petit script local
+(`theme.follow`) fait maintenant glisser la page : pendant l'attente, la question reste visible ; à l'arrivée de
+la réponse, la fin de la question et le début du rapport sont à l'écran. La réponse remplace le panneau d'attente
+au même endroit, et la page garde sa hauteur pendant ce changement : elle ne saute plus. La zone de saisie est
+posée sur une bande sombre, et le contenu passe dessous au lieu d'apparaître autour.
+
 ## Exploration du corpus : le mode analytique (Étape 7)
 
 À côté du chat (mode conversationnel), la page **Exploration** donne une vue d'ensemble, en 4 vues :
@@ -288,6 +309,18 @@ la grille ne voit pas une invention sans chiffre (relecture à la main) ; peu de
 (DMARC) est obsolète depuis la RFC 9989 mais reste dans le corpus ; la mise à jour automatique d'Ollama peut changer
 le texte des réponses.
 
+**Vitesse (après le test final).** Ces réglages ont été faits **après** le test final de l'étape 8. Ils ne changent
+ni le modèle, ni le prompt, ni K, ni les passages.
+- **Préchauffage** : l'API charge le LLM dans Ollama au démarrage, en arrière-plan. Le journal de l'API écrit
+  « Préchauffage du LLM terminé en X s ». La 1re question passe de 30 s à 19 s (le chargement de ~12 s disparaît).
+- **keep_alive « 1h »** : Ollama garde le modèle en mémoire 1 heure (au lieu de 5 minutes) après une question.
+- **Nombre de threads** : 6, 8 et 12 threads ont été comparés au choix d'Ollama (11). 6 et 8 sont plus lents ;
+  12 est aussi rapide, mais il change le texte d'une réponse. Le choix d'Ollama est donc gardé.
+- **Qualité recontrôlée** sur Q01–Q22 (`scripts/evaluation_finale.py --sortie vitesse`) : les 22 réponses sont
+  identiques mot pour mot à celles de l'étape 8 (mêmes notes, mêmes sources [n]). Mesures :
+  [`data/audit/vitesse.json`](data/audit/vitesse.json) (`python scripts/mesure_vitesse.py`).
+- Une réponse prend toujours ~18 s : le LLM passe ~12 s à **lire** le prompt (~1 400 tokens) et ~4 s à écrire.
+
 ## Perspectives
 
 Chaque ligne : le problème actuel → une solution possible.
@@ -302,8 +335,8 @@ Chaque ligne : le problème actuel → une solution possible.
   partie trouvée et dire clairement ce qui manque.
 - **Mémoire de conversation** : chaque question est traitée seule, « et pour DKIM ? » n'est pas compris → envoyer
   les questions précédentes au LLM, ou réécrire la question avec elles.
-- **Streaming + keep_alive** : l'utilisateur attend ~20 s sans voir le texte, et le modèle est déchargé après
-  quelques minutes sans question → afficher la réponse mot à mot et garder le modèle chargé plus longtemps.
+- **Streaming** : l'utilisateur attend ~18 s sans voir le texte → afficher la réponse mot à mot (keep_alive et
+  préchauffage : faits, voir « Vitesse » ci-dessus).
 - **Évaluation plus fine** : la grille vérifie le bon fichier et la bonne page, mais pas chaque passage cité, et il
   y a seulement 21 + 9 questions → noter chaque passage cité (utile ou non) et écrire plus de questions de test.
 

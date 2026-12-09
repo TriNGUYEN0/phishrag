@@ -41,5 +41,7 @@ def llm_settings() -> dict[str, Any]:
     settings = dict(llm["providers"][name])
     settings.update(provider=name, temperature=llm["temperature"], max_tokens=llm["max_tokens"],
                     seed=llm.get("seed", 42), num_ctx=llm.get("num_ctx", 4096), timeout_s=llm.get("timeout_s", 600),
-                    think=llm.get("think"))
+                    think=llm.get("think"),
+                    # Speed only (branch "vitesse", after the final test): they do not change the prompt.
+                    keep_alive=llm.get("keep_alive"), num_thread=llm.get("num_thread"))
     return settings

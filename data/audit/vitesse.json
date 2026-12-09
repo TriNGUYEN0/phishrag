@@ -1,0 +1,419 @@
+{
+ "date": "2026-12-06T22:52",
+ "version_ollama": "0.40.19",
+ "modele": "gemma4:e4b",
+ "processeur": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+ "remarque": "mesures faites après le test final de l'étape 8 ; K, passages, prompt et modèle inchangés",
+ "reglages": [
+  {
+   "nom": "num_thread defaut",
+   "num_thread": null,
+   "prechauffage": false,
+   "prechauffage_s": null,
+   "keep_alive": null,
+   "resume": {
+    "chargement_1re_question_s": 11.99,
+    "llm_total_moyen_s": 20.96,
+    "llm_total_sans_1re_s": 18.82,
+    "tokens_prompt_par_s": 115.26,
+    "tokens_par_s": 17.66,
+    "identiques_etape8": "5/5"
+   },
+   "questions": [
+    {
+     "id": "Q01",
+     "chargement_s": 11.99,
+     "tokens_prompt": 1431,
+     "lecture_prompt_s": 11.54,
+     "tokens_reponse": 63,
+     "ecriture_s": 3.81,
+     "llm_total_s": 29.48,
+     "tokens_prompt_par_s": 124.1,
+     "tokens_par_s": 16.53,
+     "identique_etape8": true,
+     "reponse": "L'hameçonnage occupe le premier rang des menaces, tous publics confondus [3]. Il a augmenté de 70 % [3]. En 2025, des vagues d'hameçonnage ont été observées par SMS, courriels ou appels audio [3]."
+    },
+    {
+     "id": "Q02",
+     "chargement_s": 0.02,
+     "tokens_prompt": 1671,
+     "lecture_prompt_s": 14.64,
+     "tokens_reponse": 75,
+     "ecriture_s": 3.76,
+     "llm_total_s": 20.66,
+     "tokens_prompt_par_s": 114.2,
+     "tokens_par_s": 19.95,
+     "identique_etape8": true,
+     "reponse": "La collecte de données à caractère personnel par un moyen frauduleux, déloyal ou illicite est un délit [1][2][3][5]. Cette infraction est passible d'une peine d'emprisonnement de cinq ans et de 300 000 euros d'amende [1][2][3][5]."
+    },
+    {
+     "id": "Q03",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1350,
+     "lecture_prompt_s": 11.9,
+     "tokens_reponse": 55,
+     "ecriture_s": 2.75,
+     "llm_total_s": 16.96,
+     "tokens_prompt_par_s": 113.4,
+     "tokens_par_s": 20.02,
+     "identique_etape8": true,
+     "reponse": "Il est recommandé d'analyser les statistiques d'utilisation en utilisant une politique d'acceptation de tous les courriels (p=none) dans un premier temps [5]. Cela doit être fait avant d'activer une politique plus stricte [5]."
+    },
+    {
+     "id": "Q04",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1371,
+     "lecture_prompt_s": 12.2,
+     "tokens_reponse": 58,
+     "ecriture_s": 3.85,
+     "llm_total_s": 18.33,
+     "tokens_prompt_par_s": 112.3,
+     "tokens_par_s": 15.07,
+     "identique_etape8": true,
+     "reponse": "Les implémentations SPF doivent limiter le nombre total de termes qui provoquent des requêtes DNS à 10 pendant l'évaluation SPF [1][2]. Si cette limite est dépassée, l'implémentation doit retourner \"permerror\" [1][2]."
+    },
+    {
+     "id": "Q05",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1345,
+     "lecture_prompt_s": 11.98,
+     "tokens_reponse": 85,
+     "ecriture_s": 5.08,
+     "llm_total_s": 19.35,
+     "tokens_prompt_par_s": 112.3,
+     "tokens_par_s": 16.73,
+     "identique_etape8": true,
+     "reponse": "La balise « pct » est remplacée par la balise « t » [1]. Cette nouvelle balise « t » sert de remplacement pour certaines fonctionnalités de la balise « pct » [1]. Les valeurs valides de « t » sont « y » et « n », qui sont analogues aux valeurs « 0 » et « 100 » de la balise « pct » [2]."
+    }
+   ]
+  },
+  {
+   "nom": "num_thread 6",
+   "num_thread": 6,
+   "prechauffage": false,
+   "prechauffage_s": null,
+   "keep_alive": null,
+   "resume": {
+    "chargement_1re_question_s": 12.21,
+    "llm_total_moyen_s": 24.78,
+    "llm_total_sans_1re_s": 22.55,
+    "tokens_prompt_par_s": 92.14,
+    "tokens_par_s": 14.93,
+    "identiques_etape8": "5/5"
+   },
+   "questions": [
+    {
+     "id": "Q01",
+     "chargement_s": 12.21,
+     "tokens_prompt": 1431,
+     "lecture_prompt_s": 14.83,
+     "tokens_reponse": 63,
+     "ecriture_s": 4.44,
+     "llm_total_s": 33.7,
+     "tokens_prompt_par_s": 96.5,
+     "tokens_par_s": 14.17,
+     "identique_etape8": true,
+     "reponse": "L'hameçonnage occupe le premier rang des menaces, tous publics confondus [3]. Il a augmenté de 70 % [3]. En 2025, des vagues d'hameçonnage ont été observées par SMS, courriels ou appels audio [3]."
+    },
+    {
+     "id": "Q02",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1671,
+     "lecture_prompt_s": 17.65,
+     "tokens_reponse": 75,
+     "ecriture_s": 4.34,
+     "llm_total_s": 24.29,
+     "tokens_prompt_par_s": 94.7,
+     "tokens_par_s": 17.29,
+     "identique_etape8": true,
+     "reponse": "La collecte de données à caractère personnel par un moyen frauduleux, déloyal ou illicite est un délit [1][2][3][5]. Cette infraction est passible d'une peine d'emprisonnement de cinq ans et de 300 000 euros d'amende [1][2][3][5]."
+    },
+    {
+     "id": "Q03",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1350,
+     "lecture_prompt_s": 15.44,
+     "tokens_reponse": 55,
+     "ecriture_s": 3.37,
+     "llm_total_s": 21.06,
+     "tokens_prompt_par_s": 87.4,
+     "tokens_par_s": 16.32,
+     "identique_etape8": true,
+     "reponse": "Il est recommandé d'analyser les statistiques d'utilisation en utilisant une politique d'acceptation de tous les courriels (p=none) dans un premier temps [5]. Cela doit être fait avant d'activer une politique plus stricte [5]."
+    },
+    {
+     "id": "Q04",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1371,
+     "lecture_prompt_s": 15.18,
+     "tokens_reponse": 58,
+     "ecriture_s": 4.43,
+     "llm_total_s": 21.83,
+     "tokens_prompt_par_s": 90.3,
+     "tokens_par_s": 13.1,
+     "identique_etape8": true,
+     "reponse": "Les implémentations SPF doivent limiter le nombre total de termes qui provoquent des requêtes DNS à 10 pendant l'évaluation SPF [1][2]. Si cette limite est dépassée, l'implémentation doit retourner \"permerror\" [1][2]."
+    },
+    {
+     "id": "Q05",
+     "chargement_s": 0.02,
+     "tokens_prompt": 1345,
+     "lecture_prompt_s": 14.65,
+     "tokens_reponse": 85,
+     "ecriture_s": 6.16,
+     "llm_total_s": 23.04,
+     "tokens_prompt_par_s": 91.8,
+     "tokens_par_s": 13.79,
+     "identique_etape8": true,
+     "reponse": "La balise « pct » est remplacée par la balise « t » [1]. Cette nouvelle balise « t » sert de remplacement pour certaines fonctionnalités de la balise « pct » [1]. Les valeurs valides de « t » sont « y » et « n », qui sont analogues aux valeurs « 0 » et « 100 » de la balise « pct » [2]."
+    }
+   ]
+  },
+  {
+   "nom": "num_thread 8",
+   "num_thread": 8,
+   "prechauffage": false,
+   "prechauffage_s": null,
+   "keep_alive": null,
+   "resume": {
+    "chargement_1re_question_s": 11.65,
+    "llm_total_moyen_s": 22.97,
+    "llm_total_sans_1re_s": 20.94,
+    "tokens_prompt_par_s": 102.74,
+    "tokens_par_s": 15.47,
+    "identiques_etape8": "5/5"
+   },
+   "questions": [
+    {
+     "id": "Q01",
+     "chargement_s": 11.65,
+     "tokens_prompt": 1431,
+     "lecture_prompt_s": 12.84,
+     "tokens_reponse": 63,
+     "ecriture_s": 4.32,
+     "llm_total_s": 31.06,
+     "tokens_prompt_par_s": 111.4,
+     "tokens_par_s": 14.57,
+     "identique_etape8": true,
+     "reponse": "L'hameçonnage occupe le premier rang des menaces, tous publics confondus [3]. Il a augmenté de 70 % [3]. En 2025, des vagues d'hameçonnage ont été observées par SMS, courriels ou appels audio [3]."
+    },
+    {
+     "id": "Q02",
+     "chargement_s": 0.02,
+     "tokens_prompt": 1671,
+     "lecture_prompt_s": 15.95,
+     "tokens_reponse": 75,
+     "ecriture_s": 4.19,
+     "llm_total_s": 22.43,
+     "tokens_prompt_par_s": 104.8,
+     "tokens_par_s": 17.91,
+     "identique_etape8": true,
+     "reponse": "La collecte de données à caractère personnel par un moyen frauduleux, déloyal ou illicite est un délit [1][2][3][5]. Cette infraction est passible d'une peine d'emprisonnement de cinq ans et de 300 000 euros d'amende [1][2][3][5]."
+    },
+    {
+     "id": "Q03",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1350,
+     "lecture_prompt_s": 14.13,
+     "tokens_reponse": 55,
+     "ecriture_s": 3.17,
+     "llm_total_s": 19.57,
+     "tokens_prompt_par_s": 95.6,
+     "tokens_par_s": 17.37,
+     "identique_etape8": true,
+     "reponse": "Il est recommandé d'analyser les statistiques d'utilisation en utilisant une politique d'acceptation de tous les courriels (p=none) dans un premier temps [5]. Cela doit être fait avant d'activer une politique plus stricte [5]."
+    },
+    {
+     "id": "Q04",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1371,
+     "lecture_prompt_s": 13.69,
+     "tokens_reponse": 58,
+     "ecriture_s": 4.46,
+     "llm_total_s": 20.43,
+     "tokens_prompt_par_s": 100.2,
+     "tokens_par_s": 13.0,
+     "identique_etape8": true,
+     "reponse": "Les implémentations SPF doivent limiter le nombre total de termes qui provoquent des requêtes DNS à 10 pendant l'évaluation SPF [1][2]. Si cette limite est dépassée, l'implémentation doit retourner \"permerror\" [1][2]."
+    },
+    {
+     "id": "Q05",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1345,
+     "lecture_prompt_s": 13.23,
+     "tokens_reponse": 85,
+     "ecriture_s": 5.87,
+     "llm_total_s": 21.34,
+     "tokens_prompt_par_s": 101.7,
+     "tokens_par_s": 14.48,
+     "identique_etape8": true,
+     "reponse": "La balise « pct » est remplacée par la balise « t » [1]. Cette nouvelle balise « t » sert de remplacement pour certaines fonctionnalités de la balise « pct » [1]. Les valeurs valides de « t » sont « y » et « n », qui sont analogues aux valeurs « 0 » et « 100 » de la balise « pct » [2]."
+    }
+   ]
+  },
+  {
+   "nom": "num_thread 12",
+   "num_thread": 12,
+   "prechauffage": false,
+   "prechauffage_s": null,
+   "keep_alive": null,
+   "resume": {
+    "chargement_1re_question_s": 13.19,
+    "llm_total_moyen_s": 21.12,
+    "llm_total_sans_1re_s": 18.66,
+    "tokens_prompt_par_s": 116.86,
+    "tokens_par_s": 17.39,
+    "identiques_etape8": "4/5"
+   },
+   "questions": [
+    {
+     "id": "Q01",
+     "chargement_s": 13.19,
+     "tokens_prompt": 1431,
+     "lecture_prompt_s": 11.69,
+     "tokens_reponse": 63,
+     "ecriture_s": 3.87,
+     "llm_total_s": 30.96,
+     "tokens_prompt_par_s": 122.4,
+     "tokens_par_s": 16.26,
+     "identique_etape8": true,
+     "reponse": "L'hameçonnage occupe le premier rang des menaces, tous publics confondus [3]. Il a augmenté de 70 % [3]. En 2025, des vagues d'hameçonnage ont été observées par SMS, courriels ou appels audio [3]."
+    },
+    {
+     "id": "Q02",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1671,
+     "lecture_prompt_s": 14.7,
+     "tokens_reponse": 75,
+     "ecriture_s": 3.65,
+     "llm_total_s": 20.67,
+     "tokens_prompt_par_s": 113.7,
+     "tokens_par_s": 20.56,
+     "identique_etape8": true,
+     "reponse": "La collecte de données à caractère personnel par un moyen frauduleux, déloyal ou illicite est un délit [1][2][3][5]. Cette infraction est passible d'une peine d'emprisonnement de cinq ans et de 300 000 euros d'amende [1][2][3][5]."
+    },
+    {
+     "id": "Q03",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1350,
+     "lecture_prompt_s": 11.68,
+     "tokens_reponse": 55,
+     "ecriture_s": 2.89,
+     "llm_total_s": 16.86,
+     "tokens_prompt_par_s": 115.6,
+     "tokens_par_s": 19.03,
+     "identique_etape8": false,
+     "reponse": "Dans un premier temps, il est recommandé d'analyser les statistiques d'utilisation avec une politique d'acceptation de tous les courriels (p=none) [5]. Cela doit être fait avant d'activer une politique plus stricte [5]."
+    },
+    {
+     "id": "Q04",
+     "chargement_s": 0.02,
+     "tokens_prompt": 1371,
+     "lecture_prompt_s": 11.89,
+     "tokens_reponse": 58,
+     "ecriture_s": 3.78,
+     "llm_total_s": 17.96,
+     "tokens_prompt_par_s": 115.3,
+     "tokens_par_s": 15.33,
+     "identique_etape8": true,
+     "reponse": "Les implémentations SPF doivent limiter le nombre total de termes qui provoquent des requêtes DNS à 10 pendant l'évaluation SPF [1][2]. Si cette limite est dépassée, l'implémentation doit retourner \"permerror\" [1][2]."
+    },
+    {
+     "id": "Q05",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1345,
+     "lecture_prompt_s": 11.46,
+     "tokens_reponse": 85,
+     "ecriture_s": 5.39,
+     "llm_total_s": 19.14,
+     "tokens_prompt_par_s": 117.3,
+     "tokens_par_s": 15.78,
+     "identique_etape8": true,
+     "reponse": "La balise « pct » est remplacée par la balise « t » [1]. Cette nouvelle balise « t » sert de remplacement pour certaines fonctionnalités de la balise « pct » [1]. Les valeurs valides de « t » sont « y » et « n », qui sont analogues aux valeurs « 0 » et « 100 » de la balise « pct » [2]."
+    }
+   ]
+  },
+  {
+   "nom": "config.yaml (num_thread defaut) + préchauffage",
+   "num_thread": null,
+   "prechauffage": true,
+   "prechauffage_s": 14.43,
+   "keep_alive": "1h",
+   "resume": {
+    "chargement_1re_question_s": 0.02,
+    "llm_total_moyen_s": 18.55,
+    "llm_total_sans_1re_s": 18.54,
+    "tokens_prompt_par_s": 117.3,
+    "tokens_par_s": 16.86,
+    "identiques_etape8": "5/5"
+   },
+   "questions": [
+    {
+     "id": "Q01",
+     "chargement_s": 0.02,
+     "tokens_prompt": 1431,
+     "lecture_prompt_s": 12.25,
+     "tokens_reponse": 63,
+     "ecriture_s": 4.13,
+     "llm_total_s": 18.57,
+     "tokens_prompt_par_s": 116.8,
+     "tokens_par_s": 15.24,
+     "identique_etape8": true,
+     "reponse": "L'hameçonnage occupe le premier rang des menaces, tous publics confondus [3]. Il a augmenté de 70 % [3]. En 2025, des vagues d'hameçonnage ont été observées par SMS, courriels ou appels audio [3]."
+    },
+    {
+     "id": "Q02",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1671,
+     "lecture_prompt_s": 14.67,
+     "tokens_reponse": 75,
+     "ecriture_s": 3.85,
+     "llm_total_s": 20.74,
+     "tokens_prompt_par_s": 113.9,
+     "tokens_par_s": 19.49,
+     "identique_etape8": true,
+     "reponse": "La collecte de données à caractère personnel par un moyen frauduleux, déloyal ou illicite est un délit [1][2][3][5]. Cette infraction est passible d'une peine d'emprisonnement de cinq ans et de 300 000 euros d'amende [1][2][3][5]."
+    },
+    {
+     "id": "Q03",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1350,
+     "lecture_prompt_s": 11.29,
+     "tokens_reponse": 55,
+     "ecriture_s": 2.85,
+     "llm_total_s": 16.43,
+     "tokens_prompt_par_s": 119.6,
+     "tokens_par_s": 19.31,
+     "identique_etape8": true,
+     "reponse": "Il est recommandé d'analyser les statistiques d'utilisation en utilisant une politique d'acceptation de tous les courriels (p=none) dans un premier temps [5]. Cela doit être fait avant d'activer une politique plus stricte [5]."
+    },
+    {
+     "id": "Q04",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1371,
+     "lecture_prompt_s": 11.73,
+     "tokens_reponse": 58,
+     "ecriture_s": 4.0,
+     "llm_total_s": 18.04,
+     "tokens_prompt_par_s": 116.9,
+     "tokens_par_s": 14.51,
+     "identique_etape8": true,
+     "reponse": "Les implémentations SPF doivent limiter le nombre total de termes qui provoquent des requêtes DNS à 10 pendant l'évaluation SPF [1][2]. Si cette limite est dépassée, l'implémentation doit retourner \"permerror\" [1][2]."
+    },
+    {
+     "id": "Q05",
+     "chargement_s": 0.01,
+     "tokens_prompt": 1345,
+     "lecture_prompt_s": 11.27,
+     "tokens_reponse": 85,
+     "ecriture_s": 5.4,
+     "llm_total_s": 18.97,
+     "tokens_prompt_par_s": 119.3,
+     "tokens_par_s": 15.73,
+     "identique_etape8": true,
+     "reponse": "La balise « pct » est remplacée par la balise « t » [1]. Cette nouvelle balise « t » sert de remplacement pour certaines fonctionnalités de la balise « pct » [1]. Les valeurs valides de « t » sont « y » et « n », qui sont analogues aux valeurs « 0 » et « 100 » de la balise « pct » [2]."
+    }
+   ]
+  }
+ ]
+}

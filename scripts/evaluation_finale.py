@@ -127,7 +127,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cfg = get_config()
     parser.add_argument("--api", default=f"http://{cfg['api']['host']}:{cfg['api']['port']}")
+    parser.add_argument("--sortie", default="etape8",
+                        help="nom des fichiers de sortie (resultats_<nom>.json, reponses_<nom>.md) ; ex. « vitesse » "
+                             "pour recontrôler la qualité sans écraser les résultats de l'étape 8")
     args = parser.parse_args()
+    global OUT_JSON, OUT_MD
+    OUT_JSON, OUT_MD = EVAL / f"resultats_{args.sortie}.json", EVAL / f"reponses_{args.sortie}.md"
     client = httpx.Client(base_url=args.api, timeout=900)
     try:
         stats = client.get("/stats").json()

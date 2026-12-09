@@ -78,6 +78,8 @@ api:
   host: 127.0.0.1
   port: 8000
   prechargement_modele: true  # charger le modèle d'embedding au démarrage (sinon 1re recherche ~10 s)
+  prechauffage_llm: true      # charger aussi le LLM dans Ollama au démarrage, en arrière-plan (journal de
+                              # l'API : « Préchauffage du LLM terminé en X s ») ; la 1re question n'attend plus
 
 # --- Étape 6 : front-end (Streamlit, app/streamlit_app.py) ---
 # Adresse de l'API : section api ci-dessus (ou variable PHISHRAG_API_URL).
@@ -142,6 +144,13 @@ llm:
                             # (5 passages élargis + consignes v2 : 1 720 tokens au plus, mesuré)
   timeout_s: 900            # sur CPU, une réponse de mistral peut prendre 2 minutes
   think: false              # qwen3.5 / gemma4 : pas de « réflexion » cachée avant la réponse (trop lent sur CPU)
+  # Vitesse (branche « vitesse », après le test final de l'étape 8) : ces réglages ne changent ni le prompt,
+  # ni K, ni les passages, ni le modèle. Mesures : scripts/mesure_vitesse.py -> data/audit/vitesse.json.
+  keep_alive: "1h"          # Ollama garde le modèle en mémoire 1 h après la dernière question (défaut : 5 min,
+                            # puis ~10 s de rechargement à la question suivante)
+  num_thread: null          # null = choix d'Ollama (11 threads sur ce processeur, lu dans son journal). Mesuré sur
+                            # Q01–Q05 : 6 et 8 threads plus lents ; 12 threads aussi rapide (18,2 contre 18,8 s)
+                            # mais la réponse de Q03 change mot pour mot -> on garde le défaut
   candidates: [mistral, "llama3.2:3b"]   # 1er tour de l'étape 5 (scripts/compare_rag.py)
                             # 2e tour (18/11) : llama3.2:3b, qwen3.5:4b, gemma4:e4b (compare_rag.py --tour 2)
   providers:

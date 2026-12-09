@@ -348,8 +348,33 @@ class LLMClient:
 
     def _options(self) -> dict:
         s = self.settings
-        return {"temperature": s["temperature"], "seed": s.get("seed", 42), "num_predict": s["max_tokens"],
-                "num_ctx": s.get("num_ctx", 4096)}
+        options = {"temperature": s["temperature"], "seed": s.get("seed", 42), "num_predict": s["max_tokens"],
+                   "num_ctx": s.get("num_ctx", 4096)}
+        if s.get("num_thread"):   # CPU threads of Ollama (config llm.num_thread); unset = Ollama's own choice
+            options["num_thread"] = s["num_thread"]
+        return options
+
+    def warm_up(self) -> float:
+        """Load the model in Ollama's memory now, so that the first question does not wait (~10 s on CPU).
+
+        An empty prompt only loads the model. The same runner options as the questions are sent
+        (num_ctx, num_thread): with other values, Ollama would load the model a second time.
+        Returns the time taken, in seconds. LM Studio: nothing to do (the model is loaded in its window).
+        """
+        if self.provider != "ollama":
+            return 0.0
+        import httpx
+
+        start = time.perf_counter()
+        root = self.settings["base_url"].rstrip("/").removesuffix("/v1")
+        payload = {"model": self.model, "prompt": "", "options": self._options()}
+        if self.settings.get("keep_alive") is not None:
+            payload["keep_alive"] = self.settings["keep_alive"]
+        try:
+            httpx.post(f"{root}/api/generate", json=payload, timeout=self.timeout).raise_for_status()
+        except httpx.HTTPError as exc:
+            raise LLMUnavailableError(f"préchauffage impossible ({root}) : {exc}") from exc
+        return time.perf_counter() - start
 
     def chat(self, messages: list[dict], *, schema: dict | None = None, options: dict | None = None,
              timeout: float | None = None) -> LLMAnswer:
@@ -383,6 +408,10 @@ class LLMClient:
                    "options": {**self._options(), **(options or {})}}
         if schema:
             payload["format"] = schema
+        # keep_alive (config llm.keep_alive, e.g. "1h"): Ollama keeps the model in memory that long after
+        # the last question (default 5 min); otherwise the next question first reloads it (~10 s on CPU).
+        if self.settings.get("keep_alive") is not None:
+            payload["keep_alive"] = self.settings["keep_alive"]
         timeout = timeout or self.timeout
         # qwen3.5 and gemma4 "think" (write a long hidden reasoning) before answering: on CPU this
         # costs minutes per question. think=false turns it off; for a model that cannot think

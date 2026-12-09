@@ -25,6 +25,8 @@ memory. Its name is checked against the collection at every search (VectorStore.
 from __future__ import annotations
 
 import json
+import logging
+import threading
 import time
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -232,19 +234,39 @@ class Services:
         return self._embedder
 
 
-def create_app(services: Services | None = None, preload: bool | None = None) -> FastAPI:
+def warm_up_llm(llm, log: logging.Logger) -> None:
+    """Load the LLM in Ollama's memory (run in a thread: the API answers /stats during the ~10 s)."""
+    log.info("Préchauffage du LLM %s : chargement en mémoire…", getattr(llm, "model", "?"))
+    try:
+        seconds = llm.warm_up()
+    except LLMUnavailableError as exc:   # Ollama not started: the API still works (/search, /stats)
+        log.warning("Préchauffage du LLM impossible : %s. La 1re question chargera le modèle.", exc)
+        return
+    log.info("Préchauffage du LLM terminé en %.1f s : la 1re question n'attendra pas le chargement.", seconds)
+
+
+def create_app(services: Services | None = None, preload: bool | None = None,
+               warm_llm: bool | None = None) -> FastAPI:
     """Build the FastAPI application (a function, so the tests can give their own services).
 
     preload (config api.prechargement_modele): load the embedding model when the server starts.
     Measured: the first search takes ~10 s if the model is loaded then, the next ones < 0.3 s.
+    warm_llm (config api.prechauffage_llm): also load the LLM in Ollama when the server starts, in the
+    background. Default: on for the real server only (services not given), so the tests never call Ollama.
     """
+    real_server = services is None
     services = services or Services()
     preload = get_config()["api"].get("prechargement_modele", True) if preload is None else preload
+    if warm_llm is None:
+        warm_llm = real_server and get_config()["api"].get("prechauffage_llm", False)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         if preload:
             services.embedder.embed_queries(["préchargement du modèle"])
+        if warm_llm:
+            threading.Thread(target=warm_up_llm, args=(services.llm, logging.getLogger("uvicorn.error")),
+                             daemon=True, name="prechauffage-llm").start()
         yield
 
     app = FastAPI(title="PhishRAG API", version="0.8.0", lifespan=lifespan,
