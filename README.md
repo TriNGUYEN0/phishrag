@@ -349,7 +349,7 @@ pour l'installation (étapes 1 à 4) ; ensuite tout fonctionne hors ligne.
 **1. Environnement Python**
 
 ```bash
-git clone <url-du-depot> phishrag
+git clone https://github.com/TriNGUYEN0/phishrag.git phishrag
 cd phishrag
 python -m venv .venv            # sous Windows : py -3.11 -m venv .venv
 source .venv/Scripts/activate   # Git Bash sous Windows
